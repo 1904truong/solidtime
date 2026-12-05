@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import MultiselectDropdown from '@/packages/ui/src/Input/MultiselectDropdown.vue';
 import type { Task } from '@/packages/api/src';
 import { useTasksQuery } from '@/utils/useTasksQuery';
@@ -20,7 +21,7 @@ const emit = defineEmits<{
 
 <template>
     <MultiselectDropdown
-        search-placeholder="Search for a Task..."
+        :search-placeholder="tr('Search for a Task...')"
         :items="tasks"
         :get-key-from-item="getKeyFromItem"
         :get-name-for-item="getNameForItem"

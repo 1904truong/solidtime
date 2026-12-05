@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -49,12 +50,15 @@ async function cancelTrial() {
 
 <template>
     <DialogModal :show="show" closeable @close="show = false">
-        <template #title>Cancel trial</template>
+        <template #title>{{ tr('Cancel trial') }}</template>
 
         <template #content>
             <p class="text-sm text-text-secondary">
-                Your organization switches to the Free plan right away. You will lose access to
-                these Professional features:
+                {{
+                    tr(
+                        'Your organization switches to the Free plan right away. You will lose access to these Professional features:'
+                    )
+                }}
             </p>
             <ul class="mt-4 grid gap-2 sm:grid-cols-2">
                 <li
@@ -66,20 +70,23 @@ async function cancelTrial() {
                 </li>
             </ul>
             <p class="mt-5 text-sm text-text-secondary">
-                Organizations with more than one member are blocked until you upgrade or remove
-                everyone except the owner.
+                {{
+                    tr(
+                        'Organizations with more than one member are blocked until you upgrade or remove everyone except the owner.'
+                    )
+                }}
             </p>
         </template>
 
         <template #footer>
-            <SecondaryButton @click="show = false">Keep trial</SecondaryButton>
+            <SecondaryButton @click="show = false">{{ tr('Keep trial') }}</SecondaryButton>
             <DangerButton
                 class="ms-3"
                 data-testid="confirm_cancel_trial"
                 :class="{ 'opacity-25': processing }"
                 :disabled="processing"
                 @click="cancelTrial">
-                Cancel trial
+                {{ tr('Cancel trial') }}
             </DangerButton>
         </template>
     </DialogModal>

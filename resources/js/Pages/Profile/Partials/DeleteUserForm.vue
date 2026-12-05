@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import ActionSection from '@/Components/ActionSection.vue';
 import IdentityConfirmationInput from '@/Components/Common/IdentityConfirmation/IdentityConfirmationInput.vue';
@@ -57,31 +58,41 @@ function closeModal() {
 
 <template>
     <ActionSection>
-        <template #title> Delete Account </template>
+        <template #title> {{ tr('Delete Account') }} </template>
 
-        <template #description> Permanently delete your account. </template>
+        <template #description> {{ tr('Permanently delete your account.') }} </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                Once your account is deleted, all of its resources and data will be permanently
-                deleted. Before deleting your account, please download any data or information that
-                you wish to retain.
+                {{
+                    tr(
+                        'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.'
+                    )
+                }}
             </div>
 
             <div class="mt-5">
-                <DangerButton @click="confirmUserDeletion"> Delete Account </DangerButton>
+                <DangerButton @click="confirmUserDeletion">
+                    {{ tr('Delete Account') }}
+                </DangerButton>
             </div>
 
             <!-- Delete Account Confirmation Modal -->
             <DialogModal :show="confirmingUserDeletion" @close="closeModal">
-                <template #title> Delete Account </template>
+                <template #title> {{ tr('Delete Account') }} </template>
 
                 <template #content>
-                    Are you sure you want to delete your account? Once your account is deleted, all
-                    of its resources and data will be permanently deleted.
+                    {{
+                        tr(
+                            'Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted.'
+                        )
+                    }}
                     <template v-if="confirmsWithPassword">
-                        Please enter your password to confirm you would like to permanently delete
-                        your account.
+                        {{
+                            tr(
+                                'Please enter your password to confirm you would like to permanently delete your account.'
+                            )
+                        }}
                     </template>
 
                     <IdentityConfirmationInput
@@ -93,14 +104,14 @@ function closeModal() {
                 </template>
 
                 <template #footer>
-                    <SecondaryButton @click="closeModal"> Cancel </SecondaryButton>
+                    <SecondaryButton @click="closeModal"> {{ tr('Cancel') }} </SecondaryButton>
 
                     <DangerButton
                         class="ms-3"
                         :class="{ 'opacity-25': processing || !confirmsWithPassword }"
                         :disabled="processing || !confirmsWithPassword"
                         @click="deleteUser">
-                        Delete Account
+                        {{ tr('Delete Account') }}
                     </DangerButton>
                 </template>
             </DialogModal>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 import Button from '../Buttons/Button.vue';
 import { RangeCalendar } from '../range-calendar';
@@ -213,77 +214,77 @@ watch(open, (value) => {
                                 size="sm"
                                 class="justify-start"
                                 @click="setToday"
-                                >Today</Button
+                                >{{ tr('Today') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setThisWeek"
-                                >This Week</Button
+                                >{{ tr('This Week') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLastWeek"
-                                >Last Week</Button
+                                >{{ tr('Last Week') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLast14Days"
-                                >Last 14 Days</Button
+                                >{{ tr('Last 14 Days') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setThisMonth"
-                                >This Month</Button
+                                >{{ tr('This Month') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLastMonth"
-                                >Last Month</Button
+                                >{{ tr('Last Month') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLast30Days"
-                                >Last 30 Days</Button
+                                >{{ tr('Last 30 Days') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLast90Days"
-                                >Last 90 Days</Button
+                                >{{ tr('Last 90 Days') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLast12Months"
-                                >Last 12 Months</Button
+                                >{{ tr('Last 12 Months') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setThisYear"
-                                >This Year</Button
+                                >{{ tr('This Year') }}</Button
                             >
                             <Button
                                 variant="ghost"
                                 size="sm"
                                 class="justify-start"
                                 @click="setLastYear"
-                                >Last Year</Button
+                                >{{ tr('Last Year') }}</Button
                             >
                         </div>
                         <div class="pl-2">

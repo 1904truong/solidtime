@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from './i18n/tr';
 import { computed } from 'vue';
 
 const props = defineProps<{ estimated: number; current: number }>();
@@ -26,7 +27,7 @@ const formattedProgressBarPercentage = computed(() => {
                 :style="{ width: progressBarPercentage + '%' }"></div>
         </div>
         <div class="text-xs font-semibold pt-1.5">
-            {{ formattedProgressBarPercentage }} of
+            {{ formattedProgressBarPercentage }} {{ tr('of') }}
             {{ formatHours(estimated) }}
         </div>
     </div>

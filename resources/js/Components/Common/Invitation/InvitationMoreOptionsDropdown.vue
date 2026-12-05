@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { TrashIcon, ArrowPathIcon } from '@heroicons/vue/20/solid';
 import {
     DropdownMenu,
@@ -18,7 +19,7 @@ const emit = defineEmits<{
         <DropdownMenuTrigger as-child>
             <button
                 class="focus-visible:outline-none focus-visible:bg-card-background rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:opacity-100 hover:bg-card-background group-hover:opacity-100 opacity-20 transition-opacity text-text-secondary"
-                aria-label="Actions for the invitation">
+                :aria-label="tr('Actions for the invitation')">
                 <svg
                     class="h-8 w-8 p-1 rounded-full"
                     viewBox="0 0 24 24"
@@ -39,14 +40,14 @@ const emit = defineEmits<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('resend')">
                 <ArrowPathIcon class="w-5 text-icon-active" />
-                <span>Resend Invitation</span>
+                <span>{{ tr('Resend Invitation') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 data-testid="invitation_delete"
                 class="flex items-center space-x-3 cursor-pointer text-destructive focus:text-destructive"
                 @click="emit('delete')">
                 <TrashIcon class="w-5" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

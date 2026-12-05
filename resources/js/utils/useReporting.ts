@@ -1,3 +1,4 @@
+import { tr } from '../packages/ui/src/i18n/tr';
 import { defineStore } from 'pinia';
 import { type Component } from 'vue';
 import { getCurrentRole, getCurrentUser } from '@/utils/useUser';
@@ -46,7 +47,9 @@ export const useReportingStore = defineStore('reporting', () => {
 
     const emptyPlaceholder = {
         user: 'No User',
-        project: 'No Project',
+        get project() {
+            return tr('No Project');
+        },
         task: 'No Task',
         billable: 'Non-Billable',
         client: 'No Client',
@@ -114,27 +117,37 @@ export const useReportingStore = defineStore('reporting', () => {
         icon: Component;
     }[] = [
         {
-            label: 'Members',
+            get label() {
+                return tr('Members');
+            },
             value: 'user',
             icon: UserGroupIcon,
         },
         {
-            label: 'Projects',
+            get label() {
+                return tr('Projects');
+            },
             value: 'project',
             icon: FolderIcon,
         },
         {
-            label: 'Tasks',
+            get label() {
+                return tr('Tasks');
+            },
             value: 'task',
             icon: CheckCircleIcon,
         },
         {
-            label: 'Clients',
+            get label() {
+                return tr('Clients');
+            },
             value: 'client',
             icon: UserCircleIcon,
         },
         {
-            label: 'Billable',
+            get label() {
+                return tr('Billable');
+            },
             value: 'billable',
             icon: BillableIcon,
         },
@@ -144,12 +157,16 @@ export const useReportingStore = defineStore('reporting', () => {
             icon: Coffee,
         },
         {
-            label: 'Description',
+            get label() {
+                return tr('Description');
+            },
             value: 'description',
             icon: DocumentTextIcon,
         },
         {
-            label: 'Tags',
+            get label() {
+                return tr('Tags');
+            },
             value: 'tag',
             icon: DocumentTextIcon,
         },

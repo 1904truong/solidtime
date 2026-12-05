@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import { PlusIcon } from '@heroicons/vue/16/solid';
 import { ref } from 'vue';
@@ -30,10 +31,10 @@ const createProjectMember = ref(false);
                 <ProjectMemberTableHeading></ProjectMemberTableHeading>
                 <div v-if="projectMembers.length === 0" class="col-span-5 py-24 text-center">
                     <UserGroupIcon class="w-8 text-icon-default inline pb-2"></UserGroupIcon>
-                    <h3 class="text-text-primary font-semibold">No project members</h3>
-                    <p class="pb-5">Add the first project member!</p>
+                    <h3 class="text-text-primary font-semibold">{{ tr('No project members') }}</h3>
+                    <p class="pb-5">{{ tr('Add the first project member!') }}</p>
                     <SecondaryButton :icon="PlusIcon" @click="createProjectMember = true"
-                        >Add a new Project Member
+                        >{{ tr('Add a new Project Member') }}
                     </SecondaryButton>
                 </div>
                 <template v-for="projectMember in projectMembers" :key="projectMember.id">

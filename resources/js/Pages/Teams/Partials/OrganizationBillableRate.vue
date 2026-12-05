@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import FormSection from '@/Components/FormSection.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import { onMounted, ref } from 'vue';
@@ -52,10 +53,10 @@ function checkForConfirmationModal() {
 
 <template>
     <FormSection>
-        <template #title> Billable Rate</template>
+        <template #title> {{ tr('Billable Rate') }}</template>
 
         <template #description>
-            Configure the default billable rate for the organization.
+            {{ tr('Configure the default billable rate for the organization.') }}
         </template>
 
         <template #form>
@@ -64,7 +65,9 @@ function checkForConfirmationModal() {
                 :new-billable-rate="organizationBody.billable_rate"
                 @submit="submit"></OrganizationBillableRateModal>
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="organizationBillableRate">Organization Billable Rate</FieldLabel>
+                <FieldLabel for="organizationBillableRate">{{
+                    tr('Organization Billable Rate')
+                }}</FieldLabel>
                 <BillableRateInput
                     v-if="organization"
                     v-model="organizationBody.billable_rate"
@@ -79,17 +82,19 @@ function checkForConfirmationModal() {
                         id="organizationShowBillableRatesToEmployees"
                         v-model:checked="organizationBody.employees_can_see_billable_rates"
                         :disabled="billableRatesLocked"></Checkbox>
-                    <FieldLabel for="organizationShowBillableRatesToEmployees"
-                        >Show Billable Rates to Employees</FieldLabel
-                    >
+                    <FieldLabel for="organizationShowBillableRatesToEmployees">{{
+                        tr('Show Billable Rates to Employees')
+                    }}</FieldLabel>
                 </Field>
             </div>
         </template>
         <template #actions>
-            <PrimaryButton v-if="billableRatesLocked" @click="requestUpgrade"
-                >Upgrade</PrimaryButton
-            >
-            <PrimaryButton v-else @click="checkForConfirmationModal">Save</PrimaryButton>
+            <PrimaryButton v-if="billableRatesLocked" @click="requestUpgrade">{{
+                tr('Upgrade')
+            }}</PrimaryButton>
+            <PrimaryButton v-else @click="checkForConfirmationModal">{{
+                tr('Save')
+            }}</PrimaryButton>
         </template>
     </FormSection>
 </template>

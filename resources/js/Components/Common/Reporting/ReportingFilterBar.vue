@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { useBreaksEnabled } from '@/packages/ui/src/utils/useBreaksEnabled';
 import { CheckCircleIcon, LockClosedIcon, TagIcon, UserGroupIcon } from '@heroicons/vue/20/solid';
 import { FolderIcon } from '@heroicons/vue/16/solid';
@@ -66,13 +67,13 @@ async function createTag(name: string) {
     <div class="py-2.5 w-full border-b border-default-background-separator">
         <MainContainer class="sm:flex space-y-4 sm:space-y-0 justify-between">
             <div class="flex flex-wrap items-center space-y-2 sm:space-y-0 space-x-3">
-                <div class="text-sm font-medium">Filters</div>
+                <div class="text-sm font-medium">{{ tr('Filters') }}</div>
                 <MemberMultiselectDropdown v-model="selectedMembers" @submit="emit('submit')">
                     <template #trigger>
                         <ReportingFilterBadge
                             :count="selectedMembers.length"
                             :active="selectedMembers.length > 0"
-                            title="Members"
+                            :title="tr('Members')"
                             :icon="UserGroupIcon" />
                     </template>
                 </MemberMultiselectDropdown>
@@ -81,7 +82,7 @@ async function createTag(name: string) {
                         <ReportingFilterBadge
                             :count="selectedProjects.length"
                             :active="selectedProjects.length > 0"
-                            title="Projects"
+                            :title="tr('Projects')"
                             :icon="FolderIcon" />
                     </template>
                 </ProjectMultiselectDropdown>
@@ -90,7 +91,7 @@ async function createTag(name: string) {
                         <ReportingFilterBadge
                             :count="selectedTasks.length"
                             :active="selectedTasks.length > 0"
-                            title="Tasks"
+                            :title="tr('Tasks')"
                             :icon="CheckCircleIcon" />
                     </template>
                 </TaskMultiselectDropdown>
@@ -99,7 +100,7 @@ async function createTag(name: string) {
                         <ReportingFilterBadge
                             :count="selectedClients.length"
                             :active="selectedClients.length > 0"
-                            title="Clients"
+                            :title="tr('Clients')"
                             :icon="FolderIcon" />
                     </template>
                 </ClientMultiselectDropdown>
@@ -112,7 +113,7 @@ async function createTag(name: string) {
                         <ReportingFilterBadge
                             :count="selectedTags.length"
                             :active="selectedTags.length > 0"
-                            title="Tags"
+                            :title="tr('Tags')"
                             :icon="TagIcon" />
                     </template>
                     <template #content-before-list>
@@ -120,7 +121,7 @@ async function createTag(name: string) {
                             <div
                                 id="tag-match-type-label"
                                 class="mb-1.5 px-2 text-xs font-medium text-text-tertiary uppercase">
-                                Match
+                                {{ tr('Match') }}
                             </div>
                             <RadioGroupRoot
                                 :model-value="tagMatchType"
@@ -152,7 +153,7 @@ async function createTag(name: string) {
                     data-testid="billable_filter_locked"
                     @click="requestUpgrade">
                     <BillableIcon class="h-4 text-text-quaternary" />
-                    <span class="text-text-secondary">Billable</span>
+                    <span class="text-text-secondary">{{ tr('Billable') }}</span>
                     <LockClosedIcon class="!w-3 text-text-tertiary" />
                 </Button>
                 <Select v-else v-model="billable" @update:model-value="emit('submit')">
@@ -175,9 +176,9 @@ async function createTag(name: string) {
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem :value="null">Both</SelectItem>
-                        <SelectItem value="true">Billable</SelectItem>
-                        <SelectItem value="false">Non Billable</SelectItem>
+                        <SelectItem :value="null">{{ tr('Both') }}</SelectItem>
+                        <SelectItem value="true">{{ tr('Billable') }}</SelectItem>
+                        <SelectItem value="false">{{ tr('Non Billable') }}</SelectItem>
                     </SelectContent>
                 </Select>
                 <Select
@@ -207,9 +208,9 @@ async function createTag(name: string) {
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem :value="null">Both</SelectItem>
-                        <SelectItem value="work">Work time</SelectItem>
-                        <SelectItem value="break">Breaks</SelectItem>
+                        <SelectItem :value="null">{{ tr('Both') }}</SelectItem>
+                        <SelectItem value="work">{{ tr('Work time') }}</SelectItem>
+                        <SelectItem value="break">{{ tr('Breaks') }}</SelectItem>
                     </SelectContent>
                 </Select>
                 <ReportingRoundingControls

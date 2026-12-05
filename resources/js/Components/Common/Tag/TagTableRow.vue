@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import type { Tag } from '@/packages/api/src';
 import { useTagsStore } from '@/utils/useTags';
 import TagMoreOptionsDropdown from '@/Components/Common/Tag/TagMoreOptionsDropdown.vue';
@@ -53,7 +54,7 @@ function deleteTag() {
                 class="space-x-3"
                 @select="showTagEditModal = true">
                 <PencilSquareIcon class="w-4 h-4 text-icon-default" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </ContextMenuItem>
             <ContextMenuSeparator v-if="canDeleteTags()" />
             <ContextMenuItem
@@ -61,7 +62,7 @@ function deleteTag() {
                 class="space-x-3 text-destructive"
                 @select="deleteTag()">
                 <TrashIcon class="w-4 h-4 text-icon-default" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </ContextMenuItem>
         </ContextMenuContent>
     </ContextMenu>

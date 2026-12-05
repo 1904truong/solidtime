@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 // Projects table in Clockify with the Export menu open
 const columns = ['Name', 'Client', 'Tracked'];
 const menuItems = ['Save as CSV', 'Save as Excel', 'Customize...'];
@@ -12,10 +13,10 @@ const menuItems = ['Save as CSV', 'Save as Excel', 'Customize...'];
         <div class="overflow-hidden border border-card-border bg-card-background">
             <div
                 class="flex h-8 items-center justify-between border-b border-card-border bg-card-background-active">
-                <span class="px-3 text-[11px] text-text-secondary">Projects</span>
+                <span class="px-3 text-[11px] text-text-secondary">{{ tr('Projects') }}</span>
                 <span
                     class="flex h-full items-center gap-1 border-l border-card-border px-3 text-[11px] text-text-primary">
-                    Export
+                    {{ tr('Export') }}
                     <svg viewBox="0 0 8 5" class="h-1 w-1.5 fill-text-secondary">
                         <path d="M0 0h8L4 5z" />
                     </svg>

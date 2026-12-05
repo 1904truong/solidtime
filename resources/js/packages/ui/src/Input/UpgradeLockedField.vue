@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { LockClosedIcon } from '@heroicons/vue/20/solid';
 import { useBillableRatesLock } from '../utils/useBillableRatesLock';
 
@@ -13,11 +14,13 @@ const { requestUpgrade } = useBillableRatesLock();
         @click.prevent.stop="requestUpgrade">
         <span class="flex min-w-0 items-center gap-2">
             <LockClosedIcon class="w-3.5 shrink-0 text-icon-default" />
-            <span class="truncate"><slot>Billable rates</slot></span>
+            <span class="truncate"
+                ><slot>{{ tr('Billable rates') }}</slot></span
+            >
         </span>
         <span
             class="shrink-0 rounded border border-border-secondary bg-secondary px-2 py-0.5 text-xs font-semibold text-text-secondary">
-            Upgrade
+            {{ tr('Upgrade') }}
         </span>
     </button>
 </template>

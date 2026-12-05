@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 
 defineEmits<{
@@ -12,11 +13,11 @@ defineEmits<{
             class="w-full h-[calc(100%+10px)] absolute bg-default-background opacity-75 backdrop-blur-sm"></div>
         <div class="flex space-x-3 items-center w-full z-20 justify-center">
             <span class="text-sm text-text-primary">
-                The Timer is running in a different organization.
+                {{ tr('The Timer is running in a different organization.') }}
             </span>
-            <SecondaryButton @click="$emit('switchOrganization')"
-                >Switch to organization</SecondaryButton
-            >
+            <SecondaryButton @click="$emit('switchOrganization')">{{
+                tr('Switch to organization')
+            }}</SecondaryButton>
         </div>
     </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import { FolderPlusIcon } from '@heroicons/vue/24/solid';
 import { PlusIcon } from '@heroicons/vue/16/solid';
@@ -200,7 +201,7 @@ const gridTemplate = computed(() => {
                         v-if="emptyState.showCreateButton"
                         :icon="PlusIcon"
                         @click="showCreateProjectModal = true"
-                        >Create your First Project
+                        >{{ tr('Create your First Project') }}
                     </SecondaryButton>
                 </div>
                 <template v-for="project in paginatedProjects" :key="project.id">

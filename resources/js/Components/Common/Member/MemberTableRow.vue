@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { useBillableRatesLock } from '@/packages/ui/src/utils/useBillableRatesLock';
 import type { Member, Organization } from '@/packages/api/src';
 import { api } from '@/packages/api/src';
@@ -112,11 +113,11 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                     class="whitespace-nowrap px-3 py-4 text-sm text-text-primary flex space-x-1.5 items-center">
                     <template v-if="member.is_placeholder === false">
                         <CheckCircleIcon class="w-4 text-icon-default"></CheckCircleIcon>
-                        <span>Active</span>
+                        <span>{{ tr('Active') }}</span>
                     </template>
                     <template v-else>
                         <UserCircleIcon class="w-4 text-icon-default"></UserCircleIcon>
-                        <span>Inactive</span>
+                        <span>{{ tr('Inactive') }}</span>
                     </template>
                 </div>
                 <div
@@ -129,7 +130,7 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                         "
                         size="small"
                         @click="invitePlaceholder(member.id)"
-                        >Invite
+                        >{{ tr('Invite') }}
                     </SecondaryButton>
                     <MemberMoreOptionsDropdown
                         :member="member"
@@ -160,21 +161,21 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                 class="space-x-3"
                 @select="showEditMemberModal = true">
                 <PencilSquareIcon class="w-4 h-4 text-icon-default" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </ContextMenuItem>
             <ContextMenuItem
                 v-if="member.role === 'placeholder' && canMergeMembers()"
                 class="space-x-3"
                 @select="showMergeMemberModal = true">
                 <ArrowDownOnSquareStackIcon class="w-4 h-4 text-icon-default" />
-                <span>Merge</span>
+                <span>{{ tr('Merge') }}</span>
             </ContextMenuItem>
             <ContextMenuItem
                 v-if="member.role !== 'placeholder' && canMakeMembersPlaceholders()"
                 class="space-x-3"
                 @select="showMakeMemberPlaceholderModal = true">
                 <UserCircleIconSolid class="w-4 h-4 text-icon-default" />
-                <span>Deactivate</span>
+                <span>{{ tr('Deactivate') }}</span>
             </ContextMenuItem>
             <ContextMenuSeparator v-if="canDeleteMembers()" />
             <ContextMenuItem
@@ -182,7 +183,7 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                 class="space-x-3 text-destructive"
                 @select="showDeleteMemberModal = true">
                 <TrashIcon class="w-4 h-4 text-icon-default" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </ContextMenuItem>
         </ContextMenuContent>
     </ContextMenu>

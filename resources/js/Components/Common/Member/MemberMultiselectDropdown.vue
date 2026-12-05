@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import MultiselectDropdown from '@/packages/ui/src/Input/MultiselectDropdown.vue';
 import { useMembersQuery } from '@/utils/useMembersQuery';
 import type { Member } from '@/packages/api/src';
@@ -20,7 +21,7 @@ const emit = defineEmits<{
 
 <template>
     <MultiselectDropdown
-        search-placeholder="Search for a Member..."
+        :search-placeholder="tr('Search for a Member...')"
         :items="members"
         :get-key-from-item="getKeyFromItem"
         :get-name-for-item="getNameForItem"

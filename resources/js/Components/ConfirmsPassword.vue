@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { ref, reactive, nextTick } from 'vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { Field, FieldError } from '@/packages/ui/src/field';
@@ -93,7 +94,7 @@ const closeModal = () => {
                         v-model="form.password"
                         type="password"
                         class="block w-3/4"
-                        placeholder="Password"
+                        :placeholder="tr('Password')"
                         autocomplete="current-password"
                         @keyup.enter="confirmPassword" />
 
@@ -102,7 +103,7 @@ const closeModal = () => {
             </template>
 
             <template #footer>
-                <SecondaryButton @click="closeModal"> Cancel </SecondaryButton>
+                <SecondaryButton @click="closeModal"> {{ tr('Cancel') }} </SecondaryButton>
 
                 <PrimaryButton
                     class="ms-3"

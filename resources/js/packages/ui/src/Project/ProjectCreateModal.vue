@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import TextInput from '@/packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -75,7 +76,7 @@ const currentClientName = computed(() => {
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Create Project </span>
+                <span> {{ tr('Create Project') }} </span>
             </div>
         </template>
 
@@ -83,11 +84,11 @@ const currentClientName = computed(() => {
             <FieldGroup>
                 <FieldGroup class="flex-row items-end">
                     <Field class="w-auto text-center">
-                        <FieldLabel for="color">Color</FieldLabel>
+                        <FieldLabel for="color">{{ tr('Color') }}</FieldLabel>
                         <ProjectColorSelector v-model="project.color"></ProjectColorSelector>
                     </Field>
                     <Field class="w-full">
-                        <FieldLabel for="projectName">Project name</FieldLabel>
+                        <FieldLabel for="projectName">{{ tr('Project name') }}</FieldLabel>
                         <TextInput
                             id="projectName"
                             ref="projectNameInput"
@@ -102,7 +103,7 @@ const currentClientName = computed(() => {
                     </Field>
                 </FieldGroup>
                 <Field>
-                    <FieldLabel for="client" :icon="UserCircleIcon">Client</FieldLabel>
+                    <FieldLabel for="client" :icon="UserCircleIcon">{{ tr('Client') }}</FieldLabel>
                     <ClientDropdown
                         v-model="project.client_id"
                         :create-client="createClient"
@@ -130,13 +131,13 @@ const currentClientName = computed(() => {
             </FieldGroup>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Create Project
+                {{ tr('Create Project') }}
             </PrimaryButton>
         </template>
     </DialogModal>

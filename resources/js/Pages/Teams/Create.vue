@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import CreateTeamForm from '@/Pages/Teams/Partials/CreateTeamForm.vue';
 </script>
 
 <template>
-    <AppLayout title="Create Organization">
+    <AppLayout :title="tr('Create Organization')">
         <template #header>
             <h2 class="font-semibold text-xl text-text-primary leading-tight">
-                Create Organization
+                {{ tr('Create Organization') }}
             </h2>
         </template>
 

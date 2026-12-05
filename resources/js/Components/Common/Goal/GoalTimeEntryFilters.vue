@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import { CheckCircleIcon, TagIcon, UserGroupIcon } from '@heroicons/vue/20/solid';
 import { FolderIcon, UserCircleIcon } from '@heroicons/vue/16/solid';
@@ -82,7 +83,7 @@ async function createTag(name: string) {
             <MultiselectDropdown
                 v-if="memberOptions"
                 v-model="model.member_ids"
-                search-placeholder="Search for a Member..."
+                :search-placeholder="tr('Search for a Member...')"
                 :items="memberOptions"
                 :get-key-from-item="getKeyFromItem"
                 :get-name-for-item="getNameForItem">
@@ -91,29 +92,29 @@ async function createTag(name: string) {
                         data-testid="goal_filter_member_ids"
                         :count="model.member_ids.length"
                         :active="model.member_ids.length > 0"
-                        title="Members"
+                        :title="tr('Members')"
                         :icon="UserGroupIcon" />
                 </template>
             </MultiselectDropdown>
             <MultiselectDropdown
                 v-model="model.project_ids"
-                search-placeholder="Search for a Project..."
+                :search-placeholder="tr('Search for a Project...')"
                 :items="visibleProjects"
                 :get-key-from-item="getKeyFromItem"
                 :get-name-for-item="getNameForItem"
-                no-item-label="No Project">
+                :no-item-label="tr('No Project')">
                 <template #trigger>
                     <ReportingFilterBadge
                         data-testid="goal_filter_project_ids"
                         :count="model.project_ids.length"
                         :active="model.project_ids.length > 0"
-                        title="Projects"
+                        :title="tr('Projects')"
                         :icon="FolderIcon" />
                 </template>
             </MultiselectDropdown>
             <MultiselectDropdown
                 v-model="model.task_ids"
-                search-placeholder="Search for a Task..."
+                :search-placeholder="tr('Search for a Task...')"
                 :items="visibleTasks"
                 :get-key-from-item="getKeyFromItem"
                 :get-name-for-item="getNameForItem"
@@ -123,13 +124,13 @@ async function createTag(name: string) {
                         data-testid="goal_filter_task_ids"
                         :count="model.task_ids.length"
                         :active="model.task_ids.length > 0"
-                        title="Tasks"
+                        :title="tr('Tasks')"
                         :icon="CheckCircleIcon" />
                 </template>
             </MultiselectDropdown>
             <MultiselectDropdown
                 v-model="model.client_ids"
-                search-placeholder="Search for a Client..."
+                :search-placeholder="tr('Search for a Client...')"
                 :items="clients"
                 :get-key-from-item="getKeyFromItem"
                 :get-name-for-item="getNameForItem"
@@ -139,7 +140,7 @@ async function createTag(name: string) {
                         data-testid="goal_filter_client_ids"
                         :count="model.client_ids.length"
                         :active="model.client_ids.length > 0"
-                        title="Clients"
+                        :title="tr('Clients')"
                         :icon="UserCircleIcon" />
                 </template>
             </MultiselectDropdown>
@@ -149,7 +150,7 @@ async function createTag(name: string) {
                         data-testid="goal_filter_tag_ids"
                         :count="model.tag_ids.length"
                         :active="model.tag_ids.length > 0"
-                        title="Tags"
+                        :title="tr('Tags')"
                         :icon="TagIcon" />
                 </template>
                 <template #content-before-list>
@@ -157,7 +158,7 @@ async function createTag(name: string) {
                         <div
                             id="goal-tag-match-type-label"
                             class="mb-1.5 px-2 text-xs font-medium text-text-tertiary uppercase">
-                            Match
+                            {{ tr('Match') }}
                         </div>
                         <RadioGroupRoot
                             :model-value="model.tag_match_type"
@@ -201,9 +202,9 @@ async function createTag(name: string) {
                     </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem :value="null">Both</SelectItem>
-                    <SelectItem value="true">Billable</SelectItem>
-                    <SelectItem value="false">Non Billable</SelectItem>
+                    <SelectItem :value="null">{{ tr('Both') }}</SelectItem>
+                    <SelectItem value="true">{{ tr('Billable') }}</SelectItem>
+                    <SelectItem value="false">{{ tr('Non Billable') }}</SelectItem>
                 </SelectContent>
             </Select>
             <Select v-if="breaksEnabled" v-model="model.time_entry_type">
@@ -230,14 +231,14 @@ async function createTag(name: string) {
                     </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem :value="null">Both</SelectItem>
-                    <SelectItem value="work">Work time</SelectItem>
-                    <SelectItem value="break">Breaks</SelectItem>
+                    <SelectItem :value="null">{{ tr('Both') }}</SelectItem>
+                    <SelectItem value="work">{{ tr('Work time') }}</SelectItem>
+                    <SelectItem value="break">{{ tr('Breaks') }}</SelectItem>
                 </SelectContent>
             </Select>
         </div>
         <p v-if="memberOptions && model.member_ids.length > 0" class="text-xs text-text-tertiary">
-            Selected members do not get access to the goal.
+            {{ tr('Selected members do not get access to the goal.') }}
         </p>
     </div>
 </template>

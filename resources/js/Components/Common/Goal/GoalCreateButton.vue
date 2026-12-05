@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import UpgradeModal from '@/packages/ui/src/UpgradeModal.vue';
 import GoalCreateModal from '@/Components/Common/Goal/GoalCreateModal.vue';
@@ -26,6 +27,6 @@ function onClick() {
     <GoalCreateModal v-model:show="showCreateGoalModal"></GoalCreateModal>
     <UpgradeModal v-model:show="showUpgradeModal" feature="goals" />
     <SecondaryButton :icon="PlusIcon" @click="onClick">
-        <slot>Create Goal</slot>
+        <slot>{{ tr('Create Goal') }}</slot>
     </SecondaryButton>
 </template>

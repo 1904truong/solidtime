@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from './i18n/tr';
 import EstimatedTimeInput from '@/packages/ui/src/Input/EstimatedTimeInput.vue';
 import { ClockIcon } from '@heroicons/vue/20/solid';
 import { Field, FieldDescription, FieldLabel } from './field';
@@ -9,13 +10,13 @@ const emit = defineEmits(['submit']);
 
 <template>
     <Field>
-        <FieldLabel for="time_estimated" :icon="ClockIcon">Time Estimated</FieldLabel>
+        <FieldLabel for="time_estimated" :icon="ClockIcon">{{ tr('Time Estimated') }}</FieldLabel>
         <EstimatedTimeInput
             id="time_estimated"
             v-model="model"
             @submit="emit('submit')"></EstimatedTimeInput>
         <FieldDescription>
-            You can type natural language like
+            {{ tr('You can type natural language like') }}
             <span class="font-semibold">2h 30m</span>
         </FieldDescription>
     </Field>

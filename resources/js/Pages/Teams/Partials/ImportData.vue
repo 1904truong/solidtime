@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed, onMounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { ArrowDownOnSquareIcon, ExclamationTriangleIcon } from '@heroicons/vue/24/outline';
@@ -52,14 +53,16 @@ function statusLabel(item: Import): string {
 <template>
     <!-- Same spacing between title and card as the dashboard cards -->
     <div class="flex flex-col gap-1.5">
-        <CardTitle title="Import Data" :icon="ArrowDownOnSquareIcon"></CardTitle>
+        <CardTitle :title="tr('Import Data')" :icon="ArrowDownOnSquareIcon"></CardTitle>
         <div v-if="billableRatesLocked" class="mb-1.5 text-sm text-text-secondary">
             <p class="flex items-start space-x-2">
                 <ExclamationTriangleIcon class="h-5 min-w-0 w-5 text-yellow-500 shrink-0" />
                 <span>
-                    Billable rates and billable status will not be imported, since they are not
-                    available in the free plan. All projects and time entries will be imported as
-                    non-billable.
+                    {{
+                        tr(
+                            'Billable rates and billable status will not be imported, since they are not available in the free plan. All projects and time entries will be imported as non-billable.'
+                        )
+                    }}
                 </span>
             </p>
         </div>
@@ -70,7 +73,7 @@ function statusLabel(item: Import): string {
 
         <Card v-if="openSource === null && imports.length > 0" class="mt-1.5">
             <div class="px-4 py-3 sm:px-5 text-sm" data-testid="recent_imports">
-                <div class="font-semibold text-text-primary pb-2">Recent imports</div>
+                <div class="font-semibold text-text-primary pb-2">{{ tr('Recent imports') }}</div>
                 <ul>
                     <li
                         v-for="item in imports"
@@ -102,13 +105,13 @@ function statusLabel(item: Import): string {
                         <div
                             v-if="item.status === 'completed' && item.report"
                             class="text-text-secondary text-xs pt-1">
-                            {{ item.report.time_entries.created }} time entries,
-                            {{ item.report.projects.created }} projects,
-                            {{ item.report.clients.created }} clients,
-                            {{ item.report.tasks.created }} tasks created<template
-                                v-if="item.report.time_entries.skipped > 0"
-                                >, {{ item.report.time_entries.skipped }} existing time entries
-                                skipped</template
+                            {{ item.report.time_entries.created }} {{ tr('time entries,') }}
+                            {{ item.report.projects.created }} {{ tr('projects,') }}
+                            {{ item.report.clients.created }} {{ tr('clients,') }}
+                            {{ item.report.tasks.created }} {{ tr('tasks created')
+                            }}<template v-if="item.report.time_entries.skipped > 0"
+                                >, {{ item.report.time_entries.skipped }}
+                                {{ tr('existing time entries skipped') }}</template
                             >
                         </div>
                         <div

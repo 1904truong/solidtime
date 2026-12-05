@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
@@ -20,7 +21,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Forgot Password" />
+    <Head :title="tr('Forgot Password')" />
 
     <AuthenticationCard>
         <template #logo>
@@ -28,8 +29,11 @@ const submit = () => {
         </template>
 
         <div class="mb-4 text-sm text-text-secondary">
-            Forgot your password? No problem. Just let us know your email address and we will email
-            you a password reset link that will allow you to choose a new one.
+            {{
+                tr(
+                    'Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.'
+                )
+            }}
         </div>
 
         <div v-if="status" class="mb-4 font-medium text-sm text-green-400">
@@ -54,7 +58,7 @@ const submit = () => {
                 <PrimaryButton
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing">
-                    Email Password Reset Link
+                    {{ tr('Email Password Reset Link') }}
                 </PrimaryButton>
             </div>
         </form>

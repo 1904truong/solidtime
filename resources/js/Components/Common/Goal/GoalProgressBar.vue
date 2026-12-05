@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed, inject, type ComputedRef } from 'vue';
 import type { Goal, Organization } from '@/packages/api/src';
 import { formatHumanReadableDuration } from '@/packages/ui/src/utils/time';
@@ -50,7 +51,7 @@ function format(seconds: number) {
                 format(goal.progress.tracked_seconds)
             }}</span>
             <span v-if="!hideTarget" class="text-text-secondary">
-                of {{ format(goal.target_seconds) }}
+                {{ tr('of') }} {{ format(goal.target_seconds) }}
             </span>
         </div>
     </div>

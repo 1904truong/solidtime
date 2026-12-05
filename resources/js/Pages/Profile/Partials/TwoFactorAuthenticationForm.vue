@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref, computed, watch } from 'vue';
 import { router, useForm, usePage } from '@inertiajs/vue3';
 import ActionSection from '@/Components/ActionSection.vue';
@@ -109,34 +110,36 @@ const disableTwoFactorAuthentication = () => {
 
 <template>
     <ActionSection>
-        <template #title> Two Factor Authentication </template>
+        <template #title> {{ tr('Two Factor Authentication') }} </template>
 
         <template #description>
-            Add additional security to your account using two factor authentication.
+            {{ tr('Add additional security to your account using two factor authentication.') }}
         </template>
 
         <template #content>
             <h3
                 v-if="twoFactorEnabled && !confirming"
                 class="text-lg font-medium text-text-secondary">
-                You have enabled two factor authentication.
+                {{ tr('You have enabled two factor authentication.') }}
             </h3>
 
             <h3
                 v-else-if="twoFactorEnabled && confirming"
                 class="text-lg font-medium text-text-secondary">
-                Finish enabling two factor authentication.
+                {{ tr('Finish enabling two factor authentication.') }}
             </h3>
 
             <h3 v-else class="text-lg font-medium text-text-primary">
-                You have not enabled two factor authentication.
+                {{ tr('You have not enabled two factor authentication.') }}
             </h3>
 
             <div class="mt-3 max-w-xl text-sm text-text-secondary">
                 <p>
-                    When two factor authentication is enabled, you will be prompted for a secure,
-                    random token during authentication. You may retrieve this token from your
-                    phone's Google Authenticator application.
+                    {{
+                        tr(
+                            "When two factor authentication is enabled, you will be prompted for a secure, random token during authentication. You may retrieve this token from your phone's Google Authenticator application."
+                        )
+                    }}
                 </p>
             </div>
 
@@ -144,25 +147,32 @@ const disableTwoFactorAuthentication = () => {
                 <div v-if="qrCode">
                     <div class="mt-4 max-w-xl text-sm text-text-secondary">
                         <p v-if="confirming" class="font-semibold">
-                            To finish enabling two factor authentication, scan the following QR code
-                            using your phone's authenticator application or enter the setup key and
-                            provide the generated OTP code.
+                            {{
+                                tr(
+                                    "To finish enabling two factor authentication, scan the following QR code using your phone's authenticator application or enter the setup key and provide the generated OTP code."
+                                )
+                            }}
                         </p>
 
                         <p v-else>
-                            Two factor authentication is now enabled. Scan the following QR code
-                            using your phone's authenticator application or enter the setup key.
+                            {{
+                                tr(
+                                    "Two factor authentication is now enabled. Scan the following QR code using your phone's authenticator application or enter the setup key."
+                                )
+                            }}
                         </p>
                     </div>
 
                     <div class="mt-4 p-2 inline-block bg-white" v-html="qrCode" />
 
                     <div v-if="setupKey" class="mt-4 max-w-xl text-sm text-text-secondary">
-                        <p class="font-semibold">Setup Key: <span v-html="setupKey"></span></p>
+                        <p class="font-semibold">
+                            {{ tr('Setup Key:') }} <span v-html="setupKey"></span>
+                        </p>
                     </div>
 
                     <Field v-if="confirming" class="mt-4 w-1/2">
-                        <FieldLabel for="code">Code</FieldLabel>
+                        <FieldLabel for="code">{{ tr('Code') }}</FieldLabel>
 
                         <TextInput
                             id="code"
@@ -184,9 +194,11 @@ const disableTwoFactorAuthentication = () => {
                 <div v-if="recoveryCodes.length > 0 && !confirming">
                     <div class="mt-4 max-w-xl text-sm text-muted">
                         <p class="font-semibold">
-                            Store these recovery codes in a secure password manager. They can be
-                            used to recover access to your account if your two factor authentication
-                            device is lost.
+                            {{
+                                tr(
+                                    'Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost.'
+                                )
+                            }}
                         </p>
                     </div>
 
@@ -206,7 +218,7 @@ const disableTwoFactorAuthentication = () => {
                             type="button"
                             :class="{ 'opacity-25': enabling }"
                             :disabled="enabling">
-                            Enable
+                            {{ tr('Enable') }}
                         </PrimaryButton>
                     </ConfirmsPassword>
                 </div>
@@ -219,7 +231,7 @@ const disableTwoFactorAuthentication = () => {
                             class="me-3"
                             :class="{ 'opacity-25': enabling }"
                             :disabled="enabling">
-                            Confirm
+                            {{ tr('Confirm') }}
                         </PrimaryButton>
                     </ConfirmsPassword>
 
@@ -227,7 +239,7 @@ const disableTwoFactorAuthentication = () => {
                         <SecondaryButton
                             v-if="recoveryCodes.length > 0 && !confirming"
                             class="me-3">
-                            Regenerate Recovery Codes
+                            {{ tr('Regenerate Recovery Codes') }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -235,7 +247,7 @@ const disableTwoFactorAuthentication = () => {
                         <SecondaryButton
                             v-if="recoveryCodes.length === 0 && !confirming"
                             class="me-3">
-                            Show Recovery Codes
+                            {{ tr('Show Recovery Codes') }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -244,7 +256,7 @@ const disableTwoFactorAuthentication = () => {
                             v-if="confirming"
                             :class="disabling ? 'opacity-25' : ''"
                             :disabled="disabling">
-                            Cancel
+                            {{ tr('Cancel') }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -253,7 +265,7 @@ const disableTwoFactorAuthentication = () => {
                             v-if="!confirming"
                             :class="{ 'opacity-25': disabling }"
                             :disabled="disabling">
-                            Disable
+                            {{ tr('Disable') }}
                         </DangerButton>
                     </ConfirmsPassword>
                 </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { nextTick, ref } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
@@ -37,7 +38,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Two-factor Confirmation" />
+    <Head :title="tr('Two-factor Confirmation')" />
 
     <AuthenticationCard>
         <template #logo>
@@ -46,19 +47,25 @@ const submit = () => {
 
         <div class="mb-4 text-sm text-text-secondary">
             <template v-if="!recovery">
-                Please confirm access to your account by entering the authentication code provided
-                by your authenticator application.
+                {{
+                    tr(
+                        'Please confirm access to your account by entering the authentication code provided by your authenticator application.'
+                    )
+                }}
             </template>
 
             <template v-else>
-                Please confirm access to your account by entering one of your emergency recovery
-                codes.
+                {{
+                    tr(
+                        'Please confirm access to your account by entering one of your emergency recovery codes.'
+                    )
+                }}
             </template>
         </div>
 
         <form @submit.prevent="submit">
             <Field v-if="!recovery">
-                <FieldLabel for="code">Code</FieldLabel>
+                <FieldLabel for="code">{{ tr('Code') }}</FieldLabel>
                 <TextInput
                     id="code"
                     ref="codeInput"
@@ -72,7 +79,7 @@ const submit = () => {
             </Field>
 
             <Field v-else>
-                <FieldLabel for="recovery_code">Recovery Code</FieldLabel>
+                <FieldLabel for="recovery_code">{{ tr('Recovery Code') }}</FieldLabel>
                 <TextInput
                     id="recovery_code"
                     ref="recoveryCodeInput"
@@ -90,16 +97,16 @@ const submit = () => {
                     type="button"
                     class="text-sm text-text-secondary hover:text-text-primary underline cursor-pointer"
                     @click.prevent="toggleRecovery">
-                    <template v-if="!recovery"> Use a recovery code</template>
+                    <template v-if="!recovery"> {{ tr('Use a recovery code') }}</template>
 
-                    <template v-else> Use an authentication code</template>
+                    <template v-else> {{ tr('Use an authentication code') }}</template>
                 </button>
 
                 <PrimaryButton
                     class="ms-4"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing">
-                    Log in
+                    {{ tr('Log in') }}
                 </PrimaryButton>
             </div>
         </form>

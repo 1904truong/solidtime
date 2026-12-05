@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { ref } from 'vue';
@@ -51,26 +52,29 @@ async function submit() {
     <DialogModal closeable :show="show" @close="show = false">
         <template #title>
             <div class="flex space-x-2">
-                <span> Deactivate User </span>
+                <span> {{ tr('Deactivate User') }} </span>
             </div>
         </template>
 
         <template #content>
             <p>
-                Deactivating the user <strong>{{ member.name }} </strong> will remove the user's
-                access to the organization. You will not be billed for inactive users and all time
-                entries will be preserved.
+                {{ tr('Deactivating the user') }} <strong>{{ member.name }} </strong>
+                {{
+                    tr(
+                        "will remove the user's access to the organization. You will not be billed for inactive users and all time entries will be preserved."
+                    )
+                }}
             </p>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
 
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit()">
-                Deactivate
+                {{ tr('Deactivate') }}
             </PrimaryButton>
         </template>
     </DialogModal>

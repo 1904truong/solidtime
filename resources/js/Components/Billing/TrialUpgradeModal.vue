@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/packages/ui/src/dialog';
 import { Button } from '@/packages/ui/src/Buttons';
@@ -31,13 +32,13 @@ function cancelTrial() {
                 <div
                     class="mx-auto inline-flex items-center gap-1.5 rounded-full border border-border-secondary bg-card-background px-3 py-1 text-xs font-medium text-text-primary">
                     <SparklesIcon class="h-3.5 w-3.5 text-accent-500 dark:text-accent-300" />
-                    {{ daysLeftLabel }} left in your trial
+                    {{ daysLeftLabel }} {{ tr('left in your trial') }}
                 </div>
                 <DialogTitle class="mt-4 text-xl font-semibold tracking-tight text-text-primary">
-                    Keep solidtime Professional
+                    {{ tr('Keep solidtime Professional') }}
                 </DialogTitle>
                 <DialogDescription class="mt-1.5 text-sm text-text-secondary">
-                    Upgrade now to keep these features after your trial ends.
+                    {{ tr('Upgrade now to keep these features after your trial ends.') }}
                 </DialogDescription>
             </div>
 
@@ -63,7 +64,7 @@ function cancelTrial() {
                     data-testid="trial_upgrade_modal_cta"
                     class="w-full bg-accent-500 px-4 font-semibold text-white shadow-[0_0_24px_-6px] shadow-accent-500/60 hover:bg-accent-400"
                     @click="goToBilling">
-                    Upgrade to Professional
+                    {{ tr('Upgrade to Professional') }}
                 </Button>
                 <Button
                     variant="ghost"
@@ -71,7 +72,7 @@ function cancelTrial() {
                     data-testid="trial_upgrade_modal_cancel_trial"
                     class="font-normal text-text-tertiary hover:text-text-primary"
                     @click="cancelTrial">
-                    Cancel trial
+                    {{ tr('Cancel trial') }}
                 </Button>
             </div>
         </DialogContent>

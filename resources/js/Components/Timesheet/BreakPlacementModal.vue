@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
@@ -183,7 +184,7 @@ async function submit() {
         <template #title>
             <div class="flex items-center space-x-2">
                 <Coffee class="w-5 h-5 text-text-secondary" />
-                <span>Add break</span>
+                <span>{{ tr('Add break') }}</span>
             </div>
         </template>
 
@@ -217,9 +218,11 @@ async function submit() {
                     v-if="feasible && resultMisaligned"
                     data-testid="break_placement_misaligned_warning"
                     class="rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-700 dark:text-yellow-400">
-                    At this time the break would sit more than
-                    {{ BREAK_GAP_TOLERANCE_MINUTES }} minutes away from your work entries and will
-                    be flagged as misaligned.
+                    {{ tr('At this time the break would sit more than') }}
+                    {{ BREAK_GAP_TOLERANCE_MINUTES }}
+                    {{
+                        tr('minutes away from your work entries and will be flagged as misaligned.')
+                    }}
                 </div>
                 <!-- `request` guard (not just !feasible): when the request is cleared on save,
                      the dialog fades out with content still mounted — don't flash the error then -->
@@ -237,13 +240,13 @@ async function submit() {
         </template>
 
         <template #footer>
-            <SecondaryButton @click="emit('cancel')">Cancel</SecondaryButton>
+            <SecondaryButton @click="emit('cancel')">{{ tr('Cancel') }}</SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving || !feasible }"
                 :disabled="saving || !feasible"
                 @click="submit">
-                Add break
+                {{ tr('Add break') }}
             </PrimaryButton>
         </template>
     </DialogModal>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { SecondaryButton } from '@/packages/ui/src';
 import { ArrowDownTrayIcon, LockClosedIcon } from '@heroicons/vue/20/solid';
 import {
@@ -32,20 +33,28 @@ function triggerDownload(format: ExportFormat) {
 <template>
     <DropdownMenu>
         <DropdownMenuTrigger as-child>
-            <SecondaryButton :icon="ArrowDownTrayIcon" :loading> Export </SecondaryButton>
+            <SecondaryButton :icon="ArrowDownTrayIcon" :loading>
+                {{ tr('Export') }}
+            </SecondaryButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
             <DropdownMenuItem @click="triggerDownload('pdf')">
                 <div class="flex items-center space-x-2">
-                    <span>Export as PDF</span>
+                    <span>{{ tr('Export as PDF') }}</span>
                     <LockClosedIcon
                         v-if="!isAllowedToPerformPremiumAction()"
                         class="w-3.5 text-text-tertiary" />
                 </div>
             </DropdownMenuItem>
-            <DropdownMenuItem @click="triggerDownload('xlsx')"> Export as Excel </DropdownMenuItem>
-            <DropdownMenuItem @click="triggerDownload('csv')"> Export as CSV </DropdownMenuItem>
-            <DropdownMenuItem @click="triggerDownload('ods')"> Export as ODS </DropdownMenuItem>
+            <DropdownMenuItem @click="triggerDownload('xlsx')">
+                {{ tr('Export as Excel') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem @click="triggerDownload('csv')">
+                {{ tr('Export as CSV') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem @click="triggerDownload('ods')">
+                {{ tr('Export as ODS') }}
+            </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>
     <UpgradeModal v-model:show="showPremiumModal" feature="pdf-reports" />

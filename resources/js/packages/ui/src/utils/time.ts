@@ -1,3 +1,4 @@
+import { tr } from '../i18n/tr';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 import relativeTime from 'dayjs/plugin/relativeTime';
@@ -263,9 +264,9 @@ export function formatHumanReadableDate(date: string) {
     const today = dayjs();
 
     if (dateObj.isToday()) {
-        return 'Today';
+        return tr('Today');
     } else if (dateObj.isYesterday()) {
-        return 'Yesterday';
+        return tr('Yesterday');
     }
 
     // Calculate difference in days
@@ -273,7 +274,7 @@ export function formatHumanReadableDate(date: string) {
 
     if (diffInDays > 0 && diffInDays <= 30) {
         // For dates in the past (2-30 days ago)
-        return `${diffInDays} ${diffInDays === 1 ? 'day' : 'days'} ago`;
+        return tr(diffInDays === 1 ? '{n} day ago' : '{n} days ago', { n: diffInDays });
     } else if (diffInDays < 0 && diffInDays >= -30) {
         // For dates in the future (within 30 days)
         const futureDays = Math.abs(diffInDays);

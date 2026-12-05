@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
@@ -25,7 +26,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Secure Area" />
+    <Head :title="tr('Secure Area')" />
 
     <AuthenticationCard>
         <template #logo>
@@ -33,13 +34,16 @@ const submit = () => {
         </template>
 
         <div class="mb-4 text-sm text-text-secondary">
-            This is a secure area of the application. Please confirm your password before
-            continuing.
+            {{
+                tr(
+                    'This is a secure area of the application. Please confirm your password before continuing.'
+                )
+            }}
         </div>
 
         <form @submit.prevent="submit">
             <Field>
-                <FieldLabel for="password">Password</FieldLabel>
+                <FieldLabel for="password">{{ tr('Password') }}</FieldLabel>
                 <TextInput
                     id="password"
                     ref="passwordInput"
@@ -57,7 +61,7 @@ const submit = () => {
                     class="ms-4"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing">
-                    Confirm
+                    {{ tr('Confirm') }}
                 </PrimaryButton>
             </div>
         </form>

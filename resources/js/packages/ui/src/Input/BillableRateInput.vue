@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { ref } from 'vue';
 import { useFocus } from '@vueuse/core';
 import {
@@ -52,7 +53,7 @@ function formatValue(modelValue: number | null) {
             @update:model-value="(value) => (model = value ? value * 100 : null)">
             <NumberFieldContent>
                 <NumberFieldDecrement />
-                <NumberFieldInput placeholder="Billable Rate" />
+                <NumberFieldInput :placeholder="tr('Billable Rate')" />
                 <NumberFieldIncrement />
             </NumberFieldContent>
         </NumberField>

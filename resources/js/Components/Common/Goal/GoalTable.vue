@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { Target } from '@lucide/vue';
 import type { Goal } from '@/packages/api/src';
 import GoalTableRow from '@/Components/Common/Goal/GoalTableRow.vue';
@@ -44,12 +45,16 @@ const gridTemplateColumns = [
                         {{ props.showingArchived ? 'No archived goals found' : 'No goals found' }}
                     </h3>
                     <p v-if="canCreateGoals() && !props.showingArchived" class="pb-5">
-                        Set yourself a target and track your progress every day, week or month.
+                        {{
+                            tr(
+                                'Set yourself a target and track your progress every day, week or month.'
+                            )
+                        }}
                     </p>
                     <GoalCreateButton
                         v-if="canCreateGoals() && !props.showingArchived"
                         :can-create-more-goals="props.canCreateMoreGoals"
-                        >Create your first goal
+                        >{{ tr('Create your first goal') }}
                     </GoalCreateButton>
                 </div>
                 <template v-for="goal in props.goals" :key="goal.id">

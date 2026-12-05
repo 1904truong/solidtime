@@ -1,3 +1,4 @@
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed, ref, type Ref } from 'vue';
 import type { Project, TimeEntry } from '@/packages/api/src';
 import type { TimesheetRow, TimesheetRowKey } from '@/utils/useTimesheetGrid';
@@ -30,7 +31,7 @@ export function useTimesheetRowDeletion(
     });
 
     const deleteRowProjectName = computed(() => {
-        if (!rowToDelete.value?.projectId) return 'No Project';
+        if (!rowToDelete.value?.projectId) return tr('No Project');
         return projects.value.find((p) => p.id === rowToDelete.value?.projectId)?.name ?? 'Unknown';
     });
 

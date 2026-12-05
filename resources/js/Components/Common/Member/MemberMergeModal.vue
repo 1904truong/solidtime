@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { ref } from 'vue';
@@ -66,14 +67,15 @@ async function submit() {
     <DialogModal closeable :show="show" @close="show = false">
         <template #title>
             <div class="flex space-x-2">
-                <span> Merge Member </span>
+                <span> {{ tr('Merge Member') }} </span>
             </div>
         </template>
 
         <template #content>
             <p>
-                Merging the user <strong>{{ member.name }} </strong> into another one will transfer
-                all time entries to the new user. <strong>This cannot be reverted!</strong>
+                {{ tr('Merging the user') }} <strong>{{ member.name }} </strong>
+                {{ tr('into another one will transfer all time entries to the new user.') }}
+                <strong>{{ tr('This cannot be reverted!') }}</strong>
             </p>
             <div class="py-5 flex flex-col md:flex-row gap-6 items-center">
                 <div class="flex-1">
@@ -94,14 +96,14 @@ async function submit() {
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
 
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit()">
-                Merge Member
+                {{ tr('Merge Member') }}
             </PrimaryButton>
         </template>
     </DialogModal>

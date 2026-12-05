@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import axios from 'axios';
 import { router } from '@inertiajs/vue3';
 import { fetchToken } from '@/utils/session';
+import { tr } from '@/packages/ui/src/i18n/tr';
 
 export type NotificationType = 'success' | 'error';
 
@@ -20,7 +21,12 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
     function addNotification(type: NotificationType, title: string, message?: string) {
         const uuid = Math.random().toString(36).substring(7);
-        notifications.value.push({ title, message, type, uuid });
+        notifications.value.push({
+            title: tr(title),
+            message: message === undefined ? undefined : tr(message),
+            type,
+            uuid,
+        });
 
         setTimeout(() => {
             removeNotification(uuid);

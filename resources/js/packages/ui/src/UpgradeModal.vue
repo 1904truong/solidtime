@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from './i18n/tr';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './dialog';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import { computed, type Component } from 'vue';
@@ -130,7 +131,7 @@ const orderedFeatures = computed(() => [
             <div class="px-8 pt-9 pb-6">
                 <UpgradeCtaFooter
                     align="stack"
-                    label="Upgrade to Professional"
+                    :label="tr('Upgrade to Professional')"
                     class="mx-auto max-w-xs"
                     @close="show = false" />
             </div>

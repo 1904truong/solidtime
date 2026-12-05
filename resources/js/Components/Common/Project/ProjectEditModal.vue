@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TextInput from '@/packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -82,7 +83,7 @@ async function submitBillableRate() {
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Edit Project {{ props.originalProject.name }} </span>
+                <span> {{ tr('Edit Project') }} {{ props.originalProject.name }} </span>
             </div>
         </template>
 
@@ -90,17 +91,17 @@ async function submitBillableRate() {
             <FieldGroup>
                 <FieldGroup class="flex-row items-end">
                     <Field class="w-auto text-center">
-                        <FieldLabel for="color">Color</FieldLabel>
+                        <FieldLabel for="color">{{ tr('Color') }}</FieldLabel>
                         <ProjectColorSelector v-model="project.color"></ProjectColorSelector>
                     </Field>
                     <Field class="w-full">
-                        <FieldLabel for="projectName">Project name</FieldLabel>
+                        <FieldLabel for="projectName">{{ tr('Project name') }}</FieldLabel>
                         <TextInput
                             id="projectName"
                             ref="projectNameInput"
                             v-model="project.name"
                             type="text"
-                            placeholder="Project Name"
+                            :placeholder="tr('Project Name')"
                             class="block w-full"
                             required
                             autocomplete="projectName"
@@ -108,7 +109,7 @@ async function submitBillableRate() {
                     </Field>
                 </FieldGroup>
                 <Field>
-                    <FieldLabel for="client" :icon="UserCircleIcon">Client</FieldLabel>
+                    <FieldLabel for="client" :icon="UserCircleIcon">{{ tr('Client') }}</FieldLabel>
                     <ClientDropdown v-model="project.client_id" :create-client :clients="clients">
                         <template #trigger>
                             <Button variant="input" class="w-full justify-between">
@@ -132,14 +133,14 @@ async function submitBillableRate() {
             </FieldGroup>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
 
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Update Project
+                {{ tr('Update Project') }}
             </PrimaryButton>
         </template>
     </DialogModal>

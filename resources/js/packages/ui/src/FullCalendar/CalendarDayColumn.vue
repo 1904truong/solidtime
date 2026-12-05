@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import FullCalendarEventContent from './FullCalendarEventContent.vue';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '..';
 import type { DayEvent, ActivityBox } from './calendarTypes';
@@ -216,7 +217,7 @@ const emit = defineEmits<{
                         <div
                             v-if="getActivityBoxActivities(abox).length > 5"
                             class="mt-1 text-[11px] opacity-70 italic">
-                            ...and {{ getActivityBoxActivities(abox).length - 5 }} more
+                            ...and {{ getActivityBoxActivities(abox).length - 5 }} {{ tr('more') }}
                         </div>
                     </div>
                 </TooltipContent>

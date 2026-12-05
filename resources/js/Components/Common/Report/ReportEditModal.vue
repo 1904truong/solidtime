@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TextInput from '../../../packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '../../../packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -99,32 +100,32 @@ async function submit() {
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Create Report </span>
+                <span> {{ tr('Create Report') }} </span>
             </div>
         </template>
 
         <template #content>
             <div class="items-center space-y-4 w-full">
                 <Field class="w-full">
-                    <FieldLabel for="name">Name</FieldLabel>
+                    <FieldLabel for="name">{{ tr('Name') }}</FieldLabel>
                     <TextInput id="name" v-model="report.name" class="w-full"></TextInput>
                 </Field>
                 <Field>
-                    <FieldLabel for="description">Description</FieldLabel>
+                    <FieldLabel for="description">{{ tr('Description') }}</FieldLabel>
                     <TextInput
                         id="description"
                         v-model="report.description"
                         class="w-full"></TextInput>
                 </Field>
                 <Field>
-                    <FieldLabel>Visibility</FieldLabel>
+                    <FieldLabel>{{ tr('Visibility') }}</FieldLabel>
                     <div class="flex items-center space-x-12">
                         <Field orientation="horizontal" class="px-2 py-3">
                             <Checkbox id="is_public" v-model:checked="report.is_public"></Checkbox>
-                            <FieldLabel for="is_public">Public</FieldLabel>
+                            <FieldLabel for="is_public">{{ tr('Public') }}</FieldLabel>
                         </Field>
                         <Field v-if="report.is_public" orientation="horizontal">
-                            <FieldLabel for="public_until">Expires at</FieldLabel>
+                            <FieldLabel for="public_until">{{ tr('Expires at') }}</FieldLabel>
                             <DatePicker v-model="localPublicUntil" clearable></DatePicker>
                         </Field>
                     </div>
@@ -132,13 +133,13 @@ async function submit() {
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Update Report
+                {{ tr('Update Report') }}
             </PrimaryButton>
         </template>
     </DialogModal>

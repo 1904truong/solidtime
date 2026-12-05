@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import type { Task } from '@/packages/api/src';
 import { CheckCircleIcon } from '@heroicons/vue/20/solid';
 import { useTasksStore } from '@/utils/useTasks';
@@ -68,10 +69,10 @@ const showTaskEditModal = ref(false);
             class="whitespace-nowrap px-3 py-4 text-sm text-text-secondary flex space-x-1 items-center font-medium">
             <template v-if="task.is_done">
                 <CheckCircleIcon class="w-5"></CheckCircleIcon>
-                <span>Done</span>
+                <span>{{ tr('Done') }}</span>
             </template>
             <template v-else>
-                <span>Active</span>
+                <span>{{ tr('Active') }}</span>
             </template>
         </div>
         <div

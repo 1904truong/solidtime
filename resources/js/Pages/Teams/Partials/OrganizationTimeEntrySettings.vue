@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import FormSection from '@/Components/FormSection.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import { onMounted, ref } from 'vue';
@@ -49,10 +50,13 @@ async function submit() {
 
 <template>
     <FormSection>
-        <template #title>Organization Settings</template>
+        <template #title>{{ tr('Organization Settings') }}</template>
         <template #description>
-            Configure various settings for your organization, including time entry and task
-            management permissions.
+            {{
+                tr(
+                    'Configure various settings for your organization, including time entry and task management permissions.'
+                )
+            }}
         </template>
 
         <template #form>
@@ -61,27 +65,29 @@ async function submit() {
                     <Checkbox
                         id="preventOverlappingTimeEntries"
                         v-model:checked="form.prevent_overlapping_time_entries" />
-                    <FieldLabel for="preventOverlappingTimeEntries"
-                        >Prevent overlapping time entries (new entries only)</FieldLabel
-                    >
+                    <FieldLabel for="preventOverlappingTimeEntries">{{
+                        tr('Prevent overlapping time entries (new entries only)')
+                    }}</FieldLabel>
                 </Field>
                 <Field orientation="horizontal">
                     <Checkbox
                         id="employeesCanManageTasks"
                         v-model:checked="form.employees_can_manage_tasks" />
-                    <FieldLabel for="employeesCanManageTasks"
-                        >Allow Employees to manage tasks</FieldLabel
-                    >
+                    <FieldLabel for="employeesCanManageTasks">{{
+                        tr('Allow Employees to manage tasks')
+                    }}</FieldLabel>
                 </Field>
                 <Field orientation="horizontal">
                     <Checkbox id="breaksEnabled" v-model:checked="form.breaks_enabled" />
-                    <FieldLabel for="breaksEnabled">Allow tracking breaks</FieldLabel>
+                    <FieldLabel for="breaksEnabled">{{ tr('Allow tracking breaks') }}</FieldLabel>
                 </Field>
             </div>
         </template>
 
         <template #actions>
-            <PrimaryButton :disabled="mutation.isPending.value" @click="submit">Save</PrimaryButton>
+            <PrimaryButton :disabled="mutation.isPending.value" @click="submit">{{
+                tr('Save')
+            }}</PrimaryButton>
         </template>
     </FormSection>
 </template>

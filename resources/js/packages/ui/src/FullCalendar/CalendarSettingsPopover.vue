@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { Popover, PopoverContent, PopoverTrigger, Button } from '..';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '..';
 import { Field, FieldLabel } from '../field';
@@ -103,21 +104,25 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
 <template>
     <Popover>
         <PopoverTrigger as-child>
-            <Button variant="outline" size="sm" aria-label="Calendar settings" class="h-8 w-8 p-0">
+            <Button
+                variant="outline"
+                size="sm"
+                :aria-label="tr('Calendar settings')"
+                class="h-8 w-8 p-0">
                 <Settings class="h-4 w-4 text-muted-foreground" />
             </Button>
         </PopoverTrigger>
         <PopoverContent align="end" class="w-72 p-4">
             <div class="space-y-4">
-                <div class="text-sm font-semibold">Calendar Settings</div>
+                <div class="text-sm font-semibold">{{ tr('Calendar Settings') }}</div>
 
                 <Field>
-                    <FieldLabel for="calendar-snap">Snap Interval</FieldLabel>
+                    <FieldLabel for="calendar-snap">{{ tr('Snap Interval') }}</FieldLabel>
                     <Select
                         :model-value="snapMinutes"
                         @update:model-value="(v) => onSnapChange(v as string)">
                         <SelectTrigger id="calendar-snap" size="sm" class="w-full">
-                            <SelectValue placeholder="Snap interval" />
+                            <SelectValue :placeholder="tr('Snap interval')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -131,12 +136,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-start-hour">Start Time</FieldLabel>
+                    <FieldLabel for="calendar-start-hour">{{ tr('Start Time') }}</FieldLabel>
                     <Select
                         :model-value="startHour"
                         @update:model-value="(v) => onStartHourChange(v as string)">
                         <SelectTrigger id="calendar-start-hour" size="sm" class="w-full">
-                            <SelectValue placeholder="Start time" />
+                            <SelectValue :placeholder="tr('Start time')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -150,12 +155,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-end-hour">End Time</FieldLabel>
+                    <FieldLabel for="calendar-end-hour">{{ tr('End Time') }}</FieldLabel>
                     <Select
                         :model-value="endHour"
                         @update:model-value="(v) => onEndHourChange(v as string)">
                         <SelectTrigger id="calendar-end-hour" size="sm" class="w-full">
-                            <SelectValue placeholder="End time" />
+                            <SelectValue :placeholder="tr('End time')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -169,12 +174,12 @@ const hourOptions = Array.from({ length: 25 }, (_, i) => ({
                 </Field>
 
                 <Field>
-                    <FieldLabel for="calendar-scale">Grid Scale</FieldLabel>
+                    <FieldLabel for="calendar-scale">{{ tr('Grid Scale') }}</FieldLabel>
                     <Select
                         :model-value="slotMinutes"
                         @update:model-value="(v) => onSlotChange(v as string)">
                         <SelectTrigger id="calendar-scale" size="sm" class="w-full">
-                            <SelectValue placeholder="Grid scale" />
+                            <SelectValue :placeholder="tr('Grid scale')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem

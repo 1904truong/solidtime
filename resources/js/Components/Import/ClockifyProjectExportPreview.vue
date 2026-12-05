@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 // Columns of the "Project export settings" in Clockify, in the order of the two columns there
 const columns = [
     'Name',
@@ -22,7 +23,9 @@ const columns = [
         role="img"
         aria-label="Project export settings in Clockify with all columns selected"
         class="w-full max-w-md rounded-lg border border-card-border bg-card-background px-4 py-3 select-none">
-        <div class="text-xs font-semibold text-text-primary">Project export settings</div>
+        <div class="text-xs font-semibold text-text-primary">
+            {{ tr('Project export settings') }}
+        </div>
         <div class="my-2 border-t border-card-border"></div>
         <div class="flex items-center gap-1.5 text-xs text-text-primary">
             <span
@@ -36,7 +39,7 @@ const columns = [
                         stroke-linejoin="round" />
                 </svg>
             </span>
-            Select all
+            {{ tr('Select all') }}
         </div>
         <div class="mt-1.5 grid grid-flow-col grid-rows-7 gap-x-4 gap-y-1">
             <div
@@ -60,7 +63,7 @@ const columns = [
         <div class="mt-3 flex justify-end">
             <div
                 class="flex h-7 items-center rounded-sm bg-[#03A9F4] px-4 text-xs font-medium uppercase text-white">
-                Save
+                {{ tr('Save') }}
             </div>
         </div>
     </div>

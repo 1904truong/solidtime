@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed, inject, ref, type ComputedRef } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import ActionSection from '@/Components/ActionSection.vue';
@@ -25,23 +26,29 @@ const daysLeftLabel = computed(() => {
 
 <template>
     <ActionSection>
-        <template #title>Trial</template>
+        <template #title>{{ tr('Trial') }}</template>
 
-        <template #description>Your organization is trying out solidtime Professional.</template>
+        <template #description>{{
+            tr('Your organization is trying out solidtime Professional.')
+        }}</template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                Your trial ends in
+                {{ tr('Your trial ends in') }}
                 <span class="font-medium text-text-primary">{{ daysLeftLabel }}</span>
-                <template v-if="trialUntil"> ({{ trialUntil }})</template>. If you don't need the
-                Professional features, you can switch to the Free plan right away.
+                <template v-if="trialUntil"> ({{ trialUntil }})</template
+                >{{
+                    tr(
+                        ". If you don't need the Professional features, you can switch to the Free plan right away."
+                    )
+                }}
             </div>
 
             <div class="mt-5">
                 <SecondaryButton
                     data-testid="cancel_trial_button"
                     @click="showCancelTrialModal = true">
-                    Cancel trial
+                    {{ tr('Cancel trial') }}
                 </SecondaryButton>
             </div>
 

@@ -36,7 +36,7 @@
                             type="button"
                             class="inline-flex rounded-md bg-card-background text-text-secondary hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                             @click="show = false">
-                            <span class="sr-only">Close</span>
+                            <span class="sr-only">{{ tr('Close') }}</span>
                             <XMarkIcon class="h-5 w-5" aria-hidden="true" />
                         </button>
                     </div>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { CheckCircleIcon, XCircleIcon } from '@heroicons/vue/24/outline';
 import { XMarkIcon } from '@heroicons/vue/20/solid';

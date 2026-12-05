@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { useQuery } from '@tanstack/vue-query';
 import { computed } from 'vue';
 import DashboardCard from '@/Components/Dashboard/DashboardCard.vue';
@@ -31,7 +32,7 @@ const { data: last7Days, isLoading } = useQuery({
 </script>
 
 <template>
-    <DashboardCard title="Last 7 Days" :icon="CalendarIcon">
+    <DashboardCard :title="tr('Last 7 Days')" :icon="CalendarIcon">
         <div v-if="isLoading" class="flex justify-center items-center h-40">
             <LoadingSpinner />
         </div>
@@ -44,6 +45,6 @@ const { data: last7Days, isLoading } = useQuery({
                 :history="day.history"
                 :duration="day.duration"></DayOverviewCardEntry>
         </div>
-        <div v-else class="text-center text-gray-500 py-8">No data available</div>
+        <div v-else class="text-center text-gray-500 py-8">{{ tr('No data available') }}</div>
     </DashboardCard>
 </template>

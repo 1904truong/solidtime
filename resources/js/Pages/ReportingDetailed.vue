@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import PageTitle from '@/Components/Common/PageTitle.vue';
@@ -264,26 +265,26 @@ async function downloadExport(format: ExportFormat) {
                 <DropdownMenu>
                     <DropdownMenuTrigger as-child>
                         <SecondaryButton :icon="ArrowDownTrayIcon" :loading="exportLoading">
-                            Export
+                            {{ tr('Export') }}
                         </SecondaryButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuItem @click="triggerExport('pdf')">
                             <div class="flex items-center space-x-2">
-                                <span>Export as PDF</span>
+                                <span>{{ tr('Export as PDF') }}</span>
                                 <LockClosedIcon
                                     v-if="!isAllowedToPerformPremiumAction()"
                                     class="w-3.5 text-text-tertiary" />
                             </div>
                         </DropdownMenuItem>
                         <DropdownMenuItem @click="triggerExport('xlsx')">
-                            Export as Excel
+                            {{ tr('Export as Excel') }}
                         </DropdownMenuItem>
                         <DropdownMenuItem @click="triggerExport('csv')">
-                            Export as CSV
+                            {{ tr('Export as CSV') }}
                         </DropdownMenuItem>
                         <DropdownMenuItem @click="triggerExport('ods')">
-                            Export as ODS
+                            {{ tr('Export as ODS') }}
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
@@ -292,27 +293,27 @@ async function downloadExport(format: ExportFormat) {
                 <DropdownMenuTrigger as-child class="sm:hidden">
                     <button
                         class="p-1.5 rounded-lg border border-border-tertiary text-text-secondary hover:text-text-primary hover:bg-secondary transition"
-                        aria-label="More options">
+                        :aria-label="tr('More options')">
                         <EllipsisVerticalIcon class="w-5 h-5" />
                     </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem @click="triggerExport('pdf')">
                         <div class="flex items-center space-x-2">
-                            <span>Export as PDF</span>
+                            <span>{{ tr('Export as PDF') }}</span>
                             <LockClosedIcon
                                 v-if="!isAllowedToPerformPremiumAction()"
                                 class="w-3.5 text-text-tertiary" />
                         </div>
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('xlsx')">
-                        Export as Excel
+                        {{ tr('Export as Excel') }}
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('csv')">
-                        Export as CSV
+                        {{ tr('Export as CSV') }}
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('ods')">
-                        Export as ODS
+                        {{ tr('Export as ODS') }}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>

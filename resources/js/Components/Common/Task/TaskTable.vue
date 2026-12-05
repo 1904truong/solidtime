@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import { PlusCircleIcon } from '@heroicons/vue/24/solid';
 import { PlusIcon } from '@heroicons/vue/16/solid';
@@ -87,13 +88,15 @@ const createTask = ref(false);
                     @sort="handleSort"></TaskTableHeading>
                 <div v-if="sortedTasks.length === 0" class="col-span-5 py-24 text-center">
                     <PlusCircleIcon class="w-8 text-icon-default inline pb-2"></PlusCircleIcon>
-                    <h3 class="text-text-primary font-semibold">No tasks found</h3>
-                    <p v-if="canCreateTasks()" class="pb-5">Create your first task now!</p>
+                    <h3 class="text-text-primary font-semibold">{{ tr('No tasks found') }}</h3>
+                    <p v-if="canCreateTasks()" class="pb-5">
+                        {{ tr('Create your first task now!') }}
+                    </p>
                     <SecondaryButton
                         v-if="canCreateTasks()"
                         :icon="PlusIcon"
                         @click="createTask = true"
-                        >Create your First Task
+                        >{{ tr('Create your First Task') }}
                     </SecondaryButton>
                 </div>
                 <template v-for="task in sortedTasks" :key="task.id">

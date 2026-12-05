@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed, ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { SparklesIcon } from '@heroicons/vue/16/solid';
@@ -31,20 +32,20 @@ function openBilling() {
             @click="showTrialUpgradeModal = true">
             <span class="flex items-center gap-1.5 font-medium text-text-primary">
                 <SparklesIcon class="h-3.5 w-3.5 text-accent-500 dark:text-accent-300" />
-                Professional trial
+                {{ tr('Professional trial') }}
             </span>
             <span class="text-text-secondary">{{ daysLeftLabel }}</span>
         </Button>
         <div
             v-else-if="isFreePlan() && !isBlocked()"
             class="flex items-center justify-between gap-2 rounded-lg border border-border-secondary bg-card-background py-1.5 pl-2.5 pr-1.5 text-xs">
-            <span class="font-medium text-text-primary">Free plan</span>
+            <span class="font-medium text-text-primary">{{ tr('Free plan') }}</span>
             <Button
                 size="xs"
                 data-testid="sidebar_upgrade_button"
                 class="h-6 bg-accent-500 px-2.5 font-semibold text-white hover:bg-accent-400"
                 @click="openBilling">
-                Upgrade
+                {{ tr('Upgrade') }}
             </Button>
         </div>
 

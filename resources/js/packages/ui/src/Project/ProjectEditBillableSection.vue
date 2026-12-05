@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { Field, FieldDescription, FieldLabel } from '../field';
 import BillableRateInput from '@/packages/ui/src/Input/BillableRateInput.vue';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '..';
@@ -86,20 +87,24 @@ const emit = defineEmits(['submit']);
 
 <template>
     <Field>
-        <FieldLabel for="billable" :icon="BillableIcon">Billable Default</FieldLabel>
+        <FieldLabel for="billable" :icon="BillableIcon">{{ tr('Billable Default') }}</FieldLabel>
         <Select v-model="billableDefault">
             <SelectTrigger id="billable">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="non-billable">Non-billable</SelectItem>
-                <SelectItem value="billable" :disabled="billableFlagLocked">Billable</SelectItem>
+                <SelectItem value="non-billable">{{ tr('Non-billable') }}</SelectItem>
+                <SelectItem value="billable" :disabled="billableFlagLocked">{{
+                    tr('Billable')
+                }}</SelectItem>
             </SelectContent>
         </Select>
         <FieldDescription>{{ billableDescription }}</FieldDescription>
     </Field>
     <Field>
-        <FieldLabel :icon="BillableIcon" for="billableRateType">Billable Rate</FieldLabel>
+        <FieldLabel :icon="BillableIcon" for="billableRateType">{{
+            tr('Billable Rate')
+        }}</FieldLabel>
         <BillableRateInput
             v-if="billableRatesLocked"
             v-model="displayedRate"
@@ -111,8 +116,8 @@ const emit = defineEmits(['submit']);
                     <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="default-rate">Default Rate</SelectItem>
-                    <SelectItem value="custom-rate">Custom Rate</SelectItem>
+                    <SelectItem value="default-rate">{{ tr('Default Rate') }}</SelectItem>
+                    <SelectItem value="custom-rate">{{ tr('Custom Rate') }}</SelectItem>
                 </SelectContent>
             </Select>
             <TooltipProvider v-if="rateType === 'default-rate'">
@@ -126,7 +131,9 @@ const emit = defineEmits(['submit']);
                                 name="billableRate" />
                         </div>
                     </TooltipTrigger>
-                    <TooltipContent> Uses the default rate of the organization </TooltipContent>
+                    <TooltipContent>
+                        {{ tr('Uses the default rate of the organization') }}
+                    </TooltipContent>
                 </Tooltip>
             </TooltipProvider>
             <BillableRateInput

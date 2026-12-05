@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { ClockIcon } from '@heroicons/vue/20/solid';
 import CardTitle from '@/packages/ui/src/CardTitle.vue';
 import { usePage } from '@inertiajs/vue3';
@@ -181,7 +182,7 @@ const { tags } = useTagsQuery();
         :tasks
         :tags
         :clients></TimeEntryCreateModal>
-    <CardTitle title="Time Tracker" :icon="ClockIcon"></CardTitle>
+    <CardTitle :title="tr('Time Tracker')" :icon="ClockIcon"></CardTitle>
     <div class="relative pt-1.5">
         <TimeTrackerRunningInDifferentOrganizationOverlay
             v-if="isRunningInDifferentOrganization"

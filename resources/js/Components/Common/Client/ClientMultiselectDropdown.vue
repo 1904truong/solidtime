@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import MultiselectDropdown from '@/packages/ui/src/Input/MultiselectDropdown.vue';
 import type { Client } from '@/packages/api/src';
 import { useClientsQuery } from '@/utils/useClientsQuery';
@@ -20,7 +21,7 @@ const emit = defineEmits<{
 
 <template>
     <MultiselectDropdown
-        search-placeholder="Search for a Client..."
+        :search-placeholder="tr('Search for a Client...')"
         :items="clients"
         :get-key-from-item="getKeyFromItem"
         :get-name-for-item="getNameForItem"

@@ -1,12 +1,10 @@
 import { watch } from 'vue';
 import { createI18n } from 'vue-i18n';
-import { useLocalStorage } from '@vueuse/core';
+import { language } from '@/packages/ui/src/i18n/tr';
 import en from '@/locales/en.json';
 import vi from '@/locales/vi.json';
 
-export type Language = 'en' | 'vi';
-
-export const language = useLocalStorage<Language>('solidtime/language', 'en');
+export { language };
 
 export const i18n = createI18n({
     legacy: false,

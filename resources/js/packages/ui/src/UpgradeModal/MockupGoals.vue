@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
@@ -21,8 +22,8 @@ const previewGoals = [
         <div class="px-6 pt-4">
             <div
                 class="grid grid-cols-[1fr_170px] border-b border-gray-300/70 pb-1.5 text-[11px] text-gray-400 dark:border-white/10 dark:text-white/40">
-                <span>Goal</span>
-                <span>Progress</span>
+                <span>{{ tr('Goal') }}</span>
+                <span>{{ tr('Progress') }}</span>
             </div>
             <div
                 v-for="goal in previewGoals"

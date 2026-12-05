@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TextInput from '@/packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -53,27 +54,27 @@ useFocus(taskNameInput, { initialValue: true });
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Create Task </span>
+                <span> {{ tr('Create Task') }} </span>
             </div>
         </template>
 
         <template #content>
             <FieldGroup>
                 <Field class="w-full">
-                    <FieldLabel for="taskName">Task name</FieldLabel>
+                    <FieldLabel for="taskName">{{ tr('Task name') }}</FieldLabel>
                     <TextInput
                         id="taskName"
                         ref="taskNameInput"
                         v-model="taskName"
                         type="text"
-                        placeholder="Task Name"
+                        :placeholder="tr('Task Name')"
                         class="block w-full"
                         required
                         autocomplete="taskName"
                         @keydown.enter="submit()" />
                 </Field>
                 <Field class="w-auto">
-                    <FieldLabel :icon="FolderIcon" for="project">Project</FieldLabel>
+                    <FieldLabel :icon="FolderIcon" for="project">{{ tr('Project') }}</FieldLabel>
                     <ProjectDropdown v-model="taskProjectId">
                         <template #trigger="{ selectedProjectName, selectedProjectColor }">
                             <Button variant="input" class="w-full justify-between">
@@ -95,13 +96,13 @@ useFocus(taskNameInput, { initialValue: true });
             </FieldGroup>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel </SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }} </SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Create Task
+                {{ tr('Create Task') }}
             </PrimaryButton>
         </template>
     </DialogModal>

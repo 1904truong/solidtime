@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import UpgradeLockedValue from '@/packages/ui/src/UpgradeLockedValue.vue';
 import { useBillableRatesLock } from '@/packages/ui/src/utils/useBillableRatesLock';
 import { use } from 'echarts/core';
@@ -244,7 +245,7 @@ const option = computed(() => {
     <div
         class="grid space-y-5 sm:space-y-0 sm:gap-x-6 xl:gap-x-6 grid-cols-1 lg:grid-cols-3 xl:grid-cols-4">
         <div class="col-span-2 xl:col-span-3">
-            <CardTitle title="This Week" class="pb-8" :icon="ClockIcon"></CardTitle>
+            <CardTitle :title="tr('This Week')" class="pb-8" :icon="ClockIcon"></CardTitle>
             <v-chart v-if="weeklyHistory" :autoresize="true" class="chart" :option="option" />
 
             <div class="mt-6">
@@ -253,7 +254,7 @@ const option = computed(() => {
         </div>
         <div class="space-y-6">
             <StatCard
-                title="Spent Time"
+                :title="tr('Spent Time')"
                 :value="
                     totalWeeklyTime
                         ? formatReportingDuration(
@@ -264,7 +265,7 @@ const option = computed(() => {
                         : '--'
                 " />
             <StatCard
-                title="Billable Time"
+                :title="tr('Billable Time')"
                 :value="
                     totalWeeklyBillableTime
                         ? formatReportingDuration(
@@ -274,12 +275,12 @@ const option = computed(() => {
                           )
                         : '--'
                 " />
-            <StatCard v-if="billableRatesLocked" title="Billable Amount">
+            <StatCard v-if="billableRatesLocked" :title="tr('Billable Amount')">
                 <UpgradeLockedValue />
             </StatCard>
             <StatCard
                 v-else
-                title="Billable Amount"
+                :title="tr('Billable Amount')"
                 :value="
                     totalWeeklyBillableAmount
                         ? formatCents(

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TextInput from '@/packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -39,7 +40,7 @@ useFocus(tagNameInput, { initialValue: true });
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Update Tag </span>
+                <span> {{ tr('Update Tag') }} </span>
             </div>
         </template>
 
@@ -51,7 +52,7 @@ useFocus(tagNameInput, { initialValue: true });
                         ref="tagNameInput"
                         v-model="tagBody.name"
                         type="text"
-                        placeholder="Tag Name"
+                        :placeholder="tr('Tag Name')"
                         class="mt-1 block w-full"
                         required
                         autocomplete="tagName"
@@ -60,13 +61,13 @@ useFocus(tagNameInput, { initialValue: true });
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel </SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }} </SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Update Tag
+                {{ tr('Update Tag') }}
             </PrimaryButton>
         </template>
     </DialogModal>

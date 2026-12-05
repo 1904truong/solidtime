@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import TimeTrackerStartStop from '@/packages/ui/src/TimeTrackerStartStop.vue';
 import TimeEntryRangeSelector from '@/packages/ui/src/TimeEntry/TimeEntryRangeSelector.vue';
@@ -300,20 +301,20 @@ async function handleDeleteTimeEntry() {
         <ContextMenuContent class="min-w-[160px]">
             <ContextMenuItem v-if="canRecreate" class="space-x-3" @select="onStartStopClick()">
                 <PlayIcon class="w-4 h-4 text-icon-default" />
-                <span>Continue</span>
+                <span>{{ tr('Continue') }}</span>
             </ContextMenuItem>
             <ContextMenuItem class="space-x-3" @select="handleEdit()">
                 <PencilIcon class="w-4 h-4 text-icon-default" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </ContextMenuItem>
             <ContextMenuItem v-if="canRecreate" class="space-x-3" @select="duplicateTimeEntry?.()">
                 <DocumentDuplicateIcon class="w-4 h-4 text-icon-default" />
-                <span>Duplicate</span>
+                <span>{{ tr('Duplicate') }}</span>
             </ContextMenuItem>
             <ContextMenuSeparator />
             <ContextMenuItem class="space-x-3 text-destructive" @select="deleteTimeEntry()">
                 <TrashIcon class="w-4 h-4 text-icon-default" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </ContextMenuItem>
         </ContextMenuContent>
     </ContextMenu>

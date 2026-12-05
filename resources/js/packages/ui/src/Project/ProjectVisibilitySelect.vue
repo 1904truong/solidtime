@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { computed } from 'vue';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '..';
 import { Field, FieldDescription, FieldLabel } from '../field';
@@ -22,14 +23,14 @@ const description = computed(() =>
 
 <template>
     <Field>
-        <FieldLabel :icon="GlobeAltIcon" for="visibility">Visibility</FieldLabel>
+        <FieldLabel :icon="GlobeAltIcon" for="visibility">{{ tr('Visibility') }}</FieldLabel>
         <Select v-model="visibility">
             <SelectTrigger id="visibility">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="private">Private</SelectItem>
-                <SelectItem value="public">Public</SelectItem>
+                <SelectItem value="private">{{ tr('Private') }}</SelectItem>
+                <SelectItem value="public">{{ tr('Public') }}</SelectItem>
             </SelectContent>
         </Select>
         <FieldDescription>{{ description }}</FieldDescription>

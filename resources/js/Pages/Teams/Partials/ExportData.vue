@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
@@ -181,52 +182,58 @@ function statusLabel(item: Export): string {
 
 <template>
     <DialogModal closeable :show="showResultModal" @close="showResultModal = false">
-        <template #title>The export was successful!</template>
+        <template #title>{{ tr('The export was successful!') }}</template>
         <template #content>
             <div class="pb-6">
-                The download should start automatically. If it does not
+                {{ tr('The download should start automatically. If it does not') }}
                 <a
                     class="font-semibold text-accent-200 hover:text-accent-300"
                     target="_self"
                     :href="downloadUrl ?? undefined"
-                    >click here</a
+                    >{{ tr('click here') }}</a
                 >
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="showResultModal = false"> Close </SecondaryButton>
+            <SecondaryButton @click="showResultModal = false"> {{ tr('Close') }} </SecondaryButton>
         </template>
     </DialogModal>
     <!-- Same spacing between title and card as the dashboard cards -->
     <div class="flex flex-col gap-1.5">
-        <CardTitle title="Export Data" :icon="ArrowUpOnSquareIcon"></CardTitle>
+        <CardTitle :title="tr('Export Data')" :icon="ArrowUpOnSquareIcon"></CardTitle>
         <Card>
             <div class="py-6 px-4 flex-col items-center flex space-y-5 text-center text-sm">
                 <div>
-                    The following organization will be exported: <br />
+                    {{ tr('The following organization will be exported:') }} <br />
                     <strong class="font-semibold">{{ organization?.name }}</strong>
                 </div>
                 <PrimaryButton :loading="loading || exportInProgress" @click="exportData"
-                    >Export Organization Data
+                    >{{ tr('Export Organization Data') }}
                 </PrimaryButton>
                 <div class="flex flex-col items-center gap-1">
                     <p class="max-w-md text-text-secondary">
-                        Export your solidtime organization data. This will include all clients,
-                        projects, tasks, and time entries.
+                        {{
+                            tr(
+                                'Export your solidtime organization data. This will include all clients, projects, tasks, and time entries.'
+                            )
+                        }}
                     </p>
                     <ImportLinkButton
                         href="https://docs.solidtime.io/user-guide/export"
-                        label="Read the export docs" />
+                        :label="tr('Read the export docs')" />
                 </div>
                 <div v-if="exportInProgress" class="text-text-secondary">
-                    The export is being prepared, the download starts automatically when it is
-                    ready.
+                    {{
+                        tr(
+                            'The export is being prepared, the download starts automatically when it is ready.'
+                        )
+                    }}
                 </div>
             </div>
         </Card>
         <Card v-if="exports.length > 0" class="mt-1.5">
             <div class="px-4 py-3 sm:px-5 text-sm">
-                <div class="font-semibold text-text-primary pb-2">Recent exports</div>
+                <div class="font-semibold text-text-primary pb-2">{{ tr('Recent exports') }}</div>
                 <ul>
                     <li
                         v-for="item in exports"
@@ -248,7 +255,7 @@ function statusLabel(item: Export): string {
                             v-if="item.download_available"
                             size="small"
                             @click="download(item)">
-                            Download
+                            {{ tr('Download') }}
                         </SecondaryButton>
                     </li>
                 </ul>

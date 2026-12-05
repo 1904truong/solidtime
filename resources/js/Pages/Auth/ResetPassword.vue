@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
@@ -26,7 +27,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Reset Password" />
+    <Head :title="tr('Reset Password')" />
 
     <AuthenticationCard>
         <template #logo>
@@ -48,7 +49,7 @@ const submit = () => {
             </Field>
 
             <Field class="mt-4">
-                <FieldLabel for="password">Password</FieldLabel>
+                <FieldLabel for="password">{{ tr('Password') }}</FieldLabel>
                 <TextInput
                     id="password"
                     v-model="form.password"
@@ -60,7 +61,7 @@ const submit = () => {
             </Field>
 
             <Field class="mt-4">
-                <FieldLabel for="password_confirmation">Confirm Password</FieldLabel>
+                <FieldLabel for="password_confirmation">{{ tr('Confirm Password') }}</FieldLabel>
                 <TextInput
                     id="password_confirmation"
                     v-model="form.password_confirmation"
@@ -77,7 +78,7 @@ const submit = () => {
                 <PrimaryButton
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing">
-                    Reset Password
+                    {{ tr('Reset Password') }}
                 </PrimaryButton>
             </div>
         </form>

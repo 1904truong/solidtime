@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { computed, onMounted, ref, watch } from 'vue';
@@ -142,7 +143,7 @@ const roleDescription = computed(() => {
     <DialogModal closeable :show="show" @close="show = false" @submit="saveWithChecks()">
         <template #title>
             <div class="flex space-x-2">
-                <span> Update Member </span>
+                <span> {{ tr('Update Member') }} </span>
             </div>
         </template>
 
@@ -150,7 +151,7 @@ const roleDescription = computed(() => {
             <div class="pb-5 pt-2 divide-y divide-border-secondary">
                 <div class="pb-5">
                     <Field>
-                        <FieldLabel for="role">Role</FieldLabel>
+                        <FieldLabel for="role">{{ tr('Role') }}</FieldLabel>
                         <MemberRoleSelect v-model="memberBody.role" name="role"></MemberRoleSelect>
                         <FieldDescription v-if="roleDescription">{{
                             roleDescription
@@ -159,9 +160,9 @@ const roleDescription = computed(() => {
                 </div>
                 <div class="pt-5">
                     <Field>
-                        <FieldLabel :icon="BillableIcon" for="billableRateType"
-                            >Billable Rate</FieldLabel
-                        >
+                        <FieldLabel :icon="BillableIcon" for="billableRateType">{{
+                            tr('Billable Rate')
+                        }}</FieldLabel>
                         <BillableRateInput
                             v-if="billableRatesLocked"
                             v-model="displayedRate"
@@ -173,8 +174,12 @@ const roleDescription = computed(() => {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="default-rate">Default Rate</SelectItem>
-                                    <SelectItem value="custom-rate">Custom Rate</SelectItem>
+                                    <SelectItem value="default-rate">{{
+                                        tr('Default Rate')
+                                    }}</SelectItem>
+                                    <SelectItem value="custom-rate">{{
+                                        tr('Custom Rate')
+                                    }}</SelectItem>
                                 </SelectContent>
                             </Select>
                             <TooltipProvider v-if="billableRateSelect === 'default-rate'">
@@ -188,9 +193,9 @@ const roleDescription = computed(() => {
                                                 name="memberBillableRate" />
                                         </div>
                                     </TooltipTrigger>
-                                    <TooltipContent
-                                        >Uses the default rate of the organization</TooltipContent
-                                    >
+                                    <TooltipContent>{{
+                                        tr('Uses the default rate of the organization')
+                                    }}</TooltipContent>
                                 </Tooltip>
                             </TooltipProvider>
                             <BillableRateInput
@@ -206,14 +211,14 @@ const roleDescription = computed(() => {
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }}</SecondaryButton>
 
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="saveWithChecks()">
-                Update Member
+                {{ tr('Update Member') }}
             </PrimaryButton>
         </template>
     </DialogModal>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import type { Goal, Organization } from '@/packages/api/src';
 import { computed, inject, ref, type ComputedRef } from 'vue';
 import { ArchiveBoxIcon, PencilSquareIcon, TrashIcon } from '@heroicons/vue/20/solid';
@@ -80,9 +81,9 @@ function toggleArchived() {
                         data-testid="goal_name"
                         >{{ goal.name }}</span
                     >
-                    <Badge v-if="goal.is_archived" size="base" data-testid="goal_archived_badge"
-                        >Archived</Badge
-                    >
+                    <Badge v-if="goal.is_archived" size="base" data-testid="goal_archived_badge">{{
+                        tr('Archived')
+                    }}</Badge>
                 </div>
                 <div
                     v-if="showTargetColumn"
@@ -124,7 +125,7 @@ function toggleArchived() {
         <ContextMenuContent class="min-w-[160px]">
             <ContextMenuItem v-if="canEdit" class="space-x-3" @select="showEditModal = true">
                 <PencilSquareIcon class="w-4 h-4 text-icon-default" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </ContextMenuItem>
             <ContextMenuItem v-if="canEdit" class="space-x-3" @select="toggleArchived()">
                 <ArchiveBoxIcon class="w-4 h-4 text-icon-default" />
@@ -136,7 +137,7 @@ function toggleArchived() {
                 class="space-x-3 text-destructive"
                 @select="deleteGoal()">
                 <TrashIcon class="w-4 h-4 text-icon-default" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </ContextMenuItem>
         </ContextMenuContent>
     </ContextMenu>

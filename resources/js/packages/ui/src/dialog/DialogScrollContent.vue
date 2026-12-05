@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { cn } from '../utils/cn';
 import { useDialogFocusRestore } from '../utils/useDialogFocusRestore';
 import { X } from '@lucide/vue';
@@ -60,7 +61,7 @@ const { onOpenAutoFocus, onCloseAutoFocus } = useDialogFocusRestore();
                 <DialogClose
                     class="absolute top-4 right-4 p-0.5 transition-colors rounded-md hover:bg-secondary">
                     <X class="w-4 h-4" />
-                    <span class="sr-only">Close</span>
+                    <span class="sr-only">{{ tr('Close') }}</span>
                 </DialogClose>
             </DialogContent>
         </DialogOverlay>

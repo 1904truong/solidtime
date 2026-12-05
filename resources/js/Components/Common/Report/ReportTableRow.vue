@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { type ComputedRef, computed, inject, ref } from 'vue';
 import TableRow from '@/Components/TableRow.vue';
 import { api, type Report, type Organization } from '@/packages/api/src';
@@ -87,13 +88,13 @@ async function deleteReport() {
             <span v-if="report.public_until">
                 {{ formatDateLocalized(report.public_until, dateFormat) }}
             </span>
-            <span v-else>Never</span>
+            <span v-else>{{ tr('Never') }}</span>
         </div>
         <div class="whitespace-nowrap px-3 flex items-center text-sm text-text-secondary">
             <div v-if="report.shareable_link" class="space-x-2 flex items-center">
                 <SecondaryButton v-if="isSupported" @click="copy(report.shareable_link)">
-                    <span v-if="!copied">Copy URL</span>
-                    <span v-else>Copied!</span>
+                    <span v-if="!copied">{{ tr('Copy URL') }}</span>
+                    <span v-else>{{ tr('Copied!') }}</span>
                 </SecondaryButton>
                 <button
                     class="outline-0 focus-visible:ring-2 w-6 h-6 flex items-center justify-center rounded focus-visible:ring-ring"

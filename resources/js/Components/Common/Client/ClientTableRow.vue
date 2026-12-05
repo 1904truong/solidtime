@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import type { Client } from '@/packages/api/src';
 import { computed, ref } from 'vue';
 import { CheckCircleIcon, ArchiveBoxIcon } from '@heroicons/vue/24/outline';
@@ -58,17 +59,17 @@ const showEditModal = ref(false);
                 </div>
                 <div
                     class="whitespace-nowrap flex items-center px-3 py-4 text-sm text-text-primary">
-                    <span> {{ projectCount }} Projects </span>
+                    <span> {{ projectCount }} {{ tr('Projects') }} </span>
                 </div>
                 <div
                     class="whitespace-nowrap px-3 py-4 text-sm text-text-primary flex space-x-1.5 items-center">
                     <template v-if="client.is_archived">
                         <ArchiveBoxIcon class="w-4 text-icon-default"></ArchiveBoxIcon>
-                        <span>Archived</span>
+                        <span>{{ tr('Archived') }}</span>
                     </template>
                     <template v-else>
                         <CheckCircleIcon class="w-4 text-icon-default"></CheckCircleIcon>
-                        <span>Active</span>
+                        <span>{{ tr('Active') }}</span>
                     </template>
                 </div>
                 <div
@@ -87,7 +88,7 @@ const showEditModal = ref(false);
                 class="space-x-3"
                 @select="showEditModal = true">
                 <PencilSquareIcon class="w-4 h-4 text-icon-default" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </ContextMenuItem>
             <ContextMenuItem v-if="canUpdateClients()" class="space-x-3" @select="archiveClient()">
                 <ArchiveBoxIconSolid class="w-4 h-4 text-icon-default" />
@@ -99,7 +100,7 @@ const showEditModal = ref(false);
                 class="space-x-3 text-destructive"
                 @select="deleteClient()">
                 <TrashIcon class="w-4 h-4 text-icon-default" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </ContextMenuItem>
         </ContextMenuContent>
     </ContextMenu>

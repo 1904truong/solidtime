@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import {
     TrashIcon,
     UserCircleIcon,
@@ -57,7 +58,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('edit')">
                 <PencilSquareIcon class="w-5 text-icon-active" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="props.member.role === 'placeholder' && canMergeMembers()"
@@ -66,7 +67,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('merge')">
                 <ArrowDownOnSquareStackIcon class="w-5 text-icon-active" />
-                <span>Merge</span>
+                <span>{{ tr('Merge') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="props.member.role !== 'placeholder' && canMakeMembersPlaceholders()"
@@ -74,7 +75,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('makePlaceholder')">
                 <UserCircleIcon class="w-5 text-icon-active" />
-                <span>Deactivate</span>
+                <span>{{ tr('Deactivate') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="canDeleteMembers()"
@@ -83,7 +84,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer text-destructive focus:text-destructive"
                 @click="emit('delete')">
                 <TrashIcon class="w-5" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

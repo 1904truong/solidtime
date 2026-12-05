@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import { UserGroupIcon } from '@heroicons/vue/16/solid';
 import { DropdownMenuCheckboxItem, DropdownMenuSeparator } from '@/packages/ui/src';
@@ -54,7 +55,7 @@ function toggleNoClient() {
         filter-name="Client"
         @remove="emit('remove')">
         <DropdownMenuCheckboxItem :model-value="hasNoClient" @select.prevent="toggleNoClient">
-            No client
+            {{ tr('No client') }}
         </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem

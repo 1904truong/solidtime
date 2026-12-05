@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/packages/ui/src';
 import { weekdayOptions } from '@/utils/weekdays';
 import type { Weekday } from '@/packages/api/src';
@@ -14,7 +15,7 @@ defineProps<{
 <template>
     <Select v-model="model" :disabled="disabled">
         <SelectTrigger :id="id" class="w-full font-normal">
-            <SelectValue placeholder="Select a week day" />
+            <SelectValue :placeholder="tr('Select a week day')" />
         </SelectTrigger>
         <SelectContent>
             <SelectItem

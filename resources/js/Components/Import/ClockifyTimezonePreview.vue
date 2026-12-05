@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import { getUserTimezone } from '@/packages/ui/src/utils/settings';
 import ClockifySelect from './ClockifySelect.vue';
@@ -15,8 +16,8 @@ const label = computed(() => `(UTC ${timezoneOffset(timezone)}) ${timezone}`);
         role="img"
         :aria-label="`Time zone in the Clockify preferences set to ${label}`"
         class="w-full max-w-md rounded-lg border border-card-border bg-card-background px-4 py-3 select-none">
-        <div class="text-xs font-semibold text-text-primary">Time settings</div>
-        <div class="mt-1.5 text-[11px] text-text-secondary">Time zone</div>
+        <div class="text-xs font-semibold text-text-primary">{{ tr('Time settings') }}</div>
+        <div class="mt-1.5 text-[11px] text-text-secondary">{{ tr('Time zone') }}</div>
         <ClockifySelect :value="label" class="mt-1 w-64 max-w-full" />
     </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import FormSection from '@/Components/FormSection.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import { computed, onMounted, ref } from 'vue';
@@ -65,19 +66,19 @@ async function submit() {
 
 <template>
     <FormSection>
-        <template #title>Format Settings</template>
+        <template #title>{{ tr('Format Settings') }}</template>
 
         <template #description>
-            Configure the default format settings for the organization.
+            {{ tr('Configure the default format settings for the organization.') }}
         </template>
 
         <template #form>
             <!-- Number Format -->
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="numberFormat">Number Format</FieldLabel>
+                <FieldLabel for="numberFormat">{{ tr('Number Format') }}</FieldLabel>
                 <Select v-model="form.number_format">
                     <SelectTrigger id="numberFormat">
-                        <SelectValue placeholder="Select number format" />
+                        <SelectValue :placeholder="tr('Select number format')" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="point-comma">1.111,11</SelectItem>
@@ -91,14 +92,16 @@ async function submit() {
 
             <!-- Currency Format -->
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="currencyFormat">Currency Format</FieldLabel>
+                <FieldLabel for="currencyFormat">{{ tr('Currency Format') }}</FieldLabel>
                 <Select v-model="form.currency_format">
                     <SelectTrigger id="currencyFormat">
-                        <SelectValue placeholder="Select currency format" />
+                        <SelectValue :placeholder="tr('Select currency format')" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="iso-code-before-with-space">EUR 111</SelectItem>
-                        <SelectItem value="iso-code-after-with-space">111 EUR</SelectItem>
+                        <SelectItem value="iso-code-after-with-space">{{
+                            tr('111 EUR')
+                        }}</SelectItem>
                         <SelectItem value="symbol-before">€111</SelectItem>
                         <SelectItem value="symbol-after">111€</SelectItem>
                         <SelectItem value="symbol-before-with-space">€ 111</SelectItem>
@@ -109,10 +112,10 @@ async function submit() {
 
             <!-- Date Format -->
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="dateFormat">Date Format</FieldLabel>
+                <FieldLabel for="dateFormat">{{ tr('Date Format') }}</FieldLabel>
                 <Select v-model="form.date_format">
                     <SelectTrigger id="dateFormat">
-                        <SelectValue placeholder="Select date format" />
+                        <SelectValue :placeholder="tr('Select date format')" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="point-separated-d-m-yyyy">D.M.YYYY</SelectItem>
@@ -127,27 +130,27 @@ async function submit() {
 
             <!-- Time Format -->
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="timeFormat">Time Format</FieldLabel>
+                <FieldLabel for="timeFormat">{{ tr('Time Format') }}</FieldLabel>
                 <Select v-model="form.time_format">
                     <SelectTrigger id="timeFormat">
-                        <SelectValue placeholder="Select time format" />
+                        <SelectValue :placeholder="tr('Select time format')" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="12-hours">12-hour clock</SelectItem>
-                        <SelectItem value="24-hours">24-hour clock</SelectItem>
+                        <SelectItem value="24-hours">{{ tr('24-hour clock') }}</SelectItem>
                     </SelectContent>
                 </Select>
             </Field>
 
             <!-- Interval Format -->
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="intervalFormat">Time Duration Format</FieldLabel>
+                <FieldLabel for="intervalFormat">{{ tr('Time Duration Format') }}</FieldLabel>
                 <Select v-model="form.interval_format">
                     <SelectTrigger id="intervalFormat">
-                        <SelectValue placeholder="Select interval format" />
+                        <SelectValue :placeholder="tr('Select interval format')" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="decimal">Decimal</SelectItem>
+                        <SelectItem value="decimal">{{ tr('Decimal') }}</SelectItem>
                         <SelectItem value="hours-minutes">12h 3m</SelectItem>
                         <SelectItem value="hours-minutes-colon-separated">12:03</SelectItem>
                         <SelectItem value="hours-minutes-seconds-colon-separated"
@@ -156,10 +159,11 @@ async function submit() {
                     </SelectContent>
                 </Select>
                 <FieldDescription v-if="showsHhMmSsInReports">
-                    Reports and totals shown next to cost use HH:MM:SS for this format, so the
-                    duration reconciles with the billable amount down to the second. Everywhere else
-                    (time tracker, calendar, entry rows) seconds are omitted and durations stay in
-                    your chosen format.
+                    {{
+                        tr(
+                            'Reports and totals shown next to cost use HH:MM:SS for this format, so the duration reconciles with the billable amount down to the second. Everywhere else (time tracker, calendar, entry rows) seconds are omitted and durations stay in your chosen format.'
+                        )
+                    }}
                 </FieldDescription>
             </Field>
         </template>

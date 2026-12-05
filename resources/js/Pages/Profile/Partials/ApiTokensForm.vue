@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import FormSection from '@/Components/FormSection.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import { computed, ref, inject, type ComputedRef } from 'vue';
@@ -137,17 +138,20 @@ const revokeApiTokenMutation = useMutation({
     <div>
         <!-- Generate API Token -->
         <FormSection @submitted="createApiToken">
-            <template #title> Create API Token </template>
+            <template #title> {{ tr('Create API Token') }} </template>
 
             <template #description>
-                API tokens allow third-party services to authenticate with our application on your
-                behalf.
+                {{
+                    tr(
+                        'API tokens allow third-party services to authenticate with our application on your behalf.'
+                    )
+                }}
             </template>
 
             <template #form>
                 <!-- Token Name -->
                 <Field class="col-span-6 sm:col-span-4">
-                    <FieldLabel for="api_key_name">API Key Name</FieldLabel>
+                    <FieldLabel for="api_key_name">{{ tr('API Key Name') }}</FieldLabel>
                     <TextInput
                         id="api_key_name"
                         v-model="createApiTokenForm.name"
@@ -159,7 +163,7 @@ const revokeApiTokenMutation = useMutation({
                     <FieldDescription>
                         <span class="flex space-x-1.5 items-center text-text-tertiary font-medium">
                             <ClockIcon class="w-4"></ClockIcon>
-                            <span> API Tokens are valid for 1 year </span>
+                            <span> {{ tr('API Tokens are valid for 1 year') }} </span>
                         </span>
                     </FieldDescription>
                 </Field>
@@ -167,13 +171,13 @@ const revokeApiTokenMutation = useMutation({
 
             <template #actions>
                 <ActionMessage :on="createApiTokenForm.recentlySuccessful" class="me-3">
-                    Created.
+                    {{ tr('Created.') }}
                 </ActionMessage>
 
                 <PrimaryButton
                     :class="{ 'opacity-25': createApiTokenForm.processing }"
                     :disabled="createApiTokenForm.processing">
-                    Create API Key
+                    {{ tr('Create API Key') }}
                 </PrimaryButton>
             </template>
         </FormSection>
@@ -184,11 +188,14 @@ const revokeApiTokenMutation = useMutation({
             <!-- Manage API Tokens -->
             <div class="mt-10 sm:mt-0">
                 <ActionSection>
-                    <template #title> Manage API Tokens </template>
+                    <template #title> {{ tr('Manage API Tokens') }} </template>
 
                     <template #description>
-                        You may delete or revoke any of your existing tokens if they are no longer
-                        needed.
+                        {{
+                            tr(
+                                'You may delete or revoke any of your existing tokens if they are no longer needed.'
+                            )
+                        }}
                     </template>
 
                     <!-- API Token List -->
@@ -202,7 +209,7 @@ const revokeApiTokenMutation = useMutation({
                                     <div>{{ token.name }}</div>
                                     <div class="text-sm text-text-tertiary space-x-3">
                                         <span v-if="token.created_at">
-                                            Created at
+                                            {{ tr('Created at') }}
                                             {{
                                                 formatDateTimeLocalized(
                                                     token.created_at,
@@ -212,7 +219,7 @@ const revokeApiTokenMutation = useMutation({
                                             }}
                                         </span>
                                         <span v-if="token.expires_at">
-                                            Expires at
+                                            {{ tr('Expires at') }}
                                             {{
                                                 formatDateTimeLocalized(
                                                     token.expires_at,
@@ -221,26 +228,26 @@ const revokeApiTokenMutation = useMutation({
                                                 )
                                             }}
                                         </span>
-                                        <span v-if="token.revoked"> Revoked </span>
+                                        <span v-if="token.revoked"> {{ tr('Revoked') }} </span>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center ms-2">
                                     <div v-if="token.last_used_ago" class="text-sm text-gray-400">
-                                        Last used {{ token.last_used_ago }}
+                                        {{ tr('Last used') }} {{ token.last_used_ago }}
                                     </div>
                                     <button
                                         v-if="!token.revoked"
                                         class="cursor-pointer ms-6 text-sm text-text-secondary"
                                         :aria-label="'Revoke API Token ' + token.name"
                                         @click="confirmApiTokenRevocation(token)">
-                                        Revoke
+                                        {{ tr('Revoke') }}
                                     </button>
                                     <button
                                         class="cursor-pointer ms-6 text-sm text-red-500"
                                         :aria-label="'Delete API Token ' + token.name"
                                         @click="confirmApiTokenDeletion(token)">
-                                        Delete
+                                        {{ tr('Delete') }}
                                     </button>
                                 </div>
                             </div>
@@ -252,12 +259,17 @@ const revokeApiTokenMutation = useMutation({
 
         <!-- Token Value Modal -->
         <DialogModal :show="displayingToken" @close="displayingToken = false">
-            <template #title> API Token created successfully </template>
+            <template #title> {{ tr('API Token created successfully') }} </template>
 
             <template #content>
                 <div>
-                    Please copy your new API token. For your security, it won't be shown again.
-                    <strong>This token is valid for one year</strong> unless you revoke it.
+                    {{
+                        tr(
+                            "Please copy your new API token. For your security, it won't be shown again."
+                        )
+                    }}
+                    <strong>{{ tr('This token is valid for one year') }}</strong>
+                    {{ tr('unless you revoke it.') }}
                 </div>
 
                 <div></div>
@@ -275,7 +287,9 @@ const revokeApiTokenMutation = useMutation({
             </template>
 
             <template #footer>
-                <SecondaryButton @click="displayingToken = false"> Close </SecondaryButton>
+                <SecondaryButton @click="displayingToken = false">
+                    {{ tr('Close') }}
+                </SecondaryButton>
             </template>
         </DialogModal>
 
@@ -283,19 +297,23 @@ const revokeApiTokenMutation = useMutation({
         <ConfirmationModal
             :show="apiTokenBeingDeleted != null"
             @close="apiTokenBeingDeleted = null">
-            <template #title> Delete API Token </template>
+            <template #title> {{ tr('Delete API Token') }} </template>
 
-            <template #content> Are you sure you would like to delete this API token? </template>
+            <template #content>
+                {{ tr('Are you sure you would like to delete this API token?') }}
+            </template>
 
             <template #footer>
-                <SecondaryButton @click="apiTokenBeingDeleted = null"> Cancel </SecondaryButton>
+                <SecondaryButton @click="apiTokenBeingDeleted = null">
+                    {{ tr('Cancel') }}
+                </SecondaryButton>
 
                 <DangerButton
                     class="ms-3"
                     :class="{ 'opacity-25': createApiTokenMutation.isPending.value }"
                     :disabled="createApiTokenMutation.isPending.value"
                     @click="deleteApiToken">
-                    Delete
+                    {{ tr('Delete') }}
                 </DangerButton>
             </template>
         </ConfirmationModal>
@@ -303,19 +321,23 @@ const revokeApiTokenMutation = useMutation({
         <ConfirmationModal
             :show="apiTokenBeingRevoked != null"
             @close="apiTokenBeingRevoked = null">
-            <template #title> Revoke API Token </template>
+            <template #title> {{ tr('Revoke API Token') }} </template>
 
-            <template #content> Are you sure you would like to revoke this API token? </template>
+            <template #content>
+                {{ tr('Are you sure you would like to revoke this API token?') }}
+            </template>
 
             <template #footer>
-                <SecondaryButton @click="apiTokenBeingRevoked = null"> Cancel </SecondaryButton>
+                <SecondaryButton @click="apiTokenBeingRevoked = null">
+                    {{ tr('Cancel') }}
+                </SecondaryButton>
 
                 <DangerButton
                     class="ms-3"
                     :class="{ 'opacity-25': revokeApiTokenMutation.isPending.value }"
                     :disabled="revokeApiTokenMutation.isPending.value"
                     @click="revokeApiToken">
-                    Revoke
+                    {{ tr('Revoke') }}
                 </DangerButton>
             </template>
         </ConfirmationModal>

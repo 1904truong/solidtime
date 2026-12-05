@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import ActionSection from '@/Components/ActionSection.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import DeleteUserForm from '@/Pages/Profile/Partials/DeleteUserForm.vue';
@@ -24,9 +25,11 @@ const confirmsWithPassword = computed(() => user.value?.confirms_with_password ?
 </script>
 
 <template>
-    <AppLayout title="Profile">
+    <AppLayout :title="tr('Profile')">
         <template #header>
-            <h2 class="font-semibold text-xl text-text-primary leading-tight">Profile</h2>
+            <h2 class="font-semibold text-xl text-text-primary leading-tight">
+                {{ tr('Profile') }}
+            </h2>
         </template>
 
         <div>
@@ -67,14 +70,21 @@ const confirmsWithPassword = computed(() => user.value?.confirms_with_password ?
                 <!-- Without a password the user may sign in with (e.g. SSO), neither form can be used. -->
                 <div v-else-if="user">
                     <ActionSection class="mt-10 sm:mt-0">
-                        <template #title> Password and Two Factor Authentication </template>
-                        <template #description> How you sign in to your account. </template>
+                        <template #title>
+                            {{ tr('Password and Two Factor Authentication') }}
+                        </template>
+                        <template #description>
+                            {{ tr('How you sign in to your account.') }}
+                        </template>
                         <template #content>
                             <div
                                 class="max-w-xl text-sm text-text-secondary"
                                 data-testid="sign_in_managed_externally">
-                                You sign in through your identity provider. Your password and two
-                                factor authentication are managed there.
+                                {{
+                                    tr(
+                                        'You sign in through your identity provider. Your password and two factor authentication are managed there.'
+                                    )
+                                }}
                             </div>
                         </template>
                     </ActionSection>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { PlusCircleIcon } from '@heroicons/vue/20/solid';
 import Dropdown from '@/packages/ui/src/Input/Dropdown.vue';
 import { computed, ref, watch } from 'vue';
@@ -117,7 +118,7 @@ const showCreateTagModal = ref(false);
                     <ComboboxInput
                         data-testid="tag_dropdown_search"
                         class="w-full rounded-md border border-input-border bg-input-background px-3 py-1.5 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none"
-                        placeholder="Search for a Tag..." />
+                        :placeholder="tr('Search for a Tag...')" />
                 </ComboboxAnchor>
                 <slot name="content-before-list"></slot>
                 <ComboboxContent
@@ -164,7 +165,7 @@ const showCreateTagModal = ref(false);
                             showCreateTagModal = true;
                         ">
                         <PlusCircleIcon class="w-4 h-4 flex-shrink-0 text-icon-default" />
-                        <span>Create new Tag</span>
+                        <span>{{ tr('Create new Tag') }}</span>
                     </Button>
                 </div>
             </ComboboxRoot>

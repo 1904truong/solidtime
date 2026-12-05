@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { TrashIcon, PencilSquareIcon } from '@heroicons/vue/20/solid';
 import type { ProjectMember } from '@/packages/api/src';
 import { useMembersQuery } from '@/utils/useMembersQuery';
@@ -51,7 +52,7 @@ const currentMember = computed(() => {
                 class="flex items-center space-x-3 cursor-pointer"
                 @click.prevent="emit('edit')">
                 <PencilSquareIcon class="w-5 text-icon-active" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 :aria-label="'Delete Project Member ' + currentMember?.name"
@@ -59,7 +60,7 @@ const currentMember = computed(() => {
                 class="flex items-center space-x-3 cursor-pointer text-destructive focus:text-destructive"
                 @click.prevent="emit('delete')">
                 <TrashIcon class="w-5" />
-                <span>Remove from Team</span>
+                <span>{{ tr('Remove from Team') }}</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

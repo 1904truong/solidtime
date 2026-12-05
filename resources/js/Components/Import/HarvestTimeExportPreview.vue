@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 // Import/Export settings of Harvest with the "Export all time" button
 const navigation = ['Billing', 'Company preferences', 'Modules', 'Import/Export', 'Bulk actions'];
 </script>
@@ -9,7 +10,7 @@ const navigation = ['Billing', 'Company preferences', 'Modules', 'Import/Export'
         aria-label="Import/Export settings in Harvest with the Export all time button"
         class="w-full max-w-md select-none overflow-hidden rounded-lg border border-card-border bg-card-background">
         <div class="border-b border-card-border px-3 py-2 text-sm font-medium text-text-primary">
-            Settings
+            {{ tr('Settings') }}
         </div>
         <div class="flex">
             <div class="w-32 flex-none space-y-0.5 border-r border-card-border p-2">
@@ -26,18 +27,18 @@ const navigation = ['Billing', 'Company preferences', 'Modules', 'Import/Export'
                 </div>
             </div>
             <div class="min-w-0 flex-1 space-y-1.5 px-3 py-3">
-                <div class="text-sm font-semibold text-text-primary">Export data</div>
+                <div class="text-sm font-semibold text-text-primary">{{ tr('Export data') }}</div>
                 <div class="text-[10px] leading-snug text-text-secondary">
-                    Export all time and expense data from your Harvest account.
+                    {{ tr('Export all time and expense data from your Harvest account.') }}
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-1">
                     <span
                         class="flex h-6 items-center whitespace-nowrap rounded-md border border-text-secondary px-2 text-[11px] font-medium text-text-primary">
-                        Export all time
+                        {{ tr('Export all time') }}
                     </span>
                     <span
                         class="flex h-6 items-center whitespace-nowrap rounded-md border border-card-border px-2 text-[11px] text-text-primary">
-                        Export all expenses
+                        {{ tr('Export all expenses') }}
                     </span>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { Head } from '@inertiajs/vue3';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
 
@@ -8,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Terms of Service" />
+    <Head :title="tr('Terms of Service')" />
 
     <div class="font-sans text-text-secondary antialiased">
         <div class="pt-4 bg-gray-900">

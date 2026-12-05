@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
@@ -14,10 +15,10 @@ const previewRows = [
         <div class="px-6 pt-4">
             <div
                 class="grid grid-cols-[1fr_170px] border-b border-gray-300/70 pb-1.5 text-[11px] text-gray-400 dark:border-white/10 dark:text-white/40">
-                <span>Project</span>
+                <span>{{ tr('Project') }}</span>
                 <span class="flex items-center gap-1">
                     <LockClosedIcon class="h-3 w-3" />
-                    Progress
+                    {{ tr('Progress') }}
                 </span>
             </div>
             <div

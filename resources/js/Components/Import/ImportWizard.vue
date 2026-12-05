@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import {
@@ -409,14 +410,14 @@ function isActive(item: Import): boolean {
                             : 'are waiting to be imported'
                     }}.
                 </template>
-                <template v-else>An import is running.</template>
+                <template v-else>{{ tr('An import is running.') }}</template>
             </p>
             <button
                 v-if="activeLocation"
                 type="button"
                 class="text-sm text-text-primary hover:underline"
                 @click="showActiveImport">
-                Show
+                {{ tr('Show') }}
             </button>
         </div>
 
@@ -425,8 +426,8 @@ function isActive(item: Import): boolean {
                 v-if="state.loadFailed.value"
                 data-testid="import_load_failed"
                 class="flex flex-col items-center gap-3 py-10 text-center">
-                <p class="text-text-secondary">The imports could not be loaded.</p>
-                <SecondaryButton @click="state.load()">Try again</SecondaryButton>
+                <p class="text-text-secondary">{{ tr('The imports could not be loaded.') }}</p>
+                <SecondaryButton @click="state.load()">{{ tr('Try again') }}</SecondaryButton>
             </div>
             <div v-else-if="!state.loaded.value" class="flex justify-center py-10">
                 <LoadingSpinner />
@@ -436,11 +437,14 @@ function isActive(item: Import): boolean {
             <template v-else-if="!source">
                 <div class="space-y-1">
                     <h3 class="text-base font-semibold text-text-primary">
-                        Where is your data now?
+                        {{ tr('Where is your data now?') }}
                     </h3>
                     <p class="text-text-secondary">
-                        Pick the tool. We show you what to export there and in which order to import
-                        the files.
+                        {{
+                            tr(
+                                'Pick the tool. We show you what to export there and in which order to import the files.'
+                            )
+                        }}
                     </p>
                 </div>
                 <button
@@ -452,10 +456,10 @@ function isActive(item: Import): boolean {
                     <ImportSourceLogo :source="continueSuggestion.source.id" size="small" />
                     <span class="flex-1 min-w-0">
                         <span class="block font-medium text-text-primary">
-                            Continue with {{ continueSuggestion.source.name }}
+                            {{ tr('Continue with') }} {{ continueSuggestion.source.name }}
                         </span>
                         <span class="block text-xs text-text-secondary">
-                            Next: {{ stepLabel(continueSuggestion.step) }}
+                            {{ tr('Next:') }} {{ stepLabel(continueSuggestion.step) }}
                         </span>
                     </span>
                     <span class="text-text-secondary" aria-hidden="true">→</span>
@@ -478,14 +482,14 @@ function isActive(item: Import): boolean {
                     </button>
                 </div>
                 <p class="text-xs text-text-tertiary">
-                    Using another tool? Export a CSV and use Generic CSV.
+                    {{ tr('Using another tool? Export a CSV and use Generic CSV.') }}
                 </p>
             </template>
 
             <!-- Preparation -->
             <template v-else-if="screen === PREPARE">
                 <h3 class="text-base font-semibold text-text-primary">
-                    Before you export from {{ source.name }}
+                    {{ tr('Before you export from') }} {{ source.name }}
                 </h3>
                 <ImportChecklist :items="source.prerequisites" />
             </template>
@@ -494,7 +498,7 @@ function isActive(item: Import): boolean {
             <template v-else-if="currentStep">
                 <div class="space-y-1">
                     <div class="text-xs font-medium text-accent-300">
-                        File {{ screen + 1 }} of {{ steps.length }}
+                        {{ tr('File') }} {{ screen + 1 }} {{ tr('of') }} {{ steps.length }}
                         <template v-if="currentStep.format !== 'File'">
                             · {{ currentStep.format }}</template
                         >
@@ -503,7 +507,9 @@ function isActive(item: Import): boolean {
                         <template v-if="currentStep.format === 'File'">{{
                             currentStep.title
                         }}</template>
-                        <template v-else>Export the {{ currentStep.title.toLowerCase() }}</template>
+                        <template v-else
+                            >{{ tr('Export the') }} {{ currentStep.title.toLowerCase() }}</template
+                        >
                     </h3>
                     <p v-if="currentStep.note" class="max-w-md text-text-secondary">
                         {{ currentStep.note }}
@@ -584,15 +590,20 @@ function isActive(item: Import): boolean {
                 <div class="space-y-1">
                     <h3 class="text-base font-semibold text-text-primary">
                         <template v-if="summaryHasImports"
-                            >Import from {{ source.name }} done</template
+                            >{{ tr('Import from') }} {{ source.name }} {{ tr('done') }}</template
                         >
-                        <template v-else>Nothing imported from {{ source.name }} yet</template>
+                        <template v-else
+                            >{{ tr('Nothing imported from') }} {{ source.name }}
+                            {{ tr('yet') }}</template
+                        >
                     </h3>
                     <p class="text-text-secondary">
-                        <template v-if="summaryHasImports"
-                            >This is what was imported for each step.</template
-                        >
-                        <template v-else>Go back to a step and add its file to import it.</template>
+                        <template v-if="summaryHasImports">{{
+                            tr('This is what was imported for each step.')
+                        }}</template>
+                        <template v-else>{{
+                            tr('Go back to a step and add its file to import it.')
+                        }}</template>
                     </p>
                 </div>
                 <ul class="space-y-1.5">
@@ -620,20 +631,23 @@ function isActive(item: Import): boolean {
                                 >
                             </span>
                             <span v-if="row.imports.length === 0" class="block text-text-secondary">
-                                Not imported.
+                                {{ tr('Not imported.') }}
                                 <button
                                     type="button"
                                     class="underline hover:text-text-primary"
                                     @click="screen = index">
-                                    Go to step
+                                    {{ tr('Go to step') }}
                                 </button>
                             </span>
                         </span>
                     </li>
                 </ul>
                 <p v-if="summaryCreatedMembers" class="text-text-secondary">
-                    People from the files were added as placeholder members. Invite them from
-                    Members so they can see their time entries.
+                    {{
+                        tr(
+                            'People from the files were added as placeholder members. Invite them from Members so they can see their time entries.'
+                        )
+                    }}
                 </p>
             </template>
         </div>
@@ -641,7 +655,9 @@ function isActive(item: Import): boolean {
         <div
             v-if="source"
             class="flex items-center gap-2 px-4 py-3 bg-card-background border-t border-card-background-separator sm:px-5">
-            <SecondaryButton data-testid="import_wizard_back" @click="goBack">Back</SecondaryButton>
+            <SecondaryButton data-testid="import_wizard_back" @click="goBack">{{
+                tr('Back')
+            }}</SecondaryButton>
             <span class="flex-1"></span>
             <PrimaryButton type="button" data-testid="import_wizard_next" @click="goNext">
                 {{ nextLabel }}
@@ -652,26 +668,33 @@ function isActive(item: Import): boolean {
             :show="showSkipConfirmation"
             max-width="lg"
             @close="showSkipConfirmation = false">
-            <template #title>Skip without importing?</template>
+            <template #title>{{ tr('Skip without importing?') }}</template>
             <template #content>
                 <p v-if="currentStep && source">
-                    You did not import the {{ currentStep.title.toLowerCase() }} from
-                    {{ source.name }} yet.
+                    {{ tr('You did not import the') }} {{ currentStep.title.toLowerCase() }}
+                    {{ tr('from') }} {{ source.name }} {{ tr('yet.') }}
                     <template v-if="currentStep.skipWarning">
                         {{ currentStep.skipWarning }}
                     </template>
                     <template v-else>
-                        If you skip this step they will be missing in solidtime.
+                        {{ tr('If you skip this step they will be missing in solidtime.') }}
                     </template>
-                    <template v-if="isLastStep">You can come back to it later.</template>
+                    <template v-if="isLastStep">{{
+                        tr('You can come back to it later.')
+                    }}</template>
                     <template v-else>
-                        Import it before the next steps, a later import does not update what already
-                        exists in solidtime.
+                        {{
+                            tr(
+                                'Import it before the next steps, a later import does not update what already exists in solidtime.'
+                            )
+                        }}
                     </template>
                 </p>
             </template>
             <template #footer>
-                <SecondaryButton @click="showSkipConfirmation = false">Go back</SecondaryButton>
+                <SecondaryButton @click="showSkipConfirmation = false">{{
+                    tr('Go back')
+                }}</SecondaryButton>
                 <PrimaryButton
                     class="ms-3"
                     data-testid="import_wizard_skip_confirm"

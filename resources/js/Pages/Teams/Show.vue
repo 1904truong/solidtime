@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import DeleteTeamForm from '@/Pages/Teams/Partials/DeleteTeamForm.vue';
 import SectionBorder from '@/Components/SectionBorder.vue';
@@ -35,17 +36,17 @@ onMounted(async () => {
 </script>
 
 <template>
-    <AppLayout title="Organization Settings">
+    <AppLayout :title="tr('Organization Settings')">
         <template #header>
             <h2 class="font-semibold text-xl text-text-primary leading-tight">
-                Organization Settings
+                {{ tr('Organization Settings') }}
             </h2>
         </template>
 
         <div>
             <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
                 <div v-if="loading || !organization" class="py-16 text-center text-text-secondary">
-                    Loading organization settings...
+                    {{ tr('Loading organization settings...') }}
                 </div>
                 <template v-else>
                     <UpdateTeamNameForm :team="team" :permissions="permissions" />

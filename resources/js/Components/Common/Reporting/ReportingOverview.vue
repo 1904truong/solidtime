@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import UpgradeLockedValue from '@/packages/ui/src/UpgradeLockedValue.vue';
 import { useBillableRatesLock } from '@/packages/ui/src/utils/useBillableRatesLock';
 import {
@@ -312,64 +313,68 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
     <MainContainer
         class="h-14 sm:h-16 border-b border-default-background-separator flex flex-wrap gap-y-3 justify-between items-center">
         <div class="flex items-center space-x-3 sm:space-x-6">
-            <PageTitle :icon="ChartBarIcon" title="Reporting"></PageTitle>
+            <PageTitle :icon="ChartBarIcon" :title="tr('Reporting')"></PageTitle>
             <ReportingTabNavbar active="reporting" class="hidden sm:flex"></ReportingTabNavbar>
         </div>
         <div class="hidden sm:flex space-x-2">
             <DropdownMenu>
                 <DropdownMenuTrigger as-child>
                     <SecondaryButton :icon="ArrowDownTrayIcon" :loading="exportLoading">
-                        Export
+                        {{ tr('Export') }}
                     </SecondaryButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem @click="triggerExport('pdf')">
                         <div class="flex items-center space-x-2">
-                            <span>Export as PDF</span>
+                            <span>{{ tr('Export as PDF') }}</span>
                             <LockClosedIcon
                                 v-if="!isAllowedToPerformPremiumAction()"
                                 class="w-3.5 text-text-tertiary" />
                         </div>
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('xlsx')">
-                        Export as Excel
+                        {{ tr('Export as Excel') }}
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('csv')">
-                        Export as CSV
+                        {{ tr('Export as CSV') }}
                     </DropdownMenuItem>
                     <DropdownMenuItem @click="triggerExport('ods')">
-                        Export as ODS
+                        {{ tr('Export as ODS') }}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
             <SecondaryButton v-if="canCreateReports()" :icon="SaveIcon" @click="onSaveReportClick">
-                Save Report
+                {{ tr('Save Report') }}
             </SecondaryButton>
         </div>
         <DropdownMenu>
             <DropdownMenuTrigger as-child class="sm:hidden">
                 <button
                     class="p-1.5 rounded-lg border border-border-tertiary text-text-secondary hover:text-text-primary hover:bg-secondary transition"
-                    aria-label="More options">
+                    :aria-label="tr('More options')">
                     <EllipsisVerticalIcon class="w-5 h-5" />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuItem @click="triggerExport('pdf')">
                     <div class="flex items-center space-x-2">
-                        <span>Export as PDF</span>
+                        <span>{{ tr('Export as PDF') }}</span>
                         <LockClosedIcon
                             v-if="!isAllowedToPerformPremiumAction()"
                             class="w-3.5 text-text-tertiary" />
                     </div>
                 </DropdownMenuItem>
                 <DropdownMenuItem @click="triggerExport('xlsx')">
-                    Export as Excel
+                    {{ tr('Export as Excel') }}
                 </DropdownMenuItem>
-                <DropdownMenuItem @click="triggerExport('csv')"> Export as CSV </DropdownMenuItem>
-                <DropdownMenuItem @click="triggerExport('ods')"> Export as ODS </DropdownMenuItem>
+                <DropdownMenuItem @click="triggerExport('csv')">
+                    {{ tr('Export as CSV') }}
+                </DropdownMenuItem>
+                <DropdownMenuItem @click="triggerExport('ods')">
+                    {{ tr('Export as ODS') }}
+                </DropdownMenuItem>
                 <DropdownMenuItem v-if="canCreateReports()" @click="onSaveReportClick">
-                    Save Report
+                    {{ tr('Save Report') }}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
@@ -403,11 +408,11 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
             <div class="col-span-3 bg-secondary rounded-lg border border-card-border pt-3">
                 <div
                     class="text-sm flex text-text-primary items-center space-x-3 font-medium px-6 border-b border-card-background-separator pb-3">
-                    <span>Group by</span>
+                    <span>{{ tr('Group by') }}</span>
                     <ReportingGroupBySelect
                         v-model="group"
                         :group-by-options="groupByOptions"></ReportingGroupBySelect>
-                    <span>and</span>
+                    <span>{{ tr('and') }}</span>
                     <ReportingGroupBySelect
                         v-model="subGroup"
                         :group-by-options="
@@ -419,11 +424,11 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                     :style="`grid-template-columns: 1fr 100px ${showBillableRate ? '150px' : ''}`">
                     <div
                         class="contents [&>*]:border-card-background-separator [&>*]:border-b [&>*]:bg-secondary [&>*]:pb-1.5 [&>*]:pt-1 text-text-tertiary text-sm">
-                        <div class="pl-6">Name</div>
+                        <div class="pl-6">{{ tr('Name') }}</div>
                         <div class="text-right" :class="!showBillableRate ? 'pr-6' : ''">
-                            Duration
+                            {{ tr('Duration') }}
                         </div>
-                        <div v-if="showBillableRate" class="text-right pr-6">Cost</div>
+                        <div v-if="showBillableRate" class="text-right pr-6">{{ tr('Cost') }}</div>
                     </div>
                     <template
                         v-if="
@@ -438,7 +443,7 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                             :entry="entry"></ReportingRow>
                         <div class="contents [&>*]:transition text-text-tertiary [&>*]:h-[50px]">
                             <div class="flex items-center pl-6 font-medium">
-                                <span>Total</span>
+                                <span>{{ tr('Total') }}</span>
                             </div>
                             <div
                                 class="justify-end flex items-center font-medium"
@@ -475,8 +480,10 @@ const { locked: billableRatesLocked } = useBillableRatesLock();
                         v-else
                         class="chart flex flex-col items-center justify-center py-12"
                         :class="showBillableRate ? 'col-span-3' : 'col-span-2'">
-                        <p class="text-lg text-text-primary font-medium">No time entries found</p>
-                        <p>Try to change the filters and time range</p>
+                        <p class="text-lg text-text-primary font-medium">
+                            {{ tr('No time entries found') }}
+                        </p>
+                        <p>{{ tr('Try to change the filters and time range') }}</p>
                     </div>
                 </div>
             </div>

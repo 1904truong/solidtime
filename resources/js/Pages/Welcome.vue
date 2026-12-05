@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import type { User } from '@/types/models';
@@ -20,7 +21,7 @@ const user = computed(() => page?.props?.auth?.user);
 </script>
 
 <template>
-    <Head title="Welcome" />
+    <Head :title="tr('Welcome')" />
 
     <div
         class="relative sm:flex sm:justify-center sm:items-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-text-primary">
@@ -29,21 +30,21 @@ const user = computed(() => page?.props?.auth?.user);
                 v-if="user"
                 :href="route('dashboard')"
                 class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-text-primary focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                >Dashboard</Link
+                >{{ tr('Dashboard') }}</Link
             >
 
             <template v-else>
                 <Link
                     :href="route('login')"
                     class="font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-text-primary focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                    >Log in</Link
+                    >{{ tr('Log in') }}</Link
                 >
 
                 <Link
                     v-if="canRegister"
                     :href="route('register')"
                     class="ms-4 font-semibold text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                    >Register</Link
+                    >{{ tr('Register') }}</Link
                 >
             </template>
         </div>
@@ -83,7 +84,7 @@ const user = computed(() => page?.props?.auth?.user);
                             </div>
 
                             <h2 class="mt-6 text-xl font-semibold text-gray-900 dark:text-white">
-                                Documentation
+                                {{ tr('Documentation') }}
                             </h2>
 
                             <p
@@ -234,11 +235,11 @@ const user = computed(() => page?.props?.auth?.user);
                                     href="https://nova.laravel.com"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
                                     >Nova</a
-                                >, and
+                                >{{ tr(', and') }}
                                 <a
                                     href="https://envoyer.io"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Envoyer</a
+                                    >{{ tr('Envoyer') }}</a
                                 >
                                 help you take your projects to the next level. Pair them with
                                 powerful open source libraries like
@@ -250,7 +251,7 @@ const user = computed(() => page?.props?.auth?.user);
                                 <a
                                     href="https://laravel.com/docs/dusk"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
-                                    >Dusk</a
+                                    >{{ tr('Dusk') }}</a
                                 >,
                                 <a
                                     href="https://laravel.com/docs/broadcasting"
@@ -271,7 +272,7 @@ const user = computed(() => page?.props?.auth?.user);
                                     href="https://laravel.com/docs/telescope"
                                     class="underline hover:text-gray-700 dark:hover:text-white focus:outline focus:outline-2 focus:rounded-sm focus:outline-red-500"
                                     >Telescope</a
-                                >, and more.
+                                >{{ tr(', and more.') }}
                             </p>
                         </div>
                     </div>
@@ -295,14 +296,14 @@ const user = computed(() => page?.props?.auth?.user);
                                     stroke-linejoin="round"
                                     d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                             </svg>
-                            Sponsor
+                            {{ tr('Sponsor') }}
                         </a>
                     </div>
                 </div>
 
                 <div
                     class="ms-4 text-center text-sm text-gray-500 dark:text-gray-400 sm:text-end sm:ms-0">
-                    Laravel v{{ laravelVersion }} (PHP v{{ phpVersion }})
+                    Laravel v{{ laravelVersion }} {{ tr('(PHP v') }}{{ phpVersion }})
                 </div>
             </div>
         </div>

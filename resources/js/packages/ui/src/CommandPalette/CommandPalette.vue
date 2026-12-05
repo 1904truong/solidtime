@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { computed, watch } from 'vue';
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent } from 'reka-ui';
 import {
@@ -86,7 +87,7 @@ watch(open, (isOpen) => {
                             <div
                                 v-if="searchTerm.length > 0 && !hasEntityResults && !hasAnyGroups"
                                 class="py-6 text-center text-sm text-muted-foreground">
-                                No results found.
+                                {{ tr('No results found.') }}
                             </div>
 
                             <!-- Command Groups -->
@@ -114,7 +115,7 @@ watch(open, (isOpen) => {
                             <!-- Entity Search Results -->
                             <template v-if="hasEntityResults">
                                 <CommandSeparator v-if="hasAnyGroups" />
-                                <CommandGroup heading="Search Results">
+                                <CommandGroup :heading="tr('Search Results')">
                                     <CommandItem
                                         v-for="cmd in entityResults"
                                         :key="cmd.id"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import type { Goal } from '@/packages/api/src';
 import { useProjectsQuery } from '@/utils/useProjectsQuery';
@@ -113,9 +114,9 @@ const hiddenBadges = computed(() => badges.value.slice(1));
 
 <template>
     <div class="flex items-center min-w-0 text-sm" data-testid="goal_scope">
-        <span v-if="firstBadge === null" class="text-text-secondary whitespace-nowrap"
-            >All time entries</span
-        >
+        <span v-if="firstBadge === null" class="text-text-secondary whitespace-nowrap">{{
+            tr('All time entries')
+        }}</span>
         <TooltipProvider v-else :delay-duration="100">
             <Tooltip :disabled="hiddenBadges.length === 0">
                 <TooltipTrigger as-child>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 const bars = [45, 70, 55, 85, 65, 35, 50];
 </script>
 
@@ -8,7 +9,7 @@ const bars = [45, 70, 55, 85, 65, 35, 50];
         class="rounded-t-md border border-b-0 border-gray-200 bg-white px-5 pt-4 pb-10 shadow-xl shadow-gray-400/25 dark:border-transparent dark:shadow-2xl dark:shadow-black/50">
         <div class="flex items-start justify-between">
             <div>
-                <p class="text-[11px] font-semibold text-gray-900">Time report</p>
+                <p class="text-[11px] font-semibold text-gray-900">{{ tr('Time report') }}</p>
                 <p class="text-[9px] text-gray-500">Acme Corp · October 2026</p>
             </div>
             <span
@@ -28,7 +29,8 @@ const bars = [45, 70, 55, 85, 65, 35, 50];
                 <span>Website Redesign</span><span class="tabular-nums">32h 15min</span>
             </div>
             <div class="flex justify-between">
-                <span>Mobile App</span><span class="tabular-nums">18h 40min</span>
+                <span>{{ tr('Mobile App') }}</span
+                ><span class="tabular-nums">18h 40min</span>
             </div>
         </div>
     </div>

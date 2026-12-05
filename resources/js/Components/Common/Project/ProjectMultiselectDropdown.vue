@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import MultiselectDropdown from '@/packages/ui/src/Input/MultiselectDropdown.vue';
 import { useProjectsQuery } from '@/utils/useProjectsQuery';
 import type { Project } from '@/packages/api/src';
@@ -20,11 +21,11 @@ const emit = defineEmits<{
 
 <template>
     <MultiselectDropdown
-        search-placeholder="Search for a Project..."
+        :search-placeholder="tr('Search for a Project...')"
         :items="projects"
         :get-key-from-item="getKeyFromItem"
         :get-name-for-item="getNameForItem"
-        no-item-label="No Project"
+        :no-item-label="tr('No Project')"
         @submit="emit('submit')">
         <template #trigger>
             <slot name="trigger"></slot>

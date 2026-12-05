@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import ActionMessage from '@/Components/ActionMessage.vue';
@@ -38,15 +39,15 @@ const updatePassword = () => {
 
 <template>
     <FormSection @submitted="updatePassword">
-        <template #title> Update Password </template>
+        <template #title> {{ tr('Update Password') }} </template>
 
         <template #description>
-            Ensure your account is using a long, random password to stay secure.
+            {{ tr('Ensure your account is using a long, random password to stay secure.') }}
         </template>
 
         <template #form>
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="current_password">Current Password</FieldLabel>
+                <FieldLabel for="current_password">{{ tr('Current Password') }}</FieldLabel>
                 <TextInput
                     id="current_password"
                     ref="currentPasswordInput"
@@ -60,7 +61,7 @@ const updatePassword = () => {
             </Field>
 
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="password">New Password</FieldLabel>
+                <FieldLabel for="password">{{ tr('New Password') }}</FieldLabel>
                 <TextInput
                     id="password"
                     ref="passwordInput"
@@ -72,7 +73,7 @@ const updatePassword = () => {
             </Field>
 
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="password_confirmation">Confirm Password</FieldLabel>
+                <FieldLabel for="password_confirmation">{{ tr('Confirm Password') }}</FieldLabel>
                 <TextInput
                     id="password_confirmation"
                     v-model="form.password_confirmation"
@@ -86,10 +87,12 @@ const updatePassword = () => {
         </template>
 
         <template #actions>
-            <ActionMessage :on="form.recentlySuccessful" class="me-3"> Saved. </ActionMessage>
+            <ActionMessage :on="form.recentlySuccessful" class="me-3">
+                {{ tr('Saved.') }}
+            </ActionMessage>
 
             <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                Save
+                {{ tr('Save') }}
             </PrimaryButton>
         </template>
     </FormSection>

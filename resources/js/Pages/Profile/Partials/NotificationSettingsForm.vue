@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed, ref, watch } from 'vue';
 import ActionMessage from '@/Components/ActionMessage.vue';
 import FormSection from '@/Components/FormSection.vue';
@@ -66,9 +67,11 @@ function flashSaved() {
 
 <template>
     <FormSection @submitted="save">
-        <template #title>Notifications</template>
+        <template #title>{{ tr('Notifications') }}</template>
 
-        <template #description>Choose which email notifications you want to receive.</template>
+        <template #description>{{
+            tr('Choose which email notifications you want to receive.')
+        }}</template>
 
         <template #form>
             <div class="col-span-6 sm:col-span-4">
@@ -79,10 +82,14 @@ function flashSaved() {
                         :disabled="!isUserLoaded" />
                     <FieldContent>
                         <FieldLabel for="send_time_entry_still_running_email">
-                            Still-running time entry reminders
+                            {{ tr('Still-running time entry reminders') }}
                         </FieldLabel>
                         <FieldDescription>
-                            Email me when a time entry has been running for more than 8 hours.
+                            {{
+                                tr(
+                                    'Email me when a time entry has been running for more than 8 hours.'
+                                )
+                            }}
                         </FieldDescription>
                     </FieldContent>
                 </Field>
@@ -93,10 +100,10 @@ function flashSaved() {
         </template>
 
         <template #actions>
-            <ActionMessage :on="recentlySaved" class="me-3">Saved.</ActionMessage>
+            <ActionMessage :on="recentlySaved" class="me-3">{{ tr('Saved.') }}</ActionMessage>
 
             <PrimaryButton :class="{ 'opacity-25': isSaveDisabled }" :disabled="isSaveDisabled">
-                Save
+                {{ tr('Save') }}
             </PrimaryButton>
         </template>
     </FormSection>

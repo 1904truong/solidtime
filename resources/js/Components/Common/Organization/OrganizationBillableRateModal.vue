@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { getOrganizationCurrencyString } from '@/utils/money';
 import BillableRateModal from '@/packages/ui/src/BillableRateModal.vue';
 import { formatCents } from '@/packages/ui/src/utils/money';
@@ -23,10 +24,10 @@ defineEmits<{
     <BillableRateModal
         v-model:show="show"
         v-model:saving="saving"
-        title="Update Organization Billable Rate"
+        :title="tr('Update Organization Billable Rate')"
         @submit="$emit('submit')">
         <p class="py-0.5 text-center">
-            The organization billable rate will be updated to
+            {{ tr('The organization billable rate will be updated to') }}
             <strong>{{
                 newBillableRate
                     ? formatCents(
@@ -41,8 +42,11 @@ defineEmits<{
             >.
         </p>
         <p class="py-0.5 text-center font-semibold">
-            Do you want to update all existing time entries, where the organization billable rate
-            applies as well?
+            {{
+                tr(
+                    'Do you want to update all existing time entries, where the organization billable rate applies as well?'
+                )
+            }}
         </p>
     </BillableRateModal>
 </template>

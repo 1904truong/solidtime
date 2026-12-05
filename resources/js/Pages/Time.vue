@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import TimeTracker from '@/Components/TimeTracker.vue';
 import { router } from '@inertiajs/vue3';
@@ -179,7 +180,7 @@ function goToCalendarDay(date: string) {
             <div
                 v-else-if="!hasNextPage && timeEntries.length > 0"
                 class="flex justify-center items-center py-5 text-sm text-text-tertiary">
-                All time entries are loaded!
+                {{ tr('All time entries are loaded!') }}
             </div>
         </div>
     </AppLayout>

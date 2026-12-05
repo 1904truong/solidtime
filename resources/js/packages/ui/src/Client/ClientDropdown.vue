@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { CreateClientBody, Client } from '@/packages/api/src';
 import {
@@ -102,7 +103,7 @@ function updateValue(client: { id: string | null; name: string }) {
                             ref="searchInput"
                             v-model="searchValue"
                             class="bg-transparent border-0 placeholder-muted-foreground text-sm text-popover-foreground py-2 px-3 focus:ring-0 border-b border-popover-border focus:border-popover-border w-full"
-                            placeholder="Search for a client..." />
+                            :placeholder="tr('Search for a client...')" />
                     </ComboboxAnchor>
                     <ComboboxContent>
                         <ComboboxViewport
@@ -130,7 +131,10 @@ function updateValue(client: { id: string | null; name: string }) {
                             class="flex items-center gap-2 rounded-sm mx-1 px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground"
                             @click="addClientIfNoneExists">
                             <Plus class="h-4 w-4 shrink-0" />
-                            <span>Add "{{ searchValue }}" as a new Client</span>
+                            <span
+                                >{{ tr('Add &quot;') }}{{ searchValue
+                                }}{{ tr('&quot; as a new Client') }}</span
+                            >
                         </div>
                     </ComboboxContent>
                 </ComboboxRoot>

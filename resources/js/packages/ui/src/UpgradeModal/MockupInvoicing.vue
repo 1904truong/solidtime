@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import MockupFrame from './MockupFrame.vue';
 
 const lineItems = [
@@ -19,7 +20,7 @@ const lineItems = [
                 </div>
                 <span
                     class="rounded bg-accent-500 px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-white"
-                    >SENT</span
+                    >{{ tr('SENT') }}</span
                 >
             </div>
             <div class="mt-3 space-y-1 text-[9px] text-gray-600">
@@ -30,7 +31,7 @@ const lineItems = [
             </div>
             <div
                 class="mt-2 flex justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-900">
-                <span>Total</span>
+                <span>{{ tr('Total') }}</span>
                 <span class="tabular-nums">€ 6,000.00</span>
             </div>
         </div>

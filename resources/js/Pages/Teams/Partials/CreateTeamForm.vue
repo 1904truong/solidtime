@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed, ref, watch } from 'vue';
 import axios from 'axios';
 import { router, usePage } from '@inertiajs/vue3';
@@ -72,15 +73,15 @@ const page = usePage<{
 
 <template>
     <FormSection @submitted="createTeam">
-        <template #title> Organization Details</template>
+        <template #title> {{ tr('Organization Details') }}</template>
 
         <template #description>
-            Create a new organization to collaborate with others on projects.
+            {{ tr('Create a new organization to collaborate with others on projects.') }}
         </template>
 
         <template #form>
             <div class="col-span-6">
-                <FieldLabel>Organization Owner</FieldLabel>
+                <FieldLabel>{{ tr('Organization Owner') }}</FieldLabel>
 
                 <div class="flex items-center mt-2">
                     <img
@@ -100,7 +101,7 @@ const page = usePage<{
             </div>
 
             <Field class="col-span-6 sm:col-span-4">
-                <FieldLabel for="name">Organization Name</FieldLabel>
+                <FieldLabel for="name">{{ tr('Organization Name') }}</FieldLabel>
                 <TextInput
                     id="name"
                     v-model="name"
@@ -114,7 +115,7 @@ const page = usePage<{
 
         <template #actions>
             <PrimaryButton :class="{ 'opacity-25': processing }" :disabled="processing">
-                Create
+                {{ tr('Create') }}
             </PrimaryButton>
         </template>
     </FormSection>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { ChevronRightIcon, ChevronDownIcon } from '@heroicons/vue/16/solid';
 import Dropdown from '@/packages/ui/src/Input/Dropdown.vue';
 import { computed, nextTick, ref, watch } from 'vue';
@@ -68,7 +69,7 @@ const props = withDefaults(
         size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon';
     }>(),
     {
-        emptyPlaceholder: 'No Project',
+        emptyPlaceholder: tr('No Project'),
         noProjectValue: NO_PROJECT_ID,
         variant: 'ghost',
         align: 'center',
@@ -214,7 +215,7 @@ function updateFilteredResults() {
             projects: [
                 {
                     id: NO_PROJECT_ID,
-                    name: 'No Project',
+                    name: tr('No Project'),
                     color: 'var(--theme-color-icon-default)',
                     value: NO_PROJECT_ID,
                     client_id: null,
@@ -516,7 +517,7 @@ const selectedProjectName = computed(() => {
         return props.emptyPlaceholder;
     }
     if (project.value === '') {
-        return 'No Project';
+        return tr('No Project');
     }
     return currentProject.value?.name;
 });
@@ -594,7 +595,7 @@ const showCreateProject = ref(false);
                     :value="searchValue"
                     data-testid="client_dropdown_search"
                     class="bg-card-background border-0 placeholder-text-tertiary text-sm text-text-primary py-2.5 focus:ring-0 border-b border-card-background-separator focus:border-card-background-separator w-full"
-                    placeholder="Search for a project or task..."
+                    :placeholder="tr('Search for a project or task...')"
                     @input="updateSearchValue"
                     @keydown.enter.prevent="addClientIfNoneExists"
                     @keydown.esc.prevent="open = false"
@@ -655,7 +656,8 @@ const showCreateProject = ref(false);
                                                     }
                                                 ">
                                                 <span class="whitespace-nowrap"
-                                                    >{{ row.project.tasks.length }} Tasks</span
+                                                    >{{ row.project.tasks.length }}
+                                                    {{ tr('Tasks') }}</span
                                                 >
                                                 <ChevronDownIcon
                                                     :class="{
@@ -695,7 +697,7 @@ const showCreateProject = ref(false);
                         ">
                         <PlusCircleIcon
                             class="w-5 flex-shrink-0 text-icon-default"></PlusCircleIcon>
-                        <span>Create new Project</span>
+                        <span>{{ tr('Create new Project') }}</span>
                     </button>
                 </div>
             </div>

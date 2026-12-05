@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useBreaksEnabled } from '@/packages/ui/src/utils/useBreaksEnabled';
@@ -135,7 +136,7 @@ function breakPlanEntryLabel(id: string): string {
     if (entry.type === 'break') return 'Break';
     const project = projects.value.find((p) => p.id === entry.project_id);
     const task = tasks.value.find((t) => t.id === entry.task_id);
-    return [project?.name ?? 'No Project', task?.name, entry.description]
+    return [project?.name ?? tr('No Project'), task?.name, entry.description]
         .filter((part): part is string => !!part)
         .join(' · ');
 }

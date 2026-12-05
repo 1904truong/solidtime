@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { Switch } from '@/Components/ui/switch';
 import { Popover, PopoverContent, PopoverTrigger } from '@/packages/ui/src';
 import { Button } from '@/packages/ui/src';
@@ -146,26 +147,26 @@ const iconClass = computed(() => {
         <PopoverTrigger as-child>
             <Button variant="outline" size="sm" :class="twMerge(activeClass)">
                 <ArrowsUpDownIcon :class="iconClass" />
-                Rounding {{ enabled ? 'on' : 'off' }}
+                {{ tr('Rounding') }} {{ enabled ? 'on' : 'off' }}
             </Button>
         </PopoverTrigger>
         <PopoverContent class="w-72 p-4">
             <div v-if="!isAllowedToPerformPremiumAction()" class="flex flex-col space-y-2">
-                <span class="font-semibold text-xs">Premium</span>
-                <span class="text-xs text-text-secondary flex-1"
-                    >Rounding is a premium feature. Upgrade to unlock this feature.</span
-                >
+                <span class="font-semibold text-xs">{{ tr('Premium') }}</span>
+                <span class="text-xs text-text-secondary flex-1">{{
+                    tr('Rounding is a premium feature. Upgrade to unlock this feature.')
+                }}</span>
                 <Link href="/billing">
                     <Button size="sm" variant="outline" class="items-center space-x-1">
                         <CreditCardIcon class="w-3.5 h-3.5 text-text-tertiary mr-1" />
-                        Go to Billing
+                        {{ tr('Go to Billing') }}
                     </Button>
                 </Link>
             </div>
             <div v-else class="space-y-4">
                 <div>
                     <Field orientation="horizontal" class="justify-between">
-                        <FieldLabel for="enable-rounding">Enable Rounding</FieldLabel>
+                        <FieldLabel for="enable-rounding">{{ tr('Enable Rounding') }}</FieldLabel>
                         <Switch
                             id="enable-rounding"
                             :model-value="enabled"
@@ -174,13 +175,16 @@ const iconClass = computed(() => {
                     </Field>
                     <div
                         class="mb-3 pb-2 pt-1 text-xs text-muted-foreground border-b border-border-secondary text-text-tertiary">
-                        Rounding is applied to each individual time entry, not to the accumulated
-                        total.
+                        {{
+                            tr(
+                                'Rounding is applied to each individual time entry, not to the accumulated total.'
+                            )
+                        }}
                     </div>
                 </div>
 
                 <Field>
-                    <FieldLabel for="rounding-type">Rounding Type</FieldLabel>
+                    <FieldLabel for="rounding-type">{{ tr('Rounding Type') }}</FieldLabel>
                     <Select
                         :model-value="type"
                         :disabled="!enabled"
@@ -190,17 +194,17 @@ const iconClass = computed(() => {
                             size="sm"
                             class="w-full"
                             :disabled="!enabled">
-                            <SelectValue placeholder="Select rounding type" />
+                            <SelectValue :placeholder="tr('Select rounding type')" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="up">Round Up</SelectItem>
-                            <SelectItem value="down">Round Down</SelectItem>
-                            <SelectItem value="nearest">Round Nearest</SelectItem>
+                            <SelectItem value="up">{{ tr('Round Up') }}</SelectItem>
+                            <SelectItem value="down">{{ tr('Round Down') }}</SelectItem>
+                            <SelectItem value="nearest">{{ tr('Round Nearest') }}</SelectItem>
                         </SelectContent>
                     </Select>
                 </Field>
                 <Field>
-                    <FieldLabel for="minutes-interval">Minutes Interval</FieldLabel>
+                    <FieldLabel for="minutes-interval">{{ tr('Minutes Interval') }}</FieldLabel>
                     <Select
                         :model-value="selectedInterval"
                         :disabled="!enabled"
@@ -210,7 +214,7 @@ const iconClass = computed(() => {
                             size="sm"
                             class="w-full"
                             :disabled="!enabled">
-                            <SelectValue placeholder="Select interval" />
+                            <SelectValue :placeholder="tr('Select interval')" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem
@@ -234,7 +238,7 @@ const iconClass = computed(() => {
                             <NumberFieldContent>
                                 <NumberFieldDecrement :disabled="!enabled" />
                                 <NumberFieldInput
-                                    placeholder="Enter custom minutes"
+                                    :placeholder="tr('Enter custom minutes')"
                                     :disabled="!enabled" />
                                 <NumberFieldIncrement :disabled="!enabled" />
                             </NumberFieldContent>

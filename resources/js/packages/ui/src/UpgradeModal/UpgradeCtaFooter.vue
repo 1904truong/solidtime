@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/16/solid';
 import { pricingUrl, useUpgradeCta } from './useUpgradeCta';
 
@@ -28,7 +29,7 @@ const { canUpgrade, goToBilling } = useUpgradeCta();
             target="_blank"
             rel="noopener"
             class="mr-auto inline-flex items-center gap-1 text-xs text-text-tertiary transition-colors hover:text-text-primary">
-            Compare plans
+            {{ tr('Compare plans') }}
             <ArrowTopRightOnSquareIcon class="h-3 w-3" />
         </a>
         <template v-if="canUpgrade">
@@ -37,7 +38,7 @@ const { canUpgrade, goToBilling } = useUpgradeCta();
                 type="button"
                 class="h-9 whitespace-nowrap rounded-md px-3 text-sm font-medium text-text-secondary transition-colors hover:bg-white/5 hover:text-text-primary"
                 @click="emit('close')">
-                Not now
+                {{ tr('Not now') }}
             </button>
             <button
                 type="button"
@@ -49,12 +50,14 @@ const { canUpgrade, goToBilling } = useUpgradeCta();
             </button>
         </template>
         <template v-else>
-            <span class="text-xs text-text-tertiary">Only the organization owner can upgrade.</span>
+            <span class="text-xs text-text-tertiary">{{
+                tr('Only the organization owner can upgrade.')
+            }}</span>
             <button
                 type="button"
                 class="h-9 rounded-md border border-border-secondary px-3 text-sm font-medium text-text-primary transition-colors hover:bg-white/5"
                 @click="emit('close')">
-                Got it
+                {{ tr('Got it') }}
             </button>
         </template>
         <div v-if="props.align === 'stack'" class="flex items-center gap-4 text-xs">
@@ -63,14 +66,14 @@ const { canUpgrade, goToBilling } = useUpgradeCta();
                 type="button"
                 class="text-text-tertiary transition-colors hover:text-text-primary"
                 @click="emit('close')">
-                Not now
+                {{ tr('Not now') }}
             </button>
             <a
                 :href="pricingUrl"
                 target="_blank"
                 rel="noopener"
                 class="inline-flex items-center gap-1 text-text-tertiary transition-colors hover:text-text-primary">
-                Compare plans
+                {{ tr('Compare plans') }}
                 <ArrowTopRightOnSquareIcon class="h-3 w-3" />
             </a>
         </div>

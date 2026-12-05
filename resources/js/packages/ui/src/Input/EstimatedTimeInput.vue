@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import DurationSecondsInput from '@/packages/ui/src/Input/DurationSecondsInput.vue';
 import { twMerge } from 'tailwind-merge';
 
@@ -19,7 +20,7 @@ const props = defineProps<{
     <DurationSecondsInput
         v-model="model"
         :input-class="twMerge('placeholder:text-text-tertiary', props.class)"
-        placeholder="e.g. 2h 30m or 1.5"
+        :placeholder="tr('e.g. 2h 30m or 1.5')"
         default-unit="hours"
         @submit="emit('submit')" />
 </template>

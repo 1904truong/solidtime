@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import PrimaryButton from '@/packages/ui/src/Buttons/PrimaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -144,30 +145,35 @@ async function removeUnavailableFilters() {
     <DialogModal :closeable="!saving" :show="show" @close="show = false">
         <template #title>
             <div class="flex space-x-2">
-                <span v-if="pendingForm">Unavailable filter items</span>
-                <span v-else> Edit Goal {{ props.goal.name }} </span>
+                <span v-if="pendingForm">{{ tr('Unavailable filter items') }}</span>
+                <span v-else> {{ tr('Edit Goal') }} {{ props.goal.name }} </span>
             </div>
         </template>
 
         <template #content>
             <div v-if="pendingForm" class="space-y-4" data-testid="goal_unavailable_filters">
                 <p>
-                    Some selected filter items are unavailable. They may have been deleted or you
-                    may no longer have access. Removing them changes which time entries count toward
-                    this goal.
+                    {{
+                        tr(
+                            'Some selected filter items are unavailable. They may have been deleted or you may no longer have access. Removing them changes which time entries count toward this goal.'
+                        )
+                    }}
                 </p>
                 <ul class="list-disc pl-5 space-y-2">
                     <li v-for="filter in unavailableFilters" :key="filter.key">
-                        Unavailable {{ filter.label }}: {{ filter.ids.length }}.
+                        {{ tr('Unavailable') }} {{ filter.label }}: {{ filter.ids.length }}.
                         <strong v-if="filter.removesRestriction">
-                            This will count all {{ filter.label }}, subject to the remaining
-                            filters.
+                            {{ tr('This will count all') }} {{ filter.label
+                            }}{{ tr(', subject to the remaining filters.') }}
                         </strong>
                     </li>
                 </ul>
                 <p>
-                    Keeping existing filters saves your other edits and discards any filter edits
-                    made in this form.
+                    {{
+                        tr(
+                            'Keeping existing filters saves your other edits and discards any filter edits made in this form.'
+                        )
+                    }}
                 </p>
             </div>
             <GoalFormFields
@@ -180,23 +186,25 @@ async function removeUnavailableFilters() {
         <template #footer>
             <template v-if="pendingForm">
                 <SecondaryButton :disabled="saving" @click="pendingForm = null">
-                    Back
+                    {{ tr('Back') }}
                 </SecondaryButton>
                 <SecondaryButton class="ms-3" :disabled="saving" @click="removeUnavailableFilters">
-                    Remove unavailable items
+                    {{ tr('Remove unavailable items') }}
                 </SecondaryButton>
                 <PrimaryButton class="ms-3" :disabled="saving" @click="keepExistingFilters">
-                    Keep existing filters
+                    {{ tr('Keep existing filters') }}
                 </PrimaryButton>
             </template>
             <template v-else>
-                <SecondaryButton :disabled="saving" @click="show = false"> Cancel </SecondaryButton>
+                <SecondaryButton :disabled="saving" @click="show = false">
+                    {{ tr('Cancel') }}
+                </SecondaryButton>
                 <PrimaryButton
                     class="ms-3"
                     :class="{ 'opacity-25': saving }"
                     :disabled="saving || checkingFilters"
                     @click="submit">
-                    Update Goal
+                    {{ tr('Update Goal') }}
                 </PrimaryButton>
             </template>
         </template>

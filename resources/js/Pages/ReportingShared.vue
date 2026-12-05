@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import PageTitle from '@/Components/Common/PageTitle.vue';
@@ -56,8 +57,10 @@ const reports = computed(() => {
                         <slot></slot>
                     </p>
                     <p class="py-1">
-                        If you want to use <strong>sharable reports</strong> ,
-                        <strong>please upgrade to a paid plan</strong>.
+                        {{ tr('If you want to use') }}
+                        <strong>{{ tr('sharable reports') }}</strong> ,
+                        <strong>{{ tr('please upgrade to a paid plan') }}</strong
+                        >.
                     </p>
 
                     <Link v-if="isBillingActivated() && canManageBilling()" href="/billing">
@@ -66,7 +69,7 @@ const reports = computed(() => {
                             type="button"
                             class="mt-6"
                             :icon="CreditCardIcon">
-                            Go to Billing
+                            {{ tr('Go to Billing') }}
                         </PrimaryButton>
                     </Link>
                 </div>

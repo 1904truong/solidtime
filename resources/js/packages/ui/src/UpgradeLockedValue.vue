@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from './i18n/tr';
 import { LockClosedIcon } from '@heroicons/vue/20/solid';
 import { Button } from './Buttons';
 import { useBillableRatesLock } from './utils/useBillableRatesLock';
@@ -13,7 +14,7 @@ const { requestUpgrade } = useBillableRatesLock();
             variant="ghost"
             size="icon"
             class="h-6 w-6 text-text-tertiary hover:text-text-primary"
-            aria-label="Upgrade to unlock billable rates"
+            :aria-label="tr('Upgrade to unlock billable rates')"
             data-testid="billable_rates_locked_button"
             @click.prevent.stop="requestUpgrade">
             <LockClosedIcon />

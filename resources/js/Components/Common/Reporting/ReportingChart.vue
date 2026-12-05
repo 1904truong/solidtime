@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import VChart, { THEME_KEY } from 'vue-echarts';
 import { computed, provide, inject, shallowRef, type ComputedRef } from 'vue';
 import LinearGradient from 'zrender/lib/graphic/LinearGradient';
@@ -158,8 +159,8 @@ const option = computed(() => ({
             class="chart"
             :option="option" />
         <div v-else class="chart flex flex-col items-center justify-center">
-            <p class="text-lg text-text-primary font-semibold">No time entries found</p>
-            <p>Try to change the filters and time range</p>
+            <p class="text-lg text-text-primary font-semibold">{{ tr('No time entries found') }}</p>
+            <p>{{ tr('Try to change the filters and time range') }}</p>
         </div>
     </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import TableHeading from '@/Components/Common/TableHeading.vue';
 import SortableTableHeaderCell from '@/Components/Common/SortableTableHeaderCell.vue';
@@ -34,32 +35,32 @@ function handleSort(column: SortColumn) {
             column="name"
             v-bind="sortState"
             @sort="handleSort">
-            Name
+            {{ tr('Name') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="client_name" v-bind="sortState" @sort="handleSort">
-            Client
+            {{ tr('Client') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="spent_time" v-bind="sortState" @sort="handleSort">
-            Total Time
+            {{ tr('Total Time') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="progress" v-bind="sortState" @sort="handleSort">
-            Progress
+            {{ tr('Progress') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell
             v-if="showBillableRate"
             column="billable_rate"
             v-bind="sortState"
             @sort="handleSort">
-            Billable Rate
+            {{ tr('Billable Rate') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="status" v-bind="sortState" @sort="handleSort">
-            Status
+            {{ tr('Status') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="visibility" v-bind="sortState" @sort="handleSort">
-            Visibility
+            {{ tr('Visibility') }}
         </SortableTableHeaderCell>
         <div class="relative py-1.5 pl-3 pr-2 sm:pr-4 lg:pr-6">
-            <span class="sr-only">Edit</span>
+            <span class="sr-only">{{ tr('Edit') }}</span>
         </div>
     </TableHeading>
 </template>

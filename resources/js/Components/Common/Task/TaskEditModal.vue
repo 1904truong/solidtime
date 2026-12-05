@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TextInput from '@/packages/ui/src/Input/TextInput.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
@@ -38,20 +39,20 @@ useFocus(taskNameInput, { initialValue: true });
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span> Update Task </span>
+                <span> {{ tr('Update Task') }} </span>
             </div>
         </template>
 
         <template #content>
             <FieldGroup>
                 <Field>
-                    <FieldLabel for="taskName">Task name</FieldLabel>
+                    <FieldLabel for="taskName">{{ tr('Task name') }}</FieldLabel>
                     <TextInput
                         id="taskName"
                         ref="taskNameInput"
                         v-model="taskBody.name"
                         type="text"
-                        placeholder="Task Name"
+                        :placeholder="tr('Task Name')"
                         class="block w-full"
                         required
                         autocomplete="taskName"
@@ -64,13 +65,13 @@ useFocus(taskNameInput, { initialValue: true });
             </FieldGroup>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false"> Cancel </SecondaryButton>
+            <SecondaryButton @click="show = false"> {{ tr('Cancel') }} </SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Update Task
+                {{ tr('Update Task') }}
             </PrimaryButton>
         </template>
     </DialogModal>

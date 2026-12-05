@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import { PencilSquareIcon, TrashIcon } from '@heroicons/vue/20/solid';
 import TimeEntryMassUpdateModal from '@/packages/ui/src/TimeEntry/TimeEntryMassUpdateModal.vue';
@@ -78,11 +79,11 @@ const showMassUpdateModal = ref(false);
             v-if="selectedTimeEntries.length > 0"
             for="selectAll"
             class="select-none text-text-secondary">
-            {{ selectedTimeEntries.length }} selected
+            {{ selectedTimeEntries.length }} {{ tr('selected') }}
         </FieldLabel>
-        <FieldLabel v-else for="selectAll" class="text-text-secondary select-none"
-            >Select All</FieldLabel
-        >
+        <FieldLabel v-else for="selectAll" class="text-text-secondary select-none">{{
+            tr('Select All')
+        }}</FieldLabel>
         <Button
             v-if="selectedTimeEntries.length"
             variant="ghost"
@@ -90,7 +91,7 @@ const showMassUpdateModal = ref(false);
             class="text-text-tertiary hover:text-text-secondary"
             @click="showMassUpdateModal = true">
             <PencilSquareIcon class="w-4"></PencilSquareIcon>
-            <span>Edit</span>
+            <span>{{ tr('Edit') }}</span>
         </Button>
         <Button
             v-if="selectedTimeEntries.length"
@@ -99,7 +100,7 @@ const showMassUpdateModal = ref(false);
             class="text-red-400 hover:text-red-500 hover:bg-red-500/10"
             @click="deleteSelected">
             <TrashIcon class="w-3.5"></TrashIcon>
-            <span>Delete</span>
+            <span>{{ tr('Delete') }}</span>
         </Button>
     </MainContainer>
 </template>

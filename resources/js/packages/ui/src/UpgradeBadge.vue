@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from './i18n/tr';
 import { LockClosedIcon } from '@heroicons/vue/20/solid';
 import UpgradeModal from './UpgradeModal.vue';
 import type { UpgradeFeature } from './UpgradeModal/useUpgradeCta';
@@ -19,7 +20,7 @@ const showUpgradeModal = ref(false);
         class="inline-flex bg-secondary hover:bg-tertiary px-2 py-1 rounded border border-border-secondary hover:border-border-tertiary items-center space-x-1"
         @click.prevent="showUpgradeModal = true">
         <LockClosedIcon class="w-3 text-text-tertiary"></LockClosedIcon>
-        <span class="text-xs text-text-secondary font-semibold"> Upgrade </span>
+        <span class="text-xs text-text-secondary font-semibold"> {{ tr('Upgrade') }} </span>
     </button>
 </template>
 

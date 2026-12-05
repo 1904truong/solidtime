@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { TrashIcon, PencilSquareIcon, CheckCircleIcon } from '@heroicons/vue/20/solid';
 import type { Task } from '@/packages/api/src';
 import { canDeleteTasks, canUpdateTasks } from '@/utils/permissions';
@@ -47,7 +48,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('edit')">
                 <PencilSquareIcon class="w-5 text-icon-active" />
-                <span>Edit</span>
+                <span>{{ tr('Edit') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="canUpdateTasks()"
@@ -55,8 +56,8 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer"
                 @click="emit('done')">
                 <CheckCircleIcon class="w-5 text-icon-active" />
-                <span v-if="props.task.is_done">Mark as active</span>
-                <span v-else>Mark as done</span>
+                <span v-if="props.task.is_done">{{ tr('Mark as active') }}</span>
+                <span v-else>{{ tr('Mark as done') }}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 v-if="canDeleteTasks()"
@@ -65,7 +66,7 @@ const props = defineProps<{
                 class="flex items-center space-x-3 cursor-pointer text-destructive focus:text-destructive"
                 @click="emit('delete')">
                 <TrashIcon class="w-5" />
-                <span>Delete</span>
+                <span>{{ tr('Delete') }}</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>

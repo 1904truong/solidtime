@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { LinkIcon, LockClosedIcon } from '@heroicons/vue/16/solid';
 import MockupFrame from './MockupFrame.vue';
 
@@ -28,7 +29,7 @@ const previewRows = [
                 <span
                     class="flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 text-[11px] font-medium text-gray-700 dark:border-transparent dark:bg-white/15 dark:text-white/90">
                     <LinkIcon class="h-3 w-3" />
-                    Copy link
+                    {{ tr('Copy link') }}
                 </span>
             </div>
             <div class="px-4 pt-2 pb-1.5">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import TableHeading from '@/Components/Common/TableHeading.vue';
 import SortableTableHeaderCell from '@/Components/Common/SortableTableHeaderCell.vue';
 import type { SortColumn, SortDirection } from '@/Components/Common/Client/ClientTable.vue';
@@ -21,19 +22,19 @@ defineEmits<{
             column="name"
             v-bind="props"
             @sort="$emit('sort', $event)">
-            Name
+            {{ tr('Name') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell
             column="projects_count"
             v-bind="props"
             @sort="$emit('sort', $event)">
-            Projects
+            {{ tr('Projects') }}
         </SortableTableHeaderCell>
         <SortableTableHeaderCell column="status" v-bind="props" @sort="$emit('sort', $event)">
-            Status
+            {{ tr('Status') }}
         </SortableTableHeaderCell>
         <div class="relative py-1.5 pl-3 pr-4 sm:pr-6 lg:pr-8 3xl:pr-12">
-            <span class="sr-only">Edit</span>
+            <span class="sr-only">{{ tr('Edit') }}</span>
         </div>
     </TableHeading>
 </template>

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { tr } from '../../packages/ui/src/i18n/tr';
 defineProps<{
     name: string;
     description: string | null;
@@ -20,7 +21,7 @@ defineProps<{
                             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                     </span>
-                    <span class="text-green-500 text-sm block pb-0.5"> working </span>
+                    <span class="text-green-500 text-sm block pb-0.5"> {{ tr('working') }} </span>
                 </div>
             </div>
             <div

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 
@@ -100,7 +101,7 @@ const show = ref(true);
                         <button
                             type="button"
                             class="-me-1 flex p-2 rounded-md focus:outline-none sm:-me-2 transition hover:bg-tertiary focus:bg-tertiary"
-                            aria-label="Dismiss"
+                            :aria-label="tr('Dismiss')"
                             @click.prevent="show = false">
                             <svg
                                 class="h-5 w-5 text-text-primary"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import DialogModal from '@/packages/ui/src/DialogModal.vue';
 import { ref, watch } from 'vue';
@@ -66,7 +67,7 @@ useFocus(projectNameInput, { initialValue: true });
     <DialogModal closeable :show="show" @close="show = false" @submit="submit">
         <template #title>
             <div class="flex space-x-2">
-                <span>Edit Project Member</span>
+                <span>{{ tr('Edit Project Member') }}</span>
             </div>
         </template>
 
@@ -83,7 +84,7 @@ useFocus(projectNameInput, { initialValue: true });
                     <span>{{ props.name }}</span>
                 </div>
                 <Field class="col-span-3 sm:col-span-1 flex-1">
-                    <FieldLabel for="billable_rate">Billable Rate</FieldLabel>
+                    <FieldLabel for="billable_rate">{{ tr('Billable Rate') }}</FieldLabel>
                     <BillableRateInput
                         v-model="projectMemberBody.billable_rate"
                         :currency="getOrganizationCurrencyString()"
@@ -93,13 +94,13 @@ useFocus(projectNameInput, { initialValue: true });
             </div>
         </template>
         <template #footer>
-            <SecondaryButton @click="show = false">Cancel</SecondaryButton>
+            <SecondaryButton @click="show = false">{{ tr('Cancel') }}</SecondaryButton>
             <PrimaryButton
                 class="ms-3"
                 :class="{ 'opacity-25': saving }"
                 :disabled="saving"
                 @click="submit">
-                Update Project Member
+                {{ tr('Update Project Member') }}
             </PrimaryButton>
         </template>
     </DialogModal>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -26,19 +27,20 @@ defineEmits<{
     <AlertDialog :open="open" @update:open="$emit('update:open', $event)">
         <AlertDialogContent>
             <AlertDialogHeader>
-                <AlertDialogTitle>Remove timesheet row?</AlertDialogTitle>
+                <AlertDialogTitle>{{ tr('Remove timesheet row?') }}</AlertDialogTitle>
                 <AlertDialogDescription>
-                    This will delete {{ entryCount }} time
+                    {{ tr('This will delete') }} {{ entryCount }} {{ tr('time') }}
                     {{ entryCount === 1 ? 'entry' : 'entries' }}
-                    for "{{ projectName }}". This action cannot be undone.
+                    {{ tr('for &quot;') }}{{ projectName
+                    }}{{ tr('&quot;. This action cannot be undone.') }}
                 </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>{{ tr('Cancel') }}</AlertDialogCancel>
                 <AlertDialogAction
                     class="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     @click="$emit('confirm')">
-                    Delete
+                    {{ tr('Delete') }}
                 </AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>

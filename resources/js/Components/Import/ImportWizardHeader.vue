@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { computed } from 'vue';
 import type { ImportSource } from './importSources';
 import ImportSourceLogo from './ImportSourceLogo.vue';
@@ -76,7 +77,7 @@ function dotClass(segment: ImportProgressSegment): string {
             type="button"
             class="text-sm text-text-secondary hover:text-text-primary whitespace-nowrap"
             @click="$emit('changeSource')">
-            Change source
+            {{ tr('Change source') }}
         </button>
     </div>
 </template>

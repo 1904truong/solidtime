@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import ActionMessage from '@/Components/ActionMessage.vue';
@@ -50,20 +51,25 @@ const closeModal = () => {
 
 <template>
     <ActionSection>
-        <template #title> Browser Sessions </template>
+        <template #title> {{ tr('Browser Sessions') }} </template>
 
         <template #description>
-            Manage and log out your active sessions on other browsers and devices.
+            {{ tr('Manage and log out your active sessions on other browsers and devices.') }}
         </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-text-secondary">
-                If necessary, you may log out of all of your other browser sessions across all of
-                your devices. Some of your recent sessions are listed below; however, this list may
-                not be exhaustive.
+                {{
+                    tr(
+                        'If necessary, you may log out of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive.'
+                    )
+                }}
                 <template v-if="confirmsWithPassword">
-                    If you feel your account has been compromised, you should also update your
-                    password.
+                    {{
+                        tr(
+                            'If you feel your account has been compromised, you should also update your password.'
+                        )
+                    }}
                 </template>
             </div>
 
@@ -114,9 +120,11 @@ const closeModal = () => {
                                 <span
                                     v-if="session.is_current_device"
                                     class="text-green-500 font-semibold"
-                                    >This device</span
+                                    >{{ tr('This device') }}</span
                                 >
-                                <span v-else>Last active {{ session.last_active }}</span>
+                                <span v-else
+                                    >{{ tr('Last active') }} {{ session.last_active }}</span
+                                >
                             </div>
                         </div>
                     </div>
@@ -125,21 +133,23 @@ const closeModal = () => {
 
             <div class="flex items-center mt-5">
                 <PrimaryButton @click="confirmLogout">
-                    Log Out Other Browser Sessions
+                    {{ tr('Log Out Other Browser Sessions') }}
                 </PrimaryButton>
 
-                <ActionMessage :on="form.recentlySuccessful" class="ms-3"> Done. </ActionMessage>
+                <ActionMessage :on="form.recentlySuccessful" class="ms-3">
+                    {{ tr('Done.') }}
+                </ActionMessage>
             </div>
 
             <!-- Log Out Other Devices Confirmation Modal -->
             <DialogModal :show="confirmingLogout" @close="closeModal">
-                <template #title> Log Out Other Browser Sessions </template>
+                <template #title> {{ tr('Log Out Other Browser Sessions') }} </template>
 
                 <template #content>
-                    Log out of your other browser sessions across all of your devices.
-                    <template v-if="confirmsWithPassword"
-                        >Please enter your password to confirm.</template
-                    >
+                    {{ tr('Log out of your other browser sessions across all of your devices.') }}
+                    <template v-if="confirmsWithPassword">{{
+                        tr('Please enter your password to confirm.')
+                    }}</template>
 
                     <IdentityConfirmationInput
                         v-if="confirmsWithPassword"
@@ -154,14 +164,14 @@ const closeModal = () => {
                 </template>
 
                 <template #footer>
-                    <SecondaryButton @click="closeModal"> Cancel </SecondaryButton>
+                    <SecondaryButton @click="closeModal"> {{ tr('Cancel') }} </SecondaryButton>
 
                     <PrimaryButton
                         class="ms-3"
                         :class="{ 'opacity-25': form.processing }"
                         :disabled="form.processing"
                         @click="logoutOtherBrowserSessions">
-                        Log Out Other Browser Sessions
+                        {{ tr('Log Out Other Browser Sessions') }}
                     </PrimaryButton>
                 </template>
             </DialogModal>

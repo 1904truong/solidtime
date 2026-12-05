@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../i18n/tr';
 import { Tabs, TabsList } from '../tabs';
 import TabBarItem from '../TabBar/TabBarItem.vue';
 import DateRangeNavigator from '../Input/DateRangeNavigator.vue';
@@ -36,8 +37,8 @@ const emit = defineEmits<{
                 :model-value="activeView"
                 @update:model-value="(v) => emit('change-view', String(v))">
                 <TabsList class="flex items-center space-x-0.5 sm:space-x-1">
-                    <TabBarItem value="timeGridWeek">week</TabBarItem>
-                    <TabBarItem value="timeGridDay">day</TabBarItem>
+                    <TabBarItem value="timeGridWeek">{{ tr('week') }}</TabBarItem>
+                    <TabBarItem value="timeGridDay">{{ tr('day') }}</TabBarItem>
                 </TabsList>
             </Tabs>
             <CalendarSettingsPopover

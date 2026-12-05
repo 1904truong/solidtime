@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../../packages/ui/src/i18n/tr';
 import { ref } from 'vue';
 import { UserGroupIcon, CheckCircleIcon, GlobeAltIcon } from '@heroicons/vue/16/solid';
 import ListFilterIcon from '@/packages/ui/src/Icons/ListFilterIcon.vue';
@@ -91,7 +92,7 @@ function toggleNoClient() {
                 variant="ghost"
                 size="icon"
                 class="-ml-1.5 h-7 w-7 flex-shrink-0"
-                aria-label="Filter projects">
+                :aria-label="tr('Filter projects')">
                 <ListFilterIcon class="h-4 w-4 text-icon-default" />
             </Button>
         </DropdownMenuTrigger>
@@ -100,7 +101,7 @@ function toggleNoClient() {
             <DropdownMenuSub>
                 <DropdownMenuSubTrigger class="gap-2">
                     <CheckCircleIcon class="h-4 w-4 text-icon-default" />
-                    <span>Status</span>
+                    <span>{{ tr('Status') }}</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                     <DropdownMenuItem
@@ -119,7 +120,7 @@ function toggleNoClient() {
             <DropdownMenuSub>
                 <DropdownMenuSubTrigger class="gap-2">
                     <GlobeAltIcon class="h-4 w-4 text-icon-default" />
-                    <span>Visibility</span>
+                    <span>{{ tr('Visibility') }}</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                     <DropdownMenuItem
@@ -138,13 +139,13 @@ function toggleNoClient() {
             <DropdownMenuSub v-if="clients.length > 0">
                 <DropdownMenuSubTrigger class="gap-2">
                     <UserGroupIcon class="h-4 w-4 text-icon-default" />
-                    <span>Client</span>
+                    <span>{{ tr('Client') }}</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent class="max-h-[300px] overflow-y-auto">
                     <DropdownMenuCheckboxItem
                         :model-value="filters.clientIds.includes(NO_CLIENT_ID)"
                         @select.prevent="toggleNoClient">
-                        No client
+                        {{ tr('No client') }}
                     </DropdownMenuCheckboxItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuCheckboxItem

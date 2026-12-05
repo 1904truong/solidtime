@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
@@ -41,7 +42,7 @@ const page = usePage<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head :title="tr('Log in')" />
 
     <AuthenticationCard>
         <template #logo>
@@ -52,7 +53,8 @@ const page = usePage<{
             <Link
                 class="py-8 text-text-secondary text-sm font-medium opacity-90 hover:opacity-100 transition"
                 :href="route('register')">
-                No account yet? <span class="text-text-primary">Register here!</span>
+                {{ tr('No account yet?') }}
+                <span class="text-text-primary">{{ tr('Register here!') }}</span>
             </Link>
         </template>
 
@@ -85,7 +87,7 @@ const page = usePage<{
             </Field>
 
             <Field class="mt-4">
-                <FieldLabel for="password">Password</FieldLabel>
+                <FieldLabel for="password">{{ tr('Password') }}</FieldLabel>
                 <TextInput
                     id="password"
                     v-model="form.password"
@@ -101,14 +103,14 @@ const page = usePage<{
                     v-if="canResetPassword"
                     :href="route('password.request')"
                     class="underline text-sm text-text-secondary hover:text-text-primary rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Forgot your password?
+                    {{ tr('Forgot your password?') }}
                 </Link>
 
                 <PrimaryButton
                     class="ms-4"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing">
-                    Log in
+                    {{ tr('Log in') }}
                 </PrimaryButton>
             </div>
         </form>

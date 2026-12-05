@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { tr } from '../../packages/ui/src/i18n/tr';
 // Clients page in Harvest with the Import/Export menu open
 const menuGroups = [
     ['Import clients from CSV', 'Import contacts from CSV'],
@@ -12,14 +13,14 @@ const menuGroups = [
         aria-label="Clients page in Harvest with the Import/Export menu at the top right opened"
         class="relative w-full max-w-md select-none rounded-lg border border-card-border bg-card-background">
         <div class="flex items-center gap-1.5 border-b border-card-border px-3 py-2.5">
-            <span class="flex-1 text-sm font-medium text-text-primary">Clients</span>
+            <span class="flex-1 text-sm font-medium text-text-primary">{{ tr('Clients') }}</span>
             <span
                 class="flex h-6 items-center whitespace-nowrap rounded-md bg-[#188433] px-2 text-[11px] font-medium text-white">
-                + New client
+                {{ tr('+ New client') }}
             </span>
             <span
                 class="flex h-6 items-center whitespace-nowrap gap-1 rounded-md border border-card-border px-2 text-[11px] text-text-primary">
-                Import/Export
+                {{ tr('Import/Export') }}
                 <svg viewBox="0 0 10 6" class="h-1.5 w-2.5 stroke-text-secondary" fill="none">
                     <path d="M1 1l4 4 4-4" stroke-width="1.5" />
                 </svg>
@@ -32,7 +33,7 @@ const menuGroups = [
                 class="flex items-center gap-2 rounded-md border border-card-border px-2 py-1.5">
                 <span
                     class="rounded border border-card-border px-1.5 text-[10px] text-text-secondary"
-                    >Edit</span
+                    >{{ tr('Edit') }}</span
                 >
                 <span class="text-xs font-medium text-text-primary">{{ client }}</span>
             </div>
