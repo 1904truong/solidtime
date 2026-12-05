@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 class TodoResource extends BaseResource
 {
     /**
-     * @return array<string, string|bool|null>
+     * @return array<string, mixed>
      */
     public function toArray(Request $request): array
     {
@@ -22,6 +22,10 @@ class TodoResource extends BaseResource
             'id' => $this->resource->id,
             'title' => $this->resource->title,
             'date' => $this->formatDate($this->resource->date),
+            'list_name' => $this->resource->list_name,
+            'position' => $this->resource->position,
+            'subtasks' => $this->resource->subtasks,
+            'repeat' => $this->resource->repeat,
             'completed_at' => $this->formatDateTime($this->resource->completed_at),
         ];
     }

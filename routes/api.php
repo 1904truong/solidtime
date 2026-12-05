@@ -140,6 +140,9 @@ Route::prefix('v1')->name('v1.')->group(static function (): void {
         Route::name('todos.')->prefix('/organizations/{organization}')->group(static function (): void {
             Route::get('/todos', [TodoController::class, 'index'])->name('index');
             Route::post('/todos', [TodoController::class, 'store'])->name('store');
+            Route::put('/todos/reorder', [TodoController::class, 'reorder'])->name('reorder');
+            Route::post('/todos/carry-over', [TodoController::class, 'carryOver'])->name('carry-over');
+            Route::post('/todos/import', [TodoController::class, 'import'])->name('import');
             Route::put('/todos/{todo}', [TodoController::class, 'update'])->name('update');
             Route::delete('/todos/{todo}', [TodoController::class, 'destroy'])->name('destroy');
         });

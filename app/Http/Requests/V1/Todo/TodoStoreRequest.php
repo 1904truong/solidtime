@@ -15,7 +15,8 @@ class TodoStoreRequest extends BaseFormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'date' => ['required', 'date_format:Y-m-d'],
+            'date' => ['required_without:list_name', 'prohibits:list_name', 'date_format:Y-m-d'],
+            'list_name' => ['required_without:date', 'string', 'max:100'],
         ];
     }
 }

@@ -9,11 +9,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
- * Personal daily task of a user within an organization.
+ * Personal task of a user within an organization. It belongs either to a day or to a custom list.
  *
  * @property string $id
  * @property string $title
- * @property Carbon $date
+ * @property Carbon|null $date
+ * @property string|null $list_name
+ * @property int $position
+ * @property list<array{title: string, done: bool}> $subtasks
+ * @property string|null $repeat
  * @property Carbon|null $completed_at
  * @property string $user_id
  * @property string $organization_id
@@ -24,12 +28,16 @@ class Todo extends Model
 {
     use HasUuids;
 
+    public const REPEATS = ['daily', 'weekly', 'monthly'];
+
     /**
      * @var array<string, string>
      */
     protected $casts = [
         'title' => 'string',
         'date' => 'date',
+        'position' => 'integer',
+        'subtasks' => 'array',
         'completed_at' => 'datetime',
     ];
 }

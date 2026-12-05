@@ -6,6 +6,9 @@ namespace App\Http\Requests\V1\Todo;
 
 use App\Http\Requests\V1\BaseFormRequest;
 
+/**
+ * Returns the todos between two days, or all todos of custom lists when no range is given.
+ */
 class TodoIndexRequest extends BaseFormRequest
 {
     /**
@@ -14,7 +17,8 @@ class TodoIndexRequest extends BaseFormRequest
     public function rules(): array
     {
         return [
-            'date' => ['required', 'date_format:Y-m-d'],
+            'start' => ['required_with:end', 'date_format:Y-m-d'],
+            'end' => ['required_with:start', 'date_format:Y-m-d', 'after_or_equal:start'],
         ];
     }
 }

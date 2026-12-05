@@ -4,16 +4,22 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Requests\V1\Todo\TodoCarryOverRequest;
+use App\Http\Requests\V1\Todo\TodoImportRequest;
 use App\Http\Requests\V1\Todo\TodoIndexRequest;
+use App\Http\Requests\V1\Todo\TodoReorderRequest;
 use App\Http\Requests\V1\Todo\TodoStoreRequest;
 use App\Http\Requests\V1\Todo\TodoUpdateRequest;
 use App\Http\Resources\V1\Todo\TodoResource;
 use App\Models\Organization;
 use App\Models\Todo;
+use App\Service\TodoService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Todos are personal: every member only sees and changes their own.
@@ -22,21 +28,21 @@ use Illuminate\Support\Facades\Auth;
 class TodoController extends Controller
 {
     /**
-     * Get my todos of a day
+     * Get my todos of a date range, or of my custom lists
      *
      * @operationId getTodos
      */
-    public function index(Organization $organization, TodoIndexRequest $request): AnonymousResourceCollection
+    public function index(Organization $organization, TodoIndexRequest $request, TodoService $todoService): AnonymousResourceCollection
     {
-        $todos = Todo::query()
-            ->where('organization_id', $organization->getKey())
-            ->where('user_id', Auth::id())
-            ->whereDate('date', $request->string('date')->toString())
-            ->orderBy('created_at')
-            ->orderBy('id')
-            ->get();
+        $query = $todoService->query($organization->getKey(), (string) Auth::id());
+        if ($request->has('start')) {
+            $query->whereDate('date', '>=', $request->string('start')->toString())
+                ->whereDate('date', '<=', $request->string('end')->toString());
+        } else {
+            $query->whereNotNull('list_name')->orderBy('list_name');
+        }
 
-        return TodoResource::collection($todos);
+        return TodoResource::collection($query->orderBy('position')->orderBy('created_at')->orderBy('id')->get());
     }
 
     /**
@@ -44,15 +50,15 @@ class TodoController extends Controller
      *
      * @operationId createTodo
      */
-    public function store(Organization $organization, TodoStoreRequest $request): TodoResource
+    public function store(Organization $organization, TodoStoreRequest $request, TodoService $todoService): TodoResource
     {
-        $todo = new Todo;
-        $todo->title = $request->input('title');
-        $todo->date = $request->date('date', 'Y-m-d');
-        $todo->completed_at = null;
-        $todo->user_id = (string) Auth::id();
-        $todo->organization_id = $organization->getKey();
-        $todo->save();
+        $todo = $todoService->create(
+            $organization->getKey(),
+            (string) Auth::id(),
+            $request->input('title'),
+            $request->input('date'),
+            $request->input('list_name'),
+        );
 
         return new TodoResource($todo);
     }
@@ -64,22 +70,95 @@ class TodoController extends Controller
      *
      * @throws AuthorizationException
      */
-    public function update(Organization $organization, Todo $todo, TodoUpdateRequest $request): TodoResource
+    public function update(Organization $organization, Todo $todo, TodoUpdateRequest $request, TodoService $todoService): TodoResource
     {
         $this->checkOwnership($organization, $todo);
 
-        if ($request->has('title')) {
-            $todo->title = $request->input('title');
-        }
-        if ($request->has('date')) {
-            $todo->date = $request->date('date', 'Y-m-d');
-        }
-        if ($request->has('completed')) {
-            $todo->completed_at = $request->boolean('completed') ? ($todo->completed_at ?? now()) : null;
-        }
-        $todo->save();
+        DB::transaction(function () use ($todo, $request, $todoService): void {
+            if ($request->has('title')) {
+                $todo->title = $request->input('title');
+            }
+            if ($request->has('subtasks')) {
+                $todo->subtasks = array_values(array_map(
+                    fn (array $subtask): array => ['title' => (string) $subtask['title'], 'done' => (bool) $subtask['done']],
+                    (array) $request->input('subtasks')
+                ));
+            }
+            if ($request->has('repeat')) {
+                $todo->repeat = $request->input('repeat');
+            }
+            if ($request->has('completed')) {
+                if ($request->boolean('completed')) {
+                    $todoService->complete($todo);
+                } else {
+                    $todo->completed_at = null;
+                }
+            }
+            $todo->save();
+        });
 
         return new TodoResource($todo);
+    }
+
+    /**
+     * Set the order of a day or custom list, moving todos into it
+     *
+     * @operationId reorderTodos
+     */
+    public function reorder(Organization $organization, TodoReorderRequest $request, TodoService $todoService): JsonResponse
+    {
+        /** @var array<string> $ids */
+        $ids = $request->input('ids');
+        $todos = $todoService->query($organization->getKey(), (string) Auth::id())->whereIn('id', $ids)->get()->keyBy('id');
+        if ($todos->count() !== count($ids)) {
+            throw new AuthorizationException;
+        }
+
+        $date = $request->input('date');
+        DB::transaction(function () use ($ids, $todos, $date, $request): void {
+            foreach (array_values($ids) as $position => $id) {
+                /** @var Todo $todo */
+                $todo = $todos->get($id);
+                $todo->date = $date !== null ? Carbon::parse($date) : null;
+                $todo->list_name = $request->input('list_name');
+                $todo->position = $position + 1;
+                $todo->save();
+            }
+        });
+
+        return response()->json(null, 204);
+    }
+
+    /**
+     * Move unfinished todos of earlier days to a day
+     *
+     * @operationId carryOverTodos
+     */
+    public function carryOver(Organization $organization, TodoCarryOverRequest $request, TodoService $todoService): JsonResponse
+    {
+        $moved = $todoService->carryOver($organization->getKey(), (string) Auth::id(), $request->string('date')->toString());
+
+        return response()->json(['moved' => $moved]);
+    }
+
+    /**
+     * Import a WeekToDo backup
+     *
+     * @operationId importTodos
+     */
+    public function import(Organization $organization, TodoImportRequest $request, TodoService $todoService): JsonResponse
+    {
+        /** @var array<array{listId?: string, listName?: string}> $customLists */
+        $customLists = json_decode((string) $request->input('customTodoListIds', '[]'), true) ?: [];
+
+        $imported = DB::transaction(fn (): int => $todoService->importWeekToDo(
+            $organization->getKey(),
+            (string) Auth::id(),
+            (array) $request->input('todoLists'),
+            $customLists,
+        ));
+
+        return response()->json(['imported' => $imported]);
     }
 
     /**
