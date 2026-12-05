@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\V1\TagController;
 use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TimeEntryController;
 use App\Http\Controllers\Api\V1\TimeZoneController;
+use App\Http\Controllers\Api\V1\TodoController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\UserMembershipController;
 use App\Http\Controllers\Api\V1\UserTimeEntryController;
@@ -133,6 +134,14 @@ Route::prefix('v1')->name('v1.')->group(static function (): void {
             Route::post('/reports', [ReportController::class, 'store'])->name('store');
             Route::put('/reports/{report}', [ReportController::class, 'update'])->name('update');
             Route::delete('/reports/{report}', [ReportController::class, 'destroy'])->name('destroy');
+        });
+
+        // Todo routes
+        Route::name('todos.')->prefix('/organizations/{organization}')->group(static function (): void {
+            Route::get('/todos', [TodoController::class, 'index'])->name('index');
+            Route::post('/todos', [TodoController::class, 'store'])->name('store');
+            Route::put('/todos/{todo}', [TodoController::class, 'update'])->name('update');
+            Route::delete('/todos/{todo}', [TodoController::class, 'destroy'])->name('destroy');
         });
 
         // Goal routes

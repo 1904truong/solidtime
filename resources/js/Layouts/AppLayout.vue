@@ -43,7 +43,7 @@ import UpgradeModal from '@/packages/ui/src/UpgradeModal.vue';
 import { billableRatesLockKey } from '@/packages/ui/src/utils/useBillableRatesLock';
 import { upgradeCtaKey } from '@/packages/ui/src/UpgradeModal/useUpgradeCta';
 import type { User } from '@/types/models';
-import { ArrowsRightLeftIcon } from '@heroicons/vue/16/solid';
+import { ArrowsRightLeftIcon, ClipboardDocumentCheckIcon } from '@heroicons/vue/16/solid';
 import { fetchToken, isTokenValid } from '@/utils/session';
 import UpdateSidebarNotification from '@/Components/UpdateSidebarNotification.vue';
 import BillingBanner from '@/Components/Billing/BillingBanner.vue';
@@ -199,6 +199,11 @@ const page = usePage<{
                                 :icon="ClockIcon"
                                 :current="route().current('time')"
                                 :href="route('time')"></NavigationSidebarItem>
+                            <NavigationSidebarItem
+                                title="Daily Tasks"
+                                :icon="ClipboardDocumentCheckIcon"
+                                :current="route().current('daily-tasks')"
+                                :href="route('daily-tasks')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 title="Calendar"
                                 :icon="CalendarIcon"

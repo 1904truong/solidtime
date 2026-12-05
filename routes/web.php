@@ -91,6 +91,10 @@ Route::middleware([
         ]);
     })->name('members');
 
+    Route::get('/daily-tasks', function () {
+        return Inertia::render('DailyTasks');
+    })->name('daily-tasks');
+
     Route::get('/tags', function () {
         return Inertia::render('Tags');
     })->name('tags');
