@@ -26,6 +26,10 @@ class TodoResource extends BaseResource
             'position' => $this->resource->position,
             'subtasks' => $this->resource->subtasks,
             'repeat' => $this->resource->repeat,
+            'notes' => $this->resource->notes,
+            'time' => $this->resource->time,
+            'remind' => $this->resource->remind,
+            'color' => $this->resource->color,
             'completed_at' => $this->formatDateTime($this->resource->completed_at),
         ];
     }

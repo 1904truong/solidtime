@@ -87,6 +87,18 @@ class TodoController extends Controller
             if ($request->has('repeat')) {
                 $todo->repeat = $request->input('repeat');
             }
+            if ($request->has('notes')) {
+                $todo->notes = $request->input('notes');
+            }
+            if ($request->has('time')) {
+                $todo->time = $request->input('time');
+            }
+            if ($request->has('remind')) {
+                $todo->remind = $request->boolean('remind');
+            }
+            if ($request->has('color')) {
+                $todo->color = $request->input('color');
+            }
             if ($request->has('completed')) {
                 if ($request->boolean('completed')) {
                     $todoService->complete($todo);
@@ -115,7 +127,10 @@ class TodoController extends Controller
         }
 
         $date = $request->input('date');
-        DB::transaction(function () use ($ids, $todos, $date, $request): void {
+        DB::transaction(function () use ($ids, $todos, $date, $request, $organization, $todoService): void {
+            if ($date === null) {
+                $todoService->ensureList($organization->getKey(), (string) Auth::id(), (string) $request->input('list_name'));
+            }
             foreach (array_values($ids) as $position => $id) {
                 /** @var Todo $todo */
                 $todo = $todos->get($id);
@@ -151,14 +166,15 @@ class TodoController extends Controller
         /** @var array<array{listId?: string, listName?: string}> $customLists */
         $customLists = json_decode((string) $request->input('customTodoListIds', '[]'), true) ?: [];
 
-        $imported = DB::transaction(fn (): int => $todoService->importWeekToDo(
+        $result = DB::transaction(fn (): array => $todoService->importWeekToDo(
             $organization->getKey(),
             (string) Auth::id(),
             (array) $request->input('todoLists'),
             $customLists,
+            (array) $request->input('repeating_events', []),
         ));
 
-        return response()->json(['imported' => $imported]);
+        return response()->json($result);
     }
 
     /**

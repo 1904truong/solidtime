@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TimeEntryController;
 use App\Http\Controllers\Api\V1\TimeZoneController;
 use App\Http\Controllers\Api\V1\TodoController;
+use App\Http\Controllers\Api\V1\TodoListController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\UserMembershipController;
 use App\Http\Controllers\Api\V1\UserTimeEntryController;
@@ -145,6 +146,14 @@ Route::prefix('v1')->name('v1.')->group(static function (): void {
             Route::post('/todos/import', [TodoController::class, 'import'])->name('import');
             Route::put('/todos/{todo}', [TodoController::class, 'update'])->name('update');
             Route::delete('/todos/{todo}', [TodoController::class, 'destroy'])->name('destroy');
+        });
+
+        // Todo list routes
+        Route::name('todo-lists.')->prefix('/organizations/{organization}')->group(static function (): void {
+            Route::get('/todo-lists', [TodoListController::class, 'index'])->name('index');
+            Route::post('/todo-lists', [TodoListController::class, 'store'])->name('store');
+            Route::put('/todo-lists/{todoList}', [TodoListController::class, 'update'])->name('update');
+            Route::delete('/todo-lists/{todoList}', [TodoListController::class, 'destroy'])->name('destroy');
         });
 
         // Goal routes

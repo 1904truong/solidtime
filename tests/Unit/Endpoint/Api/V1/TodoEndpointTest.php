@@ -134,4 +134,49 @@ class TodoEndpointTest extends ApiEndpointTestAbstract
         $this->assertSame('Groceries', Todo::query()->whereNull('date')->firstOrFail()->list_name);
         $this->assertNotNull(Todo::query()->whereDate('date', '2026-12-05')->firstOrFail()->completed_at);
     }
+
+    public function test_custom_list_can_be_empty_renamed_and_deleted(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission();
+        Passport::actingAs($data->user);
+        $organization = $data->organization->getKey();
+        $id = $this->postJson(route('api.v1.todo-lists.store', [$organization]), ['name' => 'Empty'])->assertCreated()->json('data.id');
+        $this->getJson(route('api.v1.todo-lists.index', [$organization]))->assertJsonPath('data.0.name', 'Empty');
+        $this->postJson(route('api.v1.todos.store', [$organization]), ['title' => 'A', 'list_name' => 'Empty'])->assertCreated();
+
+        // Act & Assert
+        $this->putJson(route('api.v1.todo-lists.update', [$organization, $id]), ['name' => 'Renamed'])->assertOk();
+        $this->assertSame('Renamed', Todo::query()->firstOrFail()->list_name);
+        $other = $this->createUserWithPermission();
+        Passport::actingAs($other->user);
+        $this->deleteJson(route('api.v1.todo-lists.destroy', [$other->organization->getKey(), $id]))->assertForbidden();
+        Passport::actingAs($data->user);
+        $this->deleteJson(route('api.v1.todo-lists.destroy', [$organization, $id]))->assertNoContent();
+        $this->assertSame(0, Todo::query()->count());
+    }
+
+    public function test_import_keeps_details_and_skips_duplicates(): void
+    {
+        // Arrange
+        $data = $this->createUserWithPermission();
+        Passport::actingAs($data->user);
+        $url = route('api.v1.todos.import', [$data->organization->getKey()]);
+        $backup = [
+            'todoLists' => ['20261205' => [
+                ['text' => 'Gym', 'time' => '07:30', 'alarm' => true, 'color' => '#ed544b', 'desc' => '**legs**', 'repeatingEvent' => '1'],
+                ['text' => 'Odd', 'color' => 'none', 'repeatingEvent' => '2'],
+            ]],
+            'repeating_events' => [
+                '1' => ['repeating_rule' => "DTSTART:20261205T000000Z\nRRULE:FREQ=WEEKLY;INTERVAL=1"],
+                '2' => ['repeating_rule' => 'RRULE:FREQ=WEEKLY;INTERVAL=2'],
+            ],
+        ];
+
+        // Act & Assert
+        $this->postJson($url, $backup)->assertOk()->assertJson(['imported' => 2, 'skipped' => 0, 'unsupported_repeats' => 1]);
+        $this->postJson($url, $backup)->assertOk()->assertJson(['imported' => 0, 'skipped' => 2]);
+        $gym = Todo::query()->where('title', 'Gym')->firstOrFail();
+        $this->assertSame(['07:30', true, 'red', '**legs**', 'weekly'], [$gym->time, $gym->remind, $gym->color, $gym->notes, $gym->repeat]);
+    }
 }

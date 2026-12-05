@@ -18,6 +18,11 @@ use Illuminate\Support\Carbon;
  * @property int $position
  * @property list<array{title: string, done: bool}> $subtasks
  * @property string|null $repeat
+ * @property string|null $notes
+ * @property string|null $time
+ * @property bool $remind
+ * @property string|null $color
+ * @property string|null $import_hash
  * @property Carbon|null $completed_at
  * @property string $user_id
  * @property string $organization_id
@@ -30,6 +35,8 @@ class Todo extends Model
 
     public const REPEATS = ['daily', 'weekly', 'monthly'];
 
+    public const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'gray'];
+
     /**
      * @var array<string, string>
      */
@@ -38,6 +45,7 @@ class Todo extends Model
         'date' => 'date',
         'position' => 'integer',
         'subtasks' => 'array',
+        'remind' => 'boolean',
         'completed_at' => 'datetime',
     ];
 }

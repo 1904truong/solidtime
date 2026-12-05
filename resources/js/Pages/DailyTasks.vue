@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import 'dayjs/locale/vi';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query';
@@ -9,7 +10,9 @@ import MainContainer from '@/packages/ui/src/MainContainer.vue';
 import PageTitle from '@/Components/Common/PageTitle.vue';
 import SecondaryButton from '@/packages/ui/src/Buttons/SecondaryButton.vue';
 import TodoColumn from '@/Components/Common/Todo/TodoColumn.vue';
-import type { Todo, TodoChanges, TodoTarget } from '@/Components/Common/Todo/types';
+import type { Todo, TodoChanges, TodoList, TodoTarget } from '@/Components/Common/Todo/types';
+import { todoLanguage, todoText as t } from '@/Components/Common/Todo/i18n';
+import { autoCarryOver } from '@/utils/useTodoBackground';
 import { getCurrentOrganizationId } from '@/utils/useUser';
 import { useCurrentTimeEntryStore } from '@/utils/useCurrentTimeEntry';
 import { useNotificationsStore } from '@/utils/notification';
@@ -19,13 +22,14 @@ type View = 'day' | 'week' | 'lists';
 const view = ref<View>('day');
 const date = ref(dayjs().format('YYYY-MM-DD'));
 const newList = ref('');
-const draftLists = ref<string[]>([]);
 const fileInput = ref<HTMLInputElement | null>(null);
 const queryClient = useQueryClient();
-const { handleApiRequestNotifications } = useNotificationsStore();
+const { handleApiRequestNotifications, addNotification } = useNotificationsStore();
 const timer = useCurrentTimeEntryStore();
 
 const url = (path = '') => `/api/v1/organizations/${getCurrentOrganizationId()}/todos${path}`;
+const listUrl = (path = '') =>
+    `/api/v1/organizations/${getCurrentOrganizationId()}/todo-lists${path}`;
 
 // Monday to Sunday of the selected date
 const days = computed(() => {
@@ -46,21 +50,29 @@ const { data, isLoading } = useQuery({
 });
 const todos = computed(() => data.value ?? []);
 
+const { data: listData } = useQuery({
+    queryKey: computed(() => ['todos', 'lists', getCurrentOrganizationId()]),
+    queryFn: async () => (await axios.get<{ data: TodoList[] }>(listUrl())).data.data,
+});
+
 const columns = computed(() => {
     if (view.value === 'lists') {
-        const names = new Set([...todos.value.map((t) => t.list_name ?? ''), ...draftLists.value]);
-        return [...names].map((name) => ({
-            key: `list:${name}`,
-            title: name,
-            target: { list_name: name } as TodoTarget,
-            todos: todos.value.filter((t) => t.list_name === name),
+        return (listData.value ?? []).map((list) => ({
+            key: list.id,
+            title: list.name,
+            list: list as TodoList | null,
+            target: { list_name: list.name } as TodoTarget,
+            todos: todos.value.filter((todo) => todo.list_name === list.name),
         }));
     }
     return days.value.map((day) => ({
         key: `day:${day}`,
-        title: dayjs(day).format('ddd, D MMM'),
+        title: dayjs(day)
+            .locale(todoLanguage.value)
+            .format(todoLanguage.value === 'vi' ? 'dddd, D/M' : 'ddd, D MMM'),
+        list: null as TodoList | null,
         target: { date: day } as TodoTarget,
-        todos: todos.value.filter((t) => t.date === day),
+        todos: todos.value.filter((todo) => todo.date === day),
     }));
 });
 
@@ -80,24 +92,43 @@ const remove = (todo: Todo) => send(() => axios.delete(url(`/${todo.id}`)));
 const carryOver = () =>
     send(() => axios.post(url('/carry-over'), { date: dayjs().format('YYYY-MM-DD') }));
 
-function addList() {
+async function addList() {
     const name = newList.value.trim();
-    if (name && !draftLists.value.includes(name)) draftLists.value.push(name);
+    if (!name) return;
     newList.value = '';
+    await send(() => axios.post(listUrl(), { name }));
+}
+
+const renameList = (list: TodoList, name: string) =>
+    send(() => axios.put(listUrl(`/${list.id}`), { name }));
+
+function removeList(list: TodoList) {
+    if (window.confirm(`${t('confirmDeleteList')} "${list.name}"`)) {
+        send(() => axios.delete(listUrl(`/${list.id}`)));
+    }
 }
 
 async function importBackup(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
+    // Cleared right away, so choosing the same file again always triggers a change
+    input.value = '';
     await send(async () => {
         const backup = JSON.parse(await file.text());
-        await axios.post(url('/import'), {
+        const { data: result } = await axios.post(url('/import'), {
             todoLists: backup.todoLists,
             customTodoListIds: backup.customTodoListIds,
+            repeating_events: backup.repeating_events,
         });
+        addNotification(
+            'success',
+            `${t('imported')}: ${result.imported}, ${t('skipped')}: ${result.skipped}`,
+            result.unsupported_repeats
+                ? `${t('unsupportedRepeats')}: ${result.unsupported_repeats}`
+                : undefined
+        );
     });
-    input.value = '';
 }
 
 // Stops a running timer first, then tracks time with the task title as description
@@ -112,36 +143,50 @@ async function track(todo: Todo) {
 </script>
 
 <template>
-    <AppLayout title="Daily Tasks" data-testid="daily_tasks_view">
+    <AppLayout :title="t('title')" data-testid="daily_tasks_view">
         <MainContainer
             class="py-5 border-b border-default-background-separator flex flex-wrap gap-3 justify-between items-center">
-            <PageTitle :icon="ClipboardDocumentCheckIcon" title="Daily Tasks"></PageTitle>
+            <PageTitle :icon="ClipboardDocumentCheckIcon" :title="t('title')"></PageTitle>
             <div class="flex flex-wrap items-center gap-2">
                 <select
                     v-model="view"
-                    aria-label="View"
+                    :aria-label="t('view')"
                     class="rounded-lg bg-card-background border-input-border text-text-primary text-sm">
-                    <option value="day">Day</option>
-                    <option value="week">Week</option>
-                    <option value="lists">My lists</option>
+                    <option value="day">{{ t('day') }}</option>
+                    <option value="week">{{ t('week') }}</option>
+                    <option value="lists">{{ t('myLists') }}</option>
                 </select>
                 <template v-if="view !== 'lists'">
-                    <SecondaryButton @click="date = dayjs().format('YYYY-MM-DD')"
-                        >Today</SecondaryButton
-                    >
+                    <SecondaryButton @click="date = dayjs().format('YYYY-MM-DD')">{{
+                        t('today')
+                    }}</SecondaryButton>
                     <input
                         v-model="date"
                         type="date"
-                        aria-label="Date"
+                        :aria-label="t('date')"
                         class="rounded-lg bg-card-background border-input-border text-text-primary text-sm" />
-                    <SecondaryButton @click="carryOver">Move unfinished to today</SecondaryButton>
+                    <SecondaryButton @click="carryOver">{{ t('carryOver') }}</SecondaryButton>
+                    <label class="flex items-center space-x-1 text-sm text-text-secondary">
+                        <input
+                            v-model="autoCarryOver"
+                            type="checkbox"
+                            class="rounded bg-card-background border-input-border" />
+                        <span>{{ t('autoCarryOver') }}</span>
+                    </label>
                 </template>
-                <SecondaryButton @click="fileInput?.click()">Import WeekToDo</SecondaryButton>
+                <SecondaryButton @click="fileInput?.click()">{{ t('import') }}</SecondaryButton>
+                <select
+                    v-model="todoLanguage"
+                    aria-label="Language"
+                    class="rounded-lg bg-card-background border-input-border text-text-primary text-sm">
+                    <option value="en">English</option>
+                    <option value="vi">Tiếng Việt</option>
+                </select>
                 <input
                     ref="fileInput"
                     type="file"
                     accept=".wtdb,application/json"
-                    aria-label="WeekToDo backup file"
+                    :aria-label="t('backupFile')"
                     class="hidden"
                     @change="importBackup" />
             </div>
@@ -154,12 +199,12 @@ async function track(todo: Todo) {
                 <input
                     v-model="newList"
                     maxlength="100"
-                    aria-label="New list name"
-                    placeholder="New list name"
+                    :aria-label="t('newListName')"
+                    :placeholder="t('newListName')"
                     class="flex-1 rounded-lg bg-card-background border-input-border text-text-primary text-sm" />
-                <SecondaryButton type="submit">Add list</SecondaryButton>
+                <SecondaryButton type="submit">{{ t('addList') }}</SecondaryButton>
             </form>
-            <p v-if="isLoading" class="text-sm text-text-tertiary">Loading…</p>
+            <p v-if="isLoading" class="text-sm text-text-tertiary">{{ t('loading') }}</p>
             <div
                 v-else
                 class="grid gap-4"
@@ -173,6 +218,9 @@ async function track(todo: Todo) {
                     :key="column.key"
                     :title="column.title"
                     :todos="column.todos"
+                    :editable="column.list !== null"
+                    @rename="(name) => column.list && renameList(column.list, name)"
+                    @remove-list="column.list && removeList(column.list)"
                     @add="(title) => add(column.target, title)"
                     @reorder="(ids) => reorder(column.target, ids)"
                     @update="update"

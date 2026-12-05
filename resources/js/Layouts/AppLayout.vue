@@ -58,8 +58,10 @@ import { Button } from '@/packages/ui/src/Buttons';
 import { openFeedback } from '@/utils/feedback';
 import { CommandPaletteProvider } from '@/Components/CommandPalette';
 import { useCommandPalette } from '@/utils/useCommandPalette';
+import { useTodoBackground } from '@/utils/useTodoBackground';
 
 const { openPalette } = useCommandPalette();
+useTodoBackground();
 
 defineProps({
     title: String,

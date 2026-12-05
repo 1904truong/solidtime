@@ -3,15 +3,25 @@ import { ref, watch } from 'vue';
 import { VueDraggable } from 'vue-draggable-plus';
 import TodoItem from './TodoItem.vue';
 import type { Todo, TodoChanges } from './types';
+import { todoText as t } from './i18n';
 
-const props = defineProps<{ title: string; todos: Todo[] }>();
+const props = defineProps<{ title: string; todos: Todo[]; editable?: boolean }>();
 const emit = defineEmits<{
     add: [title: string];
     reorder: [ids: string[]];
     update: [todo: Todo, changes: TodoChanges];
     remove: [todo: Todo];
     track: [todo: Todo];
+    rename: [name: string];
+    removeList: [];
 }>();
+
+function rename(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const name = input.value.trim();
+    if (name && name !== props.title) emit('rename', name);
+    input.value = props.title;
+}
 
 const items = ref<Todo[]>([]);
 watch(
@@ -39,13 +49,28 @@ function onDrop() {
 
 <template>
     <section class="flex flex-col min-w-0" :aria-label="title">
-        <h2 class="pb-2 text-sm font-semibold text-text-primary">{{ title }}</h2>
+        <div v-if="editable" class="flex items-center pb-2">
+            <input
+                :value="title"
+                maxlength="100"
+                :aria-label="`${t('listName')}: ${title}`"
+                class="min-w-0 flex-1 bg-transparent border-0 p-0 text-sm font-semibold text-text-primary"
+                @change="rename" />
+            <button
+                type="button"
+                :aria-label="`${t('deleteList')}: ${title}`"
+                class="text-xs text-text-tertiary hover:text-text-primary"
+                @click="emit('removeList')">
+                {{ t('deleteList') }}
+            </button>
+        </div>
+        <h2 v-else class="pb-2 text-sm font-semibold text-text-primary">{{ title }}</h2>
         <form @submit.prevent="add">
             <input
                 v-model="newTitle"
                 maxlength="255"
-                :aria-label="`New task: ${title}`"
-                placeholder="Add task"
+                :aria-label="`${t('newTask')}: ${title}`"
+                :placeholder="t('addTask')"
                 class="w-full rounded-lg bg-card-background border-input-border text-text-primary text-sm" />
         </form>
         <VueDraggable
@@ -53,7 +78,7 @@ function onDrop() {
             tag="ul"
             group="todos"
             :animation="150"
-            filter="input, button, select"
+            filter="input, button, select, textarea, a, label"
             :prevent-on-filter="false"
             class="flex-1 min-h-24 space-y-2 pt-2"
             @add="onDrop"
