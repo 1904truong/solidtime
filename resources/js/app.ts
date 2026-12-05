@@ -9,6 +9,7 @@ import type { User } from '@/types/models';
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query';
 import { type DefineComponent } from 'vue';
 import { setupPrefetching } from '@/utils/prefetch';
+import { i18n } from '@/i18n';
 
 interface ExtensionManifest {
     name?: string;
@@ -102,7 +103,12 @@ createInertiaApp({
             return page.props.auth.user.timezone;
         };
 
-        app.use(plugin).use(pinia).use(ZiggyVue).use(VueQueryPlugin, { queryClient }).mount(el);
+        app.use(plugin)
+            .use(i18n)
+            .use(pinia)
+            .use(ZiggyVue)
+            .use(VueQueryPlugin, { queryClient })
+            .mount(el);
 
         // Setup Inertia prefetching to warm TanStack Query cache
         setupPrefetching(queryClient);

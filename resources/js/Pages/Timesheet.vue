@@ -201,7 +201,7 @@ async function createTag(name: string): Promise<Tag | undefined> {
 </script>
 
 <template>
-    <AppLayout title="Timesheet" data-testid="timesheet_view">
+    <AppLayout :title="$t('nav.timesheet')" data-testid="timesheet_view">
         <div class="pt-5 lg:pt-8 pb-4 lg:pb-6">
             <TimesheetHeader
                 :week-number="weekNumber"

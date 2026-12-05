@@ -175,13 +175,6 @@ async function track(todo: Todo) {
                     </label>
                 </template>
                 <SecondaryButton @click="fileInput?.click()">{{ t('import') }}</SecondaryButton>
-                <select
-                    v-model="todoLanguage"
-                    aria-label="Language"
-                    class="rounded-lg bg-card-background border-input-border text-text-primary text-sm">
-                    <option value="en">English</option>
-                    <option value="vi">Tiếng Việt</option>
-                </select>
                 <input
                     ref="fileInput"
                     type="file"

@@ -56,6 +56,7 @@ import LoadingSpinner from '@/packages/ui/src/LoadingSpinner.vue';
 import { twMerge } from 'tailwind-merge';
 import { Button } from '@/packages/ui/src/Buttons';
 import { openFeedback } from '@/utils/feedback';
+import LanguageSwitcher from '@/Components/LanguageSwitcher.vue';
 import { CommandPaletteProvider } from '@/Components/CommandPalette';
 import { useCommandPalette } from '@/utils/useCommandPalette';
 import { useTodoBackground } from '@/utils/useTodoBackground';
@@ -192,46 +193,46 @@ const page = usePage<{
                     <nav class="pt-2">
                         <ul>
                             <NavigationSidebarItem
-                                title="Dashboard"
+                                :title="$t('nav.dashboard')"
                                 :icon="HomeIcon"
                                 :href="route('dashboard')"
                                 :current="route().current('dashboard')"></NavigationSidebarItem>
                             <NavigationSidebarItem
-                                title="Time"
+                                :title="$t('nav.time')"
                                 :icon="ClockIcon"
                                 :current="route().current('time')"
                                 :href="route('time')"></NavigationSidebarItem>
                             <NavigationSidebarItem
-                                title="Daily Tasks"
+                                :title="$t('nav.dailyTasks')"
                                 :icon="ClipboardDocumentCheckIcon"
                                 :current="route().current('daily-tasks')"
                                 :href="route('daily-tasks')"></NavigationSidebarItem>
                             <NavigationSidebarItem
-                                title="Calendar"
+                                :title="$t('nav.calendar')"
                                 :icon="CalendarIcon"
                                 :current="route().current('calendar')"
                                 :href="route('calendar')"></NavigationSidebarItem>
                             <NavigationSidebarItem
-                                title="Timesheet"
+                                :title="$t('nav.timesheet')"
                                 :icon="TableCellsIcon"
                                 :current="route().current('timesheet')"
                                 :href="route('timesheet')"></NavigationSidebarItem>
                             <NavigationSidebarItem
-                                title="Reporting"
+                                :title="$t('nav.reporting')"
                                 :icon="ChartBarIcon"
                                 :sub-items="[
                                     {
-                                        title: 'Overview',
+                                        title: $t('nav.overview'),
                                         route: 'reporting',
                                         show: true,
                                     },
                                     {
-                                        title: 'Detailed',
+                                        title: $t('nav.detailed'),
                                         route: 'reporting.detailed',
                                         show: true,
                                     },
                                     {
-                                        title: 'Shared',
+                                        title: $t('nav.shared'),
                                         route: 'reporting.shared',
                                         show: canViewReport(),
                                     },
@@ -245,44 +246,46 @@ const page = usePage<{
                             </NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canViewGoals()"
-                                title="Goals"
+                                :title="$t('nav.goals')"
                                 :icon="Target"
                                 :current="route().current('goals')"
                                 :href="route('goals')"></NavigationSidebarItem>
                         </ul>
                     </nav>
 
-                    <div class="text-text-tertiary text-xs font-semibold pt-5 pb-1.5">Manage</div>
+                    <div class="text-text-tertiary text-xs font-semibold pt-5 pb-1.5">
+                        {{ $t('nav.manage') }}
+                    </div>
 
                     <nav>
                         <ul>
                             <NavigationSidebarItem
                                 v-if="canViewProjects()"
-                                title="Projects"
+                                :title="$t('nav.projects')"
                                 :icon="FolderIcon"
                                 :href="route('projects')"
                                 :current="route().current('projects')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canViewClients()"
-                                title="Clients"
+                                :title="$t('nav.clients')"
                                 :icon="UserCircleIcon"
                                 :current="route().current('clients')"
                                 :href="route('clients')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canViewMembers()"
-                                title="Members"
+                                :title="$t('nav.members')"
                                 :icon="UserGroupIcon"
                                 :current="route().current('members')"
                                 :href="route('members')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canViewTags()"
-                                title="Tags"
+                                :title="$t('nav.tags')"
                                 :icon="TagIcon"
                                 :current="route().current('tags')"
                                 :href="route('tags')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="isInvoicingActivated() && canViewInvoices()"
-                                title="Invoices"
+                                :title="$t('nav.invoices')"
                                 :icon="DocumentTextIcon"
                                 :current="
                                     route().current('invoices') || route().current('invoices.*')
@@ -293,25 +296,25 @@ const page = usePage<{
                     <div
                         v-if="canUpdateOrganization()"
                         class="text-text-tertiary text-xs font-semibold pt-5 pb-1.5">
-                        Admin
+                        {{ $t('nav.admin') }}
                     </div>
 
                     <nav>
                         <ul>
                             <NavigationSidebarItem
                                 v-if="canManageBilling() && isBillingActivated()"
-                                title="Billing"
+                                :title="$t('nav.billing')"
                                 :icon="CreditCardIcon"
                                 href="/billing"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canUpdateOrganization()"
-                                title="Import / Export"
+                                :title="$t('nav.importExport')"
                                 :icon="ArrowsRightLeftIcon"
                                 :current="route().current('import')"
                                 :href="route('import')"></NavigationSidebarItem>
                             <NavigationSidebarItem
                                 v-if="canUpdateOrganization()"
-                                title="Settings"
+                                :title="$t('nav.settings')"
                                 :icon="Cog6ToothIcon"
                                 :href="
                                     route(
@@ -337,7 +340,7 @@ const page = usePage<{
 
                         <NavigationSidebarItem
                             class="flex-1"
-                            title="Profile Settings"
+                            :title="$t('nav.profile')"
                             :icon="Cog6ToothIcon"
                             :href="route('profile.show')"></NavigationSidebarItem>
 
@@ -366,6 +369,7 @@ const page = usePage<{
                         <PanelLeft class="h-4 w-4 text-icon-default" />
                     </Button>
                     <div class="flex items-center gap-1">
+                        <LanguageSwitcher></LanguageSwitcher>
                         <OrganizationSwitcher></OrganizationSwitcher>
                         <Button
                             variant="ghost"
@@ -393,6 +397,10 @@ const page = usePage<{
                         </MainContainer>
                     </div>
                 </header>
+
+                <div class="hidden lg:flex justify-end px-3 pt-2">
+                    <LanguageSwitcher></LanguageSwitcher>
+                </div>
 
                 <!-- Page Content -->
                 <main :class="twMerge('pb-28 relative flex-1', mainClass)">

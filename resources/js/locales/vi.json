@@ -1,0 +1,43 @@
+{
+    "nav": {
+        "dashboard": "Tổng quan",
+        "time": "Thời gian",
+        "dailyTasks": "Việc trong ngày",
+        "calendar": "Lịch",
+        "timesheet": "Bảng chấm công",
+        "reporting": "Báo cáo",
+        "overview": "Tổng hợp",
+        "detailed": "Chi tiết",
+        "shared": "Chia sẻ",
+        "goals": "Mục tiêu",
+        "manage": "Quản lý",
+        "projects": "Dự án",
+        "clients": "Khách hàng",
+        "members": "Thành viên",
+        "tags": "Thẻ",
+        "invoices": "Hoá đơn",
+        "admin": "Quản trị",
+        "billing": "Thanh toán",
+        "importExport": "Nhập / Xuất",
+        "settings": "Cài đặt",
+        "profile": "Hồ sơ cá nhân"
+    },
+    "language": {
+        "switch": "Chuyển sang tiếng Anh"
+    },
+    "page": {
+        "createProject": "Tạo dự án",
+        "searchProjects": "Tìm dự án",
+        "createClient": "Tạo khách hàng",
+        "inviteMember": "Mời thành viên",
+        "createTag": "Tạo thẻ",
+        "active": "Đang hoạt động",
+        "archived": "Đã lưu trữ",
+        "all": "Tất cả",
+        "invitations": "Lời mời",
+        "noTimeEntries": "Chưa có mục thời gian nào",
+        "createFirstEntry": "Hãy tạo mục thời gian đầu tiên!",
+        "loadingEntries": "Đang tải thêm...",
+        "adjustFilters": "Đổi bộ lọc để xem thêm dữ liệu!"
+    }
+}

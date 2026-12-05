@@ -249,7 +249,7 @@ async function downloadExport(format: ExportFormat) {
 </script>
 
 <template>
-    <AppLayout title="Reporting" data-testid="reporting_view" class="overflow-hidden">
+    <AppLayout :title="$t('nav.reporting')" data-testid="reporting_view" class="overflow-hidden">
         <ReportingExportModal
             v-model:show="showExportModal"
             :export-url="exportUrl"></ReportingExportModal>
@@ -257,7 +257,7 @@ async function downloadExport(format: ExportFormat) {
         <MainContainer
             class="h-14 sm:h-16 border-b border-default-background-separator flex flex-wrap gap-y-3 justify-between items-center">
             <div class="flex items-center space-x-3 sm:space-x-6">
-                <PageTitle :icon="ChartBarIcon" title="Reporting"></PageTitle>
+                <PageTitle :icon="ChartBarIcon" :title="$t('nav.reporting')"></PageTitle>
                 <ReportingTabNavbar active="detailed" class="hidden sm:flex"></ReportingTabNavbar>
             </div>
             <div class="hidden sm:block">
@@ -396,8 +396,8 @@ async function downloadExport(format: ExportFormat) {
             <div v-if="timeEntries.length === 0">
                 <div class="text-center pt-12">
                     <ClockIcon class="w-8 text-icon-default inline pb-2"></ClockIcon>
-                    <h3 class="text-text-primary font-semibold">No time entries found</h3>
-                    <p class="pb-5">Adjust the filters to see more time entries!</p>
+                    <h3 class="text-text-primary font-semibold">{{ $t('page.noTimeEntries') }}</h3>
+                    <p class="pb-5">{{ $t('page.adjustFilters') }}</p>
                 </div>
             </div>
         </div>

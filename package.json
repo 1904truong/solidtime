@@ -87,6 +87,7 @@
         "tailwindcss-animate": "^1.0.7",
         "vue-draggable-plus": "^0.6.1",
         "vue-echarts": "^8.0.1",
+        "vue-i18n": "^11.4.25",
         "zod": "^3.25.76"
     },
     "overrides": {

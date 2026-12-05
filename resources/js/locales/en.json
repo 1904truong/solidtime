@@ -1,0 +1,43 @@
+{
+    "nav": {
+        "dashboard": "Dashboard",
+        "time": "Time",
+        "dailyTasks": "Daily Tasks",
+        "calendar": "Calendar",
+        "timesheet": "Timesheet",
+        "reporting": "Reporting",
+        "overview": "Overview",
+        "detailed": "Detailed",
+        "shared": "Shared",
+        "goals": "Goals",
+        "manage": "Manage",
+        "projects": "Projects",
+        "clients": "Clients",
+        "members": "Members",
+        "tags": "Tags",
+        "invoices": "Invoices",
+        "admin": "Admin",
+        "billing": "Billing",
+        "importExport": "Import / Export",
+        "settings": "Settings",
+        "profile": "Profile Settings"
+    },
+    "language": {
+        "switch": "Switch to Vietnamese"
+    },
+    "page": {
+        "createProject": "Create Project",
+        "searchProjects": "Search projects",
+        "createClient": "Create Client",
+        "inviteMember": "Invite member",
+        "createTag": "Create Tag",
+        "active": "Active",
+        "archived": "Archived",
+        "all": "All",
+        "invitations": "Invitations",
+        "noTimeEntries": "No time entries found",
+        "createFirstEntry": "Create your first time entry now!",
+        "loadingEntries": "Loading more time entries...",
+        "adjustFilters": "Adjust the filters to see more time entries!"
+    }
+}

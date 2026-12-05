@@ -1,6 +1,4 @@
-import { useLocalStorage } from '@vueuse/core';
-
-// Language of the daily tasks page only, the rest of the app is English
+import { language } from '@/i18n';
 const messages = {
     title: ['Daily Tasks', 'Việc trong ngày'],
     view: ['View', 'Kiểu xem'],
@@ -50,7 +48,7 @@ const messages = {
     delete: ['Delete', 'Xoá'],
 } as const;
 
-export const todoLanguage = useLocalStorage<'en' | 'vi'>('solidtime/todo-language', 'en');
+export const todoLanguage = language;
 
 export function todoText(key: keyof typeof messages): string {
     return messages[key][todoLanguage.value === 'vi' ? 1 : 0];

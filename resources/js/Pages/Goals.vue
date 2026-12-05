@@ -24,16 +24,16 @@ const canCreateMore = computed(() => canCreateMoreGoals(goals.value.length));
 </script>
 
 <template>
-    <AppLayout title="Goals" data-testid="goals_view">
+    <AppLayout :title="$t('nav.goals')" data-testid="goals_view">
         <MainContainer
             class="py-5 border-b border-default-background-separator flex justify-between items-center">
             <div class="flex items-center space-x-6">
-                <PageTitle :icon="Target" title="Goals"></PageTitle>
+                <PageTitle :icon="Target" :title="$t('nav.goals')"></PageTitle>
                 <TabBar v-model="activeTab">
-                    <TabBarItem value="active">Active</TabBarItem>
-                    <TabBarItem value="archived">
-                        Archived
-                        <span v-if="archivedCount > 0" class="pl-1">({{ archivedCount }})</span>
+                    <TabBarItem value="active">{{ $t('page.active') }}</TabBarItem>
+                    <TabBarItem value="archived"
+                        >{{ $t('page.archived')
+                        }}<span v-if="archivedCount > 0" class="pl-1">({{ archivedCount }})</span>
                     </TabBarItem>
                 </TabBar>
             </div>

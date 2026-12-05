@@ -30,21 +30,21 @@ const { tableState, handleSort } = useTableSortState<SortColumn>('member-table-s
 </script>
 
 <template>
-    <AppLayout title="Members" data-testid="members_view">
+    <AppLayout :title="$t('nav.members')" data-testid="members_view">
         <MainContainer
             class="py-5 border-b border-default-background-separator flex justify-between items-center">
             <div class="flex items-center space-x-4 sm:space-x-6">
-                <PageTitle :icon="UserGroupIcon" title="Members"> </PageTitle>
+                <PageTitle :icon="UserGroupIcon" :title="$t('nav.members')"> </PageTitle>
                 <TabBar v-model="activeTab">
-                    <TabBarItem value="all">All</TabBarItem>
-                    <TabBarItem value="invitations">Invitations</TabBarItem>
+                    <TabBarItem value="all">{{ $t('page.all') }}</TabBarItem>
+                    <TabBarItem value="invitations">{{ $t('page.invitations') }}</TabBarItem>
                 </TabBar>
             </div>
             <SecondaryButton
                 v-if="canCreateInvitations()"
                 :icon="PlusIcon"
                 @click="inviteMember = true"
-                >Invite member</SecondaryButton
+                >{{ $t('page.inviteMember') }}</SecondaryButton
             >
             <MemberInviteModal
                 v-model:show="inviteMember"
